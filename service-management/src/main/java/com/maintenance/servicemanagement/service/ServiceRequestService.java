@@ -5,6 +5,7 @@ import com.maintenance.servicemanagement.dto.AiAnalyzeRequestDto;
 import com.maintenance.servicemanagement.dto.AiReviewRequestDto;
 import com.maintenance.servicemanagement.dto.AssignTechnicianRequestDto;
 import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
+import com.maintenance.servicemanagement.entity.AiClassificationLog;
 import com.maintenance.servicemanagement.entity.Role;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
 import com.maintenance.servicemanagement.entity.Technician;
@@ -12,6 +13,7 @@ import com.maintenance.servicemanagement.entity.User;
 import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ForbiddenException;
 import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
+import com.maintenance.servicemanagement.repository.AiClassificationLogRepository;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,14 +39,17 @@ public class ServiceRequestService {
     private final ServiceRequestRepository repository;
     private final TechnicianService technicianService;
     private final AiIntegrationService aiIntegrationService;
+    private final AiClassificationLogRepository aiLogRepository;
 
     public ServiceRequestService(
             ServiceRequestRepository repository,
             TechnicianService technicianService,
-            AiIntegrationService aiIntegrationService) {
+            AiIntegrationService aiIntegrationService,
+            AiClassificationLogRepository aiLogRepository) {
         this.repository = repository;
         this.technicianService = technicianService;
         this.aiIntegrationService = aiIntegrationService;
+        this.aiLogRepository = aiLogRepository;
     }
 
     @Transactional
@@ -127,6 +132,18 @@ public class ServiceRequestService {
         }
 
         ServiceRequest savedRequest = repository.saveAndFlush(request);
+
+        AiClassificationLog logEntry = new AiClassificationLog();
+        logEntry.setRequest(savedRequest);
+        logEntry.setPredictedCategory(aiResult.predictedCategory());
+        logEntry.setCategoryConfidence(aiResult.categoryConfidence());
+        logEntry.setCategoryFallbackUsed(aiResult.categoryFallbackUsed());
+        logEntry.setSuggestedPriority(aiResult.suggestedPriority());
+        logEntry.setPriorityConfidence(aiResult.priorityConfidence());
+        logEntry.setSafetyEscalated(aiResult.safetyEscalated());
+        logEntry.setAiAvailable(aiResult.aiAvailable());
+        logEntry.setRequiresAdminReview(aiResult.requiresAdminReview());
+        aiLogRepository.save(logEntry);
 
         if (assignedTechnician != null) {
             technicianService.updateTechnicianAvailability(assignedTechnician);
@@ -307,10 +324,12 @@ public class ServiceRequestService {
                 dto.getPriority(),
                 existingRequest.getPriority() != null ? existingRequest.getPriority() : DEFAULT_PRIORITY
         ));
-        existingRequest.setStatus(normalizeOrDefault(
+        String nextStatus = normalizeOrDefault(
                 dto.getStatus(),
                 existingRequest.getStatus() != null ? existingRequest.getStatus() : DEFAULT_STATUS
-        ));
+        );
+        existingRequest.setStatus(nextStatus);
+        updateResolvedAt(existingRequest, nextStatus);
 
         if (dto.getMaintenanceNotes() != null) {
             existingRequest.setMaintenanceNotes(dto.getMaintenanceNotes().trim());
@@ -372,6 +391,7 @@ public class ServiceRequestService {
         }
 
         existingRequest.setStatus(targetStatus);
+        updateResolvedAt(existingRequest, targetStatus);
         if (dto.getMaintenanceNotes() != null) {
             existingRequest.setMaintenanceNotes(dto.getMaintenanceNotes().trim());
         }
@@ -437,5 +457,15 @@ public class ServiceRequestService {
             return null;
         }
         return value.length() <= maxLen ? value : value.substring(0, maxLen);
+    }
+
+    private void updateResolvedAt(ServiceRequest request, String nextStatus) {
+        if ("COMPLETED".equals(nextStatus)) {
+            if (request.getResolvedAt() == null) {
+                request.setResolvedAt(LocalDateTime.now());
+            }
+        } else {
+            request.setResolvedAt(null);
+        }
     }
 }

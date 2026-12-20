@@ -4,6 +4,7 @@ import './App.css';
 import './pages/Auth.css';
 import Technicians from './Technicians';
 import UsersPage from './pages/UsersPage';
+import AnalyticsPage from './pages/AnalyticsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
@@ -1490,6 +1491,12 @@ function AppLayout({ children }) {
               >
                 <span>👥</span> Users
               </NavLink>
+              <NavLink
+                to="/analytics"
+                className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+              >
+                <span>📊</span> Analytics
+              </NavLink>
             </>
           )}
         </nav>
@@ -1564,6 +1571,16 @@ function App() {
           <ProtectedRoute allowedRoles={['ADMIN']}>
             <AppLayout>
               <UsersPage />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/analytics"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN']}>
+            <AppLayout>
+              <AnalyticsPage />
             </AppLayout>
           </ProtectedRoute>
         }
