@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getDashboardPath } from '../utils/roleRoutes';
 import './Auth.css';
 
 export default function RegisterPage() {
@@ -41,13 +42,13 @@ export default function RegisterPage() {
     setSubmitting(true);
 
     try {
-      await register({
+      const registeredUser = await register({
         fullName: formData.fullName,
         email: formData.email,
         phone: formData.phone,
         password: formData.password
       });
-      navigate('/', { replace: true });
+      navigate(getDashboardPath(registeredUser?.role), { replace: true });
     } catch (err) {
       setError(err.message || 'Registration failed.');
     } finally {

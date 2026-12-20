@@ -1,19 +1,17 @@
 import { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getDashboardPath } from '../utils/roleRoutes';
 import './Auth.css';
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-
-  const from = location.state?.from || '/';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,10 +19,8 @@ export default function LoginPage() {
     setError('');
 
     try {
-      await login({ email, password });
-      navigate(from === '/login' || from === '/register' ? '/' : from, {
-        replace: true
-      });
+      const loggedInUser = await login({ email, password });
+      navigate(getDashboardPath(loggedInUser?.role), { replace: true });
     } catch (err) {
       setError(err.message || 'Unable to sign in. Please check your credentials.');
     } finally {

@@ -11,6 +11,7 @@ import UnauthorizedPage from './pages/UnauthorizedPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import PriorityBadge from './components/PriorityBadge';
 import { useAuth } from './context/AuthContext';
+import { getDashboardPath } from './utils/roleRoutes';
 import { requestsApi } from './api/requestsApi';
 import { techniciansApi } from './api/techniciansApi';
 import { aiApi } from './api/aiApi';
@@ -1470,7 +1471,7 @@ function AppLayout({ children }) {
 
         <nav>
           <NavLink
-            to="/"
+            to={getDashboardPath(user?.role)}
             end
             className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           >
@@ -1537,18 +1538,51 @@ function App() {
     <Routes>
       <Route
         path="/login"
-        element={user ? <Navigate to="/" replace /> : <LoginPage />}
+        element={
+          user ? <Navigate to={getDashboardPath(user.role)} replace /> : <LoginPage />
+        }
       />
       <Route
         path="/register"
-        element={user ? <Navigate to="/" replace /> : <RegisterPage />}
+        element={
+          user ? <Navigate to={getDashboardPath(user.role)} replace /> : <RegisterPage />
+        }
       />
       <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
       <Route
         path="/"
         element={
-          <ProtectedRoute allowedRoles={['ADMIN', 'USER', 'TECHNICIAN']}>
+          <Navigate
+            to={user ? getDashboardPath(user.role) : '/login'}
+            replace
+          />
+        }
+      />
+      <Route
+        path="/user/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['USER']}>
+            <AppLayout>
+              <DashboardContent />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN']}>
+            <AppLayout>
+              <DashboardContent />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/technician/dashboard"
+        element={
+          <ProtectedRoute allowedRoles={['TECHNICIAN']}>
             <AppLayout>
               <DashboardContent />
             </AppLayout>
@@ -1585,7 +1619,15 @@ function App() {
           </ProtectedRoute>
         }
       />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route
+        path="*"
+        element={
+          <Navigate
+            to={user ? getDashboardPath(user.role) : '/login'}
+            replace
+          />
+        }
+      />
     </Routes>
   );
 }
