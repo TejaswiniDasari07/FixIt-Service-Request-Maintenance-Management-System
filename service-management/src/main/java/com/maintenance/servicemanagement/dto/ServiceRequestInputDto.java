@@ -1,5 +1,7 @@
 package com.maintenance.servicemanagement.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -19,10 +21,26 @@ public class ServiceRequestInputDto {
     private String location;
 
     @Pattern(
-            regexp = "(?i)^(HIGH|MEDIUM|LOW)$",
-            message = "Priority must be HIGH, MEDIUM, or LOW."
+            regexp = "(?i)^(LOW|MEDIUM|HIGH|CRITICAL)$",
+            message = "Priority must be LOW, MEDIUM, HIGH, or CRITICAL."
     )
     private String priority;
+
+    @Size(max = 100, message = "Category must be at most 100 characters.")
+    private String category;
+
+    @Size(max = 100, message = "Location type must be at most 100 characters.")
+    private String locationType;
+
+    @Min(value = 0, message = "People affected must be 0 or greater.")
+    @Max(value = 100000, message = "People affected must be at most 100000.")
+    private Integer peopleAffected;
+
+    private Boolean safetyConcern;
+
+    private Boolean essentialServiceInterrupted;
+
+    private Boolean recurringIssue;
 
     @Pattern(
             regexp = "(?i)^(PENDING|IN_PROGRESS|COMPLETED|CANCELLED)$",
@@ -101,5 +119,53 @@ public class ServiceRequestInputDto {
 
     public void setMaintenanceNotes(String maintenanceNotes) {
         this.maintenanceNotes = maintenanceNotes;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getLocationType() {
+        return locationType;
+    }
+
+    public void setLocationType(String locationType) {
+        this.locationType = locationType;
+    }
+
+    public Integer getPeopleAffected() {
+        return peopleAffected;
+    }
+
+    public void setPeopleAffected(Integer peopleAffected) {
+        this.peopleAffected = peopleAffected;
+    }
+
+    public Boolean getSafetyConcern() {
+        return safetyConcern;
+    }
+
+    public void setSafetyConcern(Boolean safetyConcern) {
+        this.safetyConcern = safetyConcern;
+    }
+
+    public Boolean getEssentialServiceInterrupted() {
+        return essentialServiceInterrupted;
+    }
+
+    public void setEssentialServiceInterrupted(Boolean essentialServiceInterrupted) {
+        this.essentialServiceInterrupted = essentialServiceInterrupted;
+    }
+
+    public Boolean getRecurringIssue() {
+        return recurringIssue;
+    }
+
+    public void setRecurringIssue(Boolean recurringIssue) {
+        this.recurringIssue = recurringIssue;
     }
 }

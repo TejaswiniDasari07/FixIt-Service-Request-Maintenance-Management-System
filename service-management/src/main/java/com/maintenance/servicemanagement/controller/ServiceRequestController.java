@@ -1,5 +1,6 @@
 package com.maintenance.servicemanagement.controller;
 
+import com.maintenance.servicemanagement.dto.AiReviewRequestDto;
 import com.maintenance.servicemanagement.dto.MaintenanceNotesDto;
 import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
@@ -71,6 +72,16 @@ public class ServiceRequestController {
         return ResponseEntity.ok(
                 service.updateMaintenanceNotes(id, dto.getMaintenanceNotes(), currentUser)
         );
+    }
+
+    @PutMapping("/{id}/ai-review")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ServiceRequest> reviewAiSuggestion(
+            @PathVariable Long id,
+            @Valid @RequestBody AiReviewRequestDto dto,
+            @AuthenticationPrincipal Jwt jwt) {
+        User adminUser = authService.getUserByEmail(jwt.getSubject());
+        return ResponseEntity.ok(service.reviewAiSuggestion(id, dto, adminUser));
     }
 
     @PutMapping("/{requestId}/assign/{technicianId}")

@@ -35,6 +35,12 @@ export const requestsApi = {
       body: JSON.stringify({ maintenanceNotes })
     }),
 
+  reviewAiSuggestion: (requestId, payload) =>
+    apiRequest(`${BASE_PATH}/${requestId}/ai-review`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+
   remove: (id) =>
     apiRequest(`${BASE_PATH}/${id}`, {
       method: 'DELETE'

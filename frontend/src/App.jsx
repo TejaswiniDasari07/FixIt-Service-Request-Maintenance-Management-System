@@ -8,9 +8,41 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import PriorityBadge from './components/PriorityBadge';
 import { useAuth } from './context/AuthContext';
 import { requestsApi } from './api/requestsApi';
 import { techniciansApi } from './api/techniciansApi';
+import { aiApi } from './api/aiApi';
+
+const CATEGORIES = [
+  'Electrical',
+  'Plumbing',
+  'HVAC',
+  'Civil',
+  'Cleaning',
+  'IT Support',
+  'Other'
+];
+
+const LOCATION_TYPES = [
+  'Classroom',
+  'Laboratory',
+  'Office',
+  'Washroom',
+  'Corridor',
+  'Hostel',
+  'Cafeteria',
+  'Server Room',
+  'Outdoor / Parking',
+  'Utility Room'
+];
+
+function formatConfidence(value) {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
+    return null;
+  }
+  return `${Math.round(value * 100)}%`;
+}
 
 function DashboardContent() {
   const { user } = useAuth();
@@ -36,10 +68,24 @@ function DashboardContent() {
     title: '',
     description: '',
     location: '',
+    locationType: 'Office',
+    peopleAffected: 1,
+    safetyConcern: false,
+    essentialServiceInterrupted: false,
+    recurringIssue: false,
+    category: '',
     priority: 'MEDIUM',
     status: 'PENDING',
     maintenanceNotes: ''
   });
+
+  const [aiAnalysis, setAiAnalysis] = useState(null);
+  const [analyzingAi, setAnalyzingAi] = useState(false);
+  const [aiError, setAiError] = useState('');
+
+  const [reviewCategory, setReviewCategory] = useState('Other');
+  const [reviewPriority, setReviewPriority] = useState('MEDIUM');
+  const [savingReview, setSavingReview] = useState(false);
 
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -115,15 +161,24 @@ function DashboardContent() {
   }, [isAdmin]);
 
   const handleChange = (e) => {
+    const value =
+      e.target.type === 'checkbox'
+        ? e.target.checked
+        : e.target.name === 'peopleAffected'
+        ? Math.max(0, Number(e.target.value) || 0)
+        : e.target.value;
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: value
     });
   };
 
   const openDetails = (request) => {
     setSelectedRequest(request);
     setNotesDraft(request.maintenanceNotes || '');
+    setReviewCategory(request.category || request.predictedCategory || 'Other');
+    setReviewPriority(request.priority || request.suggestedPriority || 'MEDIUM');
     setMessage('');
     setError('');
   };
@@ -134,10 +189,18 @@ function DashboardContent() {
       title: '',
       description: '',
       location: '',
+      locationType: 'Office',
+      peopleAffected: 1,
+      safetyConcern: false,
+      essentialServiceInterrupted: false,
+      recurringIssue: false,
+      category: '',
       priority: 'MEDIUM',
       status: 'PENDING',
       maintenanceNotes: ''
     });
+    setAiAnalysis(null);
+    setAiError('');
     setTechnicianId('');
     setShowForm(true);
     setSelectedRequest(null);
@@ -152,6 +215,45 @@ function DashboardContent() {
     setShowForm(false);
     setEditingId(null);
     setTechnicianId('');
+    setAiAnalysis(null);
+    setAiError('');
+  };
+
+  const handleAnalyzeWithAi = async () => {
+    if (!formData.description.trim()) {
+      setAiError('Please enter a complaint description before running AI analysis.');
+      return;
+    }
+
+    setAnalyzingAi(true);
+    setAiError('');
+    setAiAnalysis(null);
+
+    try {
+      const result = await aiApi.analyze({
+        description: formData.description.trim(),
+        category: formData.category || undefined,
+        locationType: formData.locationType,
+        peopleAffected: Number(formData.peopleAffected) || 0,
+        safetyConcern: Boolean(formData.safetyConcern),
+        essentialServiceInterrupted: Boolean(formData.essentialServiceInterrupted),
+        recurringIssue: Boolean(formData.recurringIssue)
+      });
+
+      setAiAnalysis(result);
+
+      if (result.aiAvailable) {
+        setFormData((prev) => ({
+          ...prev,
+          category: result.predictedCategory || prev.category,
+          priority: result.suggestedPriority || prev.priority
+        }));
+      }
+    } catch (err) {
+      setAiError(err.message || 'AI analysis unavailable.');
+    } finally {
+      setAnalyzingAi(false);
+    }
   };
 
   const handleEdit = (request) => {
@@ -160,10 +262,18 @@ function DashboardContent() {
       title: request.title || '',
       description: request.description || '',
       location: request.location || '',
+      locationType: request.locationType || 'Office',
+      peopleAffected: request.peopleAffected ?? 1,
+      safetyConcern: Boolean(request.safetyConcern),
+      essentialServiceInterrupted: Boolean(request.essentialServiceInterrupted),
+      recurringIssue: Boolean(request.recurringIssue),
+      category: request.category || '',
       priority: request.priority || 'MEDIUM',
       status: request.status || 'PENDING',
       maintenanceNotes: request.maintenanceNotes || ''
     });
+    setAiAnalysis(null);
+    setAiError('');
     setTechnicianId(
       request.technician?.id ? String(request.technician.id) : ''
     );
@@ -186,6 +296,12 @@ function DashboardContent() {
       title: formData.title,
       description: formData.description,
       location: formData.location,
+      locationType: formData.locationType,
+      peopleAffected: Number(formData.peopleAffected) || 0,
+      safetyConcern: Boolean(formData.safetyConcern),
+      essentialServiceInterrupted: Boolean(formData.essentialServiceInterrupted),
+      recurringIssue: Boolean(formData.recurringIssue),
+      category: formData.category || undefined,
       priority: formData.priority,
       status: editingId ? formData.status : 'PENDING',
       maintenanceNotes:
@@ -215,6 +331,49 @@ function DashboardContent() {
       );
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleSaveAiReview = async (acceptSuggested) => {
+    if (!selectedRequest) return;
+    setSavingReview(true);
+    setMessage('');
+    setError('');
+
+    const payload = acceptSuggested
+      ? {
+          confirmedCategory:
+            selectedRequest.predictedCategory ||
+            selectedRequest.category ||
+            'Other',
+          confirmedPriority:
+            selectedRequest.suggestedPriority ||
+            selectedRequest.priority ||
+            'MEDIUM'
+        }
+      : {
+          confirmedCategory: reviewCategory,
+          confirmedPriority: reviewPriority
+        };
+
+    try {
+      const updated = await requestsApi.reviewAiSuggestion(
+        selectedRequest.id,
+        payload
+      );
+      setSelectedRequest(updated);
+      setReviewCategory(updated.category || 'Other');
+      setReviewPriority(updated.priority || 'MEDIUM');
+      setMessage(
+        updated.aiOverridden
+          ? 'AI suggestion overridden and saved.'
+          : 'AI suggestion accepted and confirmed.'
+      );
+      await fetchRequests();
+    } catch (err) {
+      setError(err.message || 'Unable to save AI review.');
+    } finally {
+      setSavingReview(false);
     }
   };
 
@@ -308,6 +467,7 @@ function DashboardContent() {
       (request.title || '').toLowerCase().includes(search) ||
       (request.description || '').toLowerCase().includes(search) ||
       (request.location || '').toLowerCase().includes(search) ||
+      (request.category || '').toLowerCase().includes(search) ||
       (request.technician?.name || '').toLowerCase().includes(search);
 
     const matchesStatus =
@@ -454,6 +614,7 @@ function DashboardContent() {
             onChange={(e) => setPriorityFilter(e.target.value)}
           >
             <option value="ALL">All Priorities</option>
+            <option value="CRITICAL">Critical</option>
             <option value="HIGH">High</option>
             <option value="MEDIUM">Medium</option>
             <option value="LOW">Low</option>
@@ -469,6 +630,7 @@ function DashboardContent() {
                 <tr>
                   <th>Request ID</th>
                   <th>Issue</th>
+                  <th>Category</th>
                   <th>Location</th>
                   <th>Priority</th>
                   <th>Status</th>
@@ -485,11 +647,14 @@ function DashboardContent() {
                       <td>
                         <strong>{request.title}</strong>
                       </td>
+                      <td>
+                        <span className="ai-category-pill">
+                          {request.category || request.predictedCategory || 'Uncategorized'}
+                        </span>
+                      </td>
                       <td>{request.location}</td>
                       <td>
-                        <span className={`priority ${request.priority?.toLowerCase()}`}>
-                          {request.priority}
-                        </span>
+                        <PriorityBadge priority={request.priority} />
                       </td>
                       <td>
                         <span className={`status ${request.status?.toLowerCase()}`}>
@@ -509,7 +674,7 @@ function DashboardContent() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="7" className="empty-message">
+                    <td colSpan="8" className="empty-message">
                       {requests.length === 0
                         ? isTechnician
                           ? 'No service requests are currently assigned to you.'
@@ -573,6 +738,149 @@ function DashboardContent() {
                 required
               />
 
+              {!isTechnician && (
+                <div className="ai-context-box">
+                  <h4>Context &amp; AI Assistance</h4>
+
+                  <label>Location Type</label>
+                  <select
+                    name="locationType"
+                    value={formData.locationType}
+                    onChange={handleChange}
+                  >
+                    {LOCATION_TYPES.map((loc) => (
+                      <option key={loc} value={loc}>
+                        {loc}
+                      </option>
+                    ))}
+                  </select>
+
+                  <label>People Affected</label>
+                  <input
+                    type="number"
+                    name="peopleAffected"
+                    min="0"
+                    max="100000"
+                    value={formData.peopleAffected}
+                    onChange={handleChange}
+                  />
+
+                  <div className="ai-checkbox-grid">
+                    <label className="ai-checkbox-label">
+                      <input
+                        type="checkbox"
+                        name="safetyConcern"
+                        checked={Boolean(formData.safetyConcern)}
+                        onChange={handleChange}
+                      />
+                      Safety concern (risk of injury, shock, fire, hazard)
+                    </label>
+
+                    <label className="ai-checkbox-label">
+                      <input
+                        type="checkbox"
+                        name="essentialServiceInterrupted"
+                        checked={Boolean(formData.essentialServiceInterrupted)}
+                        onChange={handleChange}
+                      />
+                      Essential service interrupted
+                    </label>
+
+                    <label className="ai-checkbox-label">
+                      <input
+                        type="checkbox"
+                        name="recurringIssue"
+                        checked={Boolean(formData.recurringIssue)}
+                        onChange={handleChange}
+                      />
+                      Recurring issue
+                    </label>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="ai-analyze-btn"
+                    disabled={analyzingAi}
+                    onClick={handleAnalyzeWithAi}
+                  >
+                    {analyzingAi ? 'Analyzing complaint...' : '✨ Analyze with AI'}
+                  </button>
+
+                  {aiError && (
+                    <div className="error-message" style={{ marginTop: 10, marginBottom: 0 }}>
+                      {aiError}
+                    </div>
+                  )}
+
+                  {aiAnalysis && !aiAnalysis.aiAvailable && (
+                    <div className="ai-result-card unavailable">
+                      <strong>AI analysis unavailable</strong>
+                      <p className="ai-meta-text">
+                        {aiAnalysis.reason ||
+                          'You can still submit this request normally.'}
+                      </p>
+                    </div>
+                  )}
+
+                  {aiAnalysis && aiAnalysis.aiAvailable && (
+                    <div className="ai-result-card">
+                      <div className="ai-result-row">
+                        <span>
+                          <strong>Category:</strong>{' '}
+                          <span className="ai-category-pill">
+                            {aiAnalysis.predictedCategory || 'Unknown'}
+                          </span>
+                          {formatConfidence(aiAnalysis.categoryConfidence) && (
+                            <small style={{ color: '#647187', marginLeft: 6 }}>
+                              ({formatConfidence(aiAnalysis.categoryConfidence)})
+                            </small>
+                          )}
+                        </span>
+                        <PriorityBadge priority={aiAnalysis.suggestedPriority} />
+                      </div>
+
+                      {aiAnalysis.requiresAdminReview && (
+                        <span className="ai-badge-review">Admin Review Required</span>
+                      )}
+
+                      {aiAnalysis.reason && (
+                        <p className="ai-meta-text">{aiAnalysis.reason}</p>
+                      )}
+
+                      {aiAnalysis.priorityConfidence !== null &&
+                        aiAnalysis.priorityConfidence !== undefined && (
+                          <p className="ai-meta-text">
+                            Priority confidence:{' '}
+                            <strong>{formatConfidence(aiAnalysis.priorityConfidence)}</strong>
+                          </p>
+                        )}
+
+                      {aiAnalysis.safetyEscalated && aiAnalysis.emergencyGuidance && (
+                        <div className="ai-safety-banner">
+                          <strong>⚠ Safety Warning:</strong>{' '}
+                          {aiAnalysis.emergencyGuidance}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <label>Category</label>
+              <select
+                name="category"
+                value={formData.category}
+                onChange={handleChange}
+                disabled={isTechnician}
+              >
+                <option value="">Auto-detect on submit</option>
+                {CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+
               <label>Priority</label>
               <select
                 name="priority"
@@ -580,9 +888,10 @@ function DashboardContent() {
                 onChange={handleChange}
                 disabled={isTechnician}
               >
-                <option value="HIGH">High</option>
-                <option value="MEDIUM">Medium</option>
-                <option value="LOW">Low</option>
+                <option value="LOW">LOW (Neutral)</option>
+                <option value="MEDIUM">MEDIUM (Informational)</option>
+                <option value="HIGH">HIGH (Warning)</option>
+                <option value="CRITICAL">CRITICAL (Urgent)</option>
               </select>
 
               {isAdmin && (
@@ -680,10 +989,15 @@ function DashboardContent() {
 
               <div className="detail-grid">
                 <div className="detail-item">
-                  <label>Priority</label>
-                  <span className={`priority ${selectedRequest.priority?.toLowerCase()}`}>
-                    {selectedRequest.priority}
+                  <label>Category</label>
+                  <span className="ai-category-pill">
+                    {selectedRequest.category || selectedRequest.predictedCategory || 'Uncategorized'}
                   </span>
+                </div>
+
+                <div className="detail-item">
+                  <label>Priority</label>
+                  <PriorityBadge priority={selectedRequest.priority} />
                 </div>
 
                 <div className="detail-item">
@@ -692,6 +1006,112 @@ function DashboardContent() {
                     {selectedRequest.status?.replace('_', ' ')}
                   </span>
                 </div>
+
+                <div className="detail-item">
+                  <label>AI Status</label>
+                  {selectedRequest.aiOverridden ? (
+                    <span className="ai-badge-override">Admin Overridden</span>
+                  ) : selectedRequest.aiRequiresAdminReview ? (
+                    <span className="ai-badge-review">Review Pending</span>
+                  ) : selectedRequest.aiAvailable ? (
+                    <span className="ai-category-pill">AI Analyzed</span>
+                  ) : (
+                    <span className="ai-category-pill">AI Unavailable</span>
+                  )}
+                </div>
+              </div>
+
+              <div className="detail-item ai-review-box">
+                <label>AI Analysis &amp; Triage Details</label>
+                {selectedRequest.aiAvailable ? (
+                  <>
+                    <p>
+                      <strong>Predicted Category:</strong>{' '}
+                      {selectedRequest.predictedCategory || '—'}
+                      {formatConfidence(selectedRequest.categoryConfidence) &&
+                        ` (${formatConfidence(selectedRequest.categoryConfidence)} confidence)`}
+                      {selectedRequest.categorySource && ` • ${selectedRequest.categorySource}`}
+                    </p>
+                    <p>
+                      <strong>Suggested Priority:</strong>{' '}
+                      {selectedRequest.suggestedPriority || '—'}
+                      {formatConfidence(selectedRequest.priorityConfidence) &&
+                        ` (${formatConfidence(selectedRequest.priorityConfidence)} confidence)`}
+                      {selectedRequest.prioritySource && ` • ${selectedRequest.prioritySource}`}
+                    </p>
+                    {selectedRequest.aiReason && (
+                      <p className="ai-meta-text">{selectedRequest.aiReason}</p>
+                    )}
+                    {selectedRequest.aiSafetyEscalated && selectedRequest.aiEmergencyGuidance && (
+                      <div className="ai-safety-banner">
+                        <strong>⚠ Safety Guidance:</strong>{' '}
+                        {selectedRequest.aiEmergencyGuidance}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <p className="ai-meta-text">
+                    {selectedRequest.aiErrorMessage ||
+                      'AI analysis unavailable for this request.'}
+                  </p>
+                )}
+
+                {selectedRequest.aiReviewedAt && (
+                  <p className="ai-meta-text" style={{ marginTop: 8 }}>
+                    Reviewed by <strong>{selectedRequest.aiReviewedByName || 'Admin'}</strong>{' '}
+                    on {formatDate(selectedRequest.aiReviewedAt)}
+                    {selectedRequest.aiOverridden ? ' (Overridden)' : ' (Accepted)'}
+                  </p>
+                )}
+
+                {isAdmin && (
+                  <div style={{ marginTop: 12, borderTop: '1px solid #e2e8f0', paddingTop: 10 }}>
+                    <label>Admin Review — Confirm or Override</label>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+                      <select
+                        value={reviewCategory}
+                        onChange={(e) => setReviewCategory(e.target.value)}
+                        style={{ flex: 1, minWidth: 140, padding: '8px 10px', borderRadius: 6, border: '1px solid #cbd5e1' }}
+                      >
+                        {CATEGORIES.map((cat) => (
+                          <option key={cat} value={cat}>
+                            {cat}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        value={reviewPriority}
+                        onChange={(e) => setReviewPriority(e.target.value)}
+                        style={{ flex: 1, minWidth: 140, padding: '8px 10px', borderRadius: 6, border: '1px solid #cbd5e1' }}
+                      >
+                        <option value="LOW">LOW (Neutral)</option>
+                        <option value="MEDIUM">MEDIUM (Informational)</option>
+                        <option value="HIGH">HIGH (Warning)</option>
+                        <option value="CRITICAL">CRITICAL (Urgent)</option>
+                      </select>
+                    </div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      {selectedRequest.predictedCategory && selectedRequest.suggestedPriority && (
+                        <button
+                          type="button"
+                          className="view-btn"
+                          disabled={savingReview}
+                          onClick={() => handleSaveAiReview(true)}
+                        >
+                          Accept AI Suggestion
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="edit-btn"
+                        disabled={savingReview}
+                        onClick={() => handleSaveAiReview(false)}
+                      >
+                        {savingReview ? 'Saving...' : 'Save Confirmed Review'}
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {selectedRequest.createdByName && (

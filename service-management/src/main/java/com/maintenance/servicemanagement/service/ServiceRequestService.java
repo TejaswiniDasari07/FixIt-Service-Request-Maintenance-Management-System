@@ -1,5 +1,8 @@
 package com.maintenance.servicemanagement.service;
 
+import com.maintenance.servicemanagement.dto.AiAnalysisResponseDto;
+import com.maintenance.servicemanagement.dto.AiAnalyzeRequestDto;
+import com.maintenance.servicemanagement.dto.AiReviewRequestDto;
 import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
 import com.maintenance.servicemanagement.entity.Role;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
@@ -11,8 +14,10 @@ import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 @Service
 public class ServiceRequestService {
@@ -20,15 +25,24 @@ public class ServiceRequestService {
     private static final String DEFAULT_PRIORITY = "MEDIUM";
     private static final String DEFAULT_STATUS = "PENDING";
     private static final String STATUS_CANCELLED = "CANCELLED";
+    private static final Map<String, Integer> PRIORITY_RANK = Map.of(
+            "LOW", 0,
+            "MEDIUM", 1,
+            "HIGH", 2,
+            "CRITICAL", 3
+    );
 
     private final ServiceRequestRepository repository;
     private final TechnicianService technicianService;
+    private final AiIntegrationService aiIntegrationService;
 
     public ServiceRequestService(
             ServiceRequestRepository repository,
-            TechnicianService technicianService) {
+            TechnicianService technicianService,
+            AiIntegrationService aiIntegrationService) {
         this.repository = repository;
         this.technicianService = technicianService;
+        this.aiIntegrationService = aiIntegrationService;
     }
 
     @Transactional
@@ -37,13 +51,72 @@ public class ServiceRequestService {
             throw new ForbiddenException("Technicians cannot create new service requests.");
         }
 
+        String normalizedLocationType = aiIntegrationService.normalizeLocationType(dto.getLocationType());
+        int peopleAffected = dto.getPeopleAffected() != null ? Math.max(0, dto.getPeopleAffected()) : 1;
+        boolean safetyConcern = Boolean.TRUE.equals(dto.getSafetyConcern());
+        boolean essentialInterrupted = Boolean.TRUE.equals(dto.getEssentialServiceInterrupted());
+        boolean recurringIssue = Boolean.TRUE.equals(dto.getRecurringIssue());
+
+        // Invoke AI microservice without blocking creation if Flask is unavailable.
+        AiAnalyzeRequestDto aiInput = new AiAnalyzeRequestDto();
+        aiInput.setDescription(dto.getDescription().trim());
+        aiInput.setCategory(dto.getCategory());
+        aiInput.setLocationType(normalizedLocationType);
+        aiInput.setPeopleAffected(peopleAffected);
+        aiInput.setSafetyConcern(safetyConcern);
+        aiInput.setEssentialServiceInterrupted(essentialInterrupted);
+        aiInput.setRecurringIssue(recurringIssue);
+        AiAnalysisResponseDto aiResult = aiIntegrationService.analyzeComplaint(aiInput);
+
         ServiceRequest request = new ServiceRequest();
         request.setTitle(dto.getTitle().trim());
         request.setDescription(dto.getDescription().trim());
         request.setLocation(dto.getLocation().trim());
-        request.setPriority(normalizeOrDefault(dto.getPriority(), DEFAULT_PRIORITY));
+        request.setLocationType(normalizedLocationType);
+        request.setPeopleAffected(peopleAffected);
+        request.setSafetyConcern(safetyConcern);
+        request.setEssentialServiceInterrupted(essentialInterrupted);
+        request.setRecurringIssue(recurringIssue);
         request.setStatus(DEFAULT_STATUS);
         request.setCreatedBy(currentUser);
+
+        // Persist immutable AI analysis audit fields
+        request.setAiAvailable(aiResult.aiAvailable());
+        request.setPredictedCategory(aiResult.predictedCategory());
+        request.setCategoryConfidence(aiResult.categoryConfidence());
+        request.setCategoryModelName(aiResult.categoryModelName());
+        request.setCategorySource(aiResult.categorySource());
+        request.setSuggestedPriority(aiResult.suggestedPriority());
+        request.setPriorityConfidence(aiResult.priorityConfidence());
+        request.setPriorityModelName(aiResult.priorityModelName());
+        request.setPrioritySource(aiResult.prioritySource());
+        request.setAiReason(truncate(aiResult.reason(), 2000));
+        request.setAiEmergencyGuidance(truncate(aiResult.emergencyGuidance(), 1000));
+        request.setAiSafetyEscalated(aiResult.safetyEscalated());
+        request.setAiRequiresAdminReview(aiResult.requiresAdminReview());
+        request.setAiErrorMessage(
+                aiResult.aiAvailable() ? null : truncate(aiResult.statusMessage(), 500)
+        );
+
+        // Final initial category (never silently losing user input)
+        String initialCategory = (dto.getCategory() != null && !dto.getCategory().isBlank())
+                ? dto.getCategory().trim()
+                : (aiResult.predictedCategory() != null ? aiResult.predictedCategory() : "Other");
+        request.setCategory(initialCategory);
+
+        // Final initial priority (safety escalation always floors priority safely)
+        String requestedPriority = (dto.getPriority() != null && !dto.getPriority().isBlank())
+                ? normalizeOrDefault(dto.getPriority(), DEFAULT_PRIORITY)
+                : (aiResult.suggestedPriority() != null ? aiResult.suggestedPriority() : DEFAULT_PRIORITY);
+
+        if (aiResult.safetyEscalated() && aiResult.suggestedPriority() != null) {
+            int reqRank = PRIORITY_RANK.getOrDefault(requestedPriority, 1);
+            int safeRank = PRIORITY_RANK.getOrDefault(aiResult.suggestedPriority(), 2);
+            if (safeRank > reqRank) {
+                requestedPriority = aiResult.suggestedPriority();
+            }
+        }
+        request.setPriority(requestedPriority);
 
         Technician assignedTechnician = null;
         if (currentUser.getRole() == Role.ADMIN && dto.getTechnicianId() != null) {
@@ -58,6 +131,31 @@ public class ServiceRequestService {
         }
 
         return savedRequest;
+    }
+
+    @Transactional
+    public ServiceRequest reviewAiSuggestion(Long id, AiReviewRequestDto dto, User adminUser) {
+        if (adminUser.getRole() != Role.ADMIN) {
+            throw new ForbiddenException("Only administrators can review or override AI suggestions.");
+        }
+
+        ServiceRequest request = findByIdOrThrow(id);
+        String confirmedCategory = dto.getConfirmedCategory().trim();
+        String confirmedPriority = normalizeOrDefault(dto.getConfirmedPriority(), DEFAULT_PRIORITY);
+
+        boolean categoryChanged = request.getPredictedCategory() != null
+                && !request.getPredictedCategory().equalsIgnoreCase(confirmedCategory);
+        boolean priorityChanged = request.getSuggestedPriority() != null
+                && !request.getSuggestedPriority().equalsIgnoreCase(confirmedPriority);
+
+        request.setCategory(confirmedCategory);
+        request.setPriority(confirmedPriority);
+        request.setAiOverridden(categoryChanged || priorityChanged);
+        request.setAiRequiresAdminReview(false);
+        request.setAiReviewedBy(adminUser);
+        request.setAiReviewedAt(LocalDateTime.now());
+
+        return repository.saveAndFlush(request);
     }
 
     @Transactional(readOnly = true)
@@ -293,5 +391,12 @@ public class ServiceRequestService {
             return defaultValue;
         }
         return value.trim().toUpperCase(Locale.ROOT);
+    }
+
+    private String truncate(String value, int maxLen) {
+        if (value == null) {
+            return null;
+        }
+        return value.length() <= maxLen ? value : value.substring(0, maxLen);
     }
 }

@@ -37,6 +37,79 @@ public class ServiceRequest {
     @JoinColumn(name = "created_by_user_id")
     private User createdBy;
 
+    // Structured complaint context for AI priority prediction
+    @Column(name = "location_type", length = 100)
+    private String locationType;
+
+    @Column(name = "people_affected")
+    private Integer peopleAffected;
+
+    @Column(name = "safety_concern", nullable = false)
+    private boolean safetyConcern = false;
+
+    @Column(name = "essential_service_interrupted", nullable = false)
+    private boolean essentialServiceInterrupted = false;
+
+    @Column(name = "recurring_issue", nullable = false)
+    private boolean recurringIssue = false;
+
+    // Final confirmed category + immutable AI suggestion audit fields
+    @Column(name = "category", length = 100)
+    private String category;
+
+    @Column(name = "predicted_category", length = 100)
+    private String predictedCategory;
+
+    @Column(name = "category_confidence")
+    private Double categoryConfidence;
+
+    @Column(name = "category_model_name", length = 150)
+    private String categoryModelName;
+
+    @Column(name = "category_source", length = 64)
+    private String categorySource;
+
+    @Column(name = "suggested_priority", length = 32)
+    private String suggestedPriority;
+
+    @Column(name = "priority_confidence")
+    private Double priorityConfidence;
+
+    @Column(name = "priority_model_name", length = 150)
+    private String priorityModelName;
+
+    @Column(name = "priority_source", length = 64)
+    private String prioritySource;
+
+    @Column(name = "ai_reason", length = 2000)
+    private String aiReason;
+
+    @Column(name = "ai_emergency_guidance", length = 1000)
+    private String aiEmergencyGuidance;
+
+    @Column(name = "ai_safety_escalated", nullable = false)
+    private boolean aiSafetyEscalated = false;
+
+    @Column(name = "ai_requires_admin_review", nullable = false)
+    private boolean aiRequiresAdminReview = false;
+
+    @Column(name = "ai_available", nullable = false)
+    private boolean aiAvailable = false;
+
+    @Column(name = "ai_error_message", length = 500)
+    private String aiErrorMessage;
+
+    @Column(name = "ai_overridden", nullable = false)
+    private boolean aiOverridden = false;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ai_reviewed_by_user_id")
+    private User aiReviewedBy;
+
+    @Column(name = "ai_reviewed_at")
+    private LocalDateTime aiReviewedAt;
+
     // Technician Assignment
     @ManyToOne
     @JoinColumn(name = "technician_id")
@@ -155,5 +228,197 @@ public class ServiceRequest {
 
     public String getCreatedByEmail() {
         return createdBy != null ? createdBy.getEmail() : null;
+    }
+
+    public String getLocationType() {
+        return locationType;
+    }
+
+    public void setLocationType(String locationType) {
+        this.locationType = locationType;
+    }
+
+    public Integer getPeopleAffected() {
+        return peopleAffected;
+    }
+
+    public void setPeopleAffected(Integer peopleAffected) {
+        this.peopleAffected = peopleAffected;
+    }
+
+    public boolean isSafetyConcern() {
+        return safetyConcern;
+    }
+
+    public void setSafetyConcern(boolean safetyConcern) {
+        this.safetyConcern = safetyConcern;
+    }
+
+    public boolean isEssentialServiceInterrupted() {
+        return essentialServiceInterrupted;
+    }
+
+    public void setEssentialServiceInterrupted(boolean essentialServiceInterrupted) {
+        this.essentialServiceInterrupted = essentialServiceInterrupted;
+    }
+
+    public boolean isRecurringIssue() {
+        return recurringIssue;
+    }
+
+    public void setRecurringIssue(boolean recurringIssue) {
+        this.recurringIssue = recurringIssue;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getPredictedCategory() {
+        return predictedCategory;
+    }
+
+    public void setPredictedCategory(String predictedCategory) {
+        this.predictedCategory = predictedCategory;
+    }
+
+    public Double getCategoryConfidence() {
+        return categoryConfidence;
+    }
+
+    public void setCategoryConfidence(Double categoryConfidence) {
+        this.categoryConfidence = categoryConfidence;
+    }
+
+    public String getCategoryModelName() {
+        return categoryModelName;
+    }
+
+    public void setCategoryModelName(String categoryModelName) {
+        this.categoryModelName = categoryModelName;
+    }
+
+    public String getCategorySource() {
+        return categorySource;
+    }
+
+    public void setCategorySource(String categorySource) {
+        this.categorySource = categorySource;
+    }
+
+    public String getSuggestedPriority() {
+        return suggestedPriority;
+    }
+
+    public void setSuggestedPriority(String suggestedPriority) {
+        this.suggestedPriority = suggestedPriority;
+    }
+
+    public Double getPriorityConfidence() {
+        return priorityConfidence;
+    }
+
+    public void setPriorityConfidence(Double priorityConfidence) {
+        this.priorityConfidence = priorityConfidence;
+    }
+
+    public String getPriorityModelName() {
+        return priorityModelName;
+    }
+
+    public void setPriorityModelName(String priorityModelName) {
+        this.priorityModelName = priorityModelName;
+    }
+
+    public String getPrioritySource() {
+        return prioritySource;
+    }
+
+    public void setPrioritySource(String prioritySource) {
+        this.prioritySource = prioritySource;
+    }
+
+    public String getAiReason() {
+        return aiReason;
+    }
+
+    public void setAiReason(String aiReason) {
+        this.aiReason = aiReason;
+    }
+
+    public String getAiEmergencyGuidance() {
+        return aiEmergencyGuidance;
+    }
+
+    public void setAiEmergencyGuidance(String aiEmergencyGuidance) {
+        this.aiEmergencyGuidance = aiEmergencyGuidance;
+    }
+
+    public boolean isAiSafetyEscalated() {
+        return aiSafetyEscalated;
+    }
+
+    public void setAiSafetyEscalated(boolean aiSafetyEscalated) {
+        this.aiSafetyEscalated = aiSafetyEscalated;
+    }
+
+    public boolean isAiRequiresAdminReview() {
+        return aiRequiresAdminReview;
+    }
+
+    public void setAiRequiresAdminReview(boolean aiRequiresAdminReview) {
+        this.aiRequiresAdminReview = aiRequiresAdminReview;
+    }
+
+    public boolean isAiAvailable() {
+        return aiAvailable;
+    }
+
+    public void setAiAvailable(boolean aiAvailable) {
+        this.aiAvailable = aiAvailable;
+    }
+
+    public String getAiErrorMessage() {
+        return aiErrorMessage;
+    }
+
+    public void setAiErrorMessage(String aiErrorMessage) {
+        this.aiErrorMessage = aiErrorMessage;
+    }
+
+    public boolean isAiOverridden() {
+        return aiOverridden;
+    }
+
+    public void setAiOverridden(boolean aiOverridden) {
+        this.aiOverridden = aiOverridden;
+    }
+
+    public User getAiReviewedBy() {
+        return aiReviewedBy;
+    }
+
+    public void setAiReviewedBy(User aiReviewedBy) {
+        this.aiReviewedBy = aiReviewedBy;
+    }
+
+    public LocalDateTime getAiReviewedAt() {
+        return aiReviewedAt;
+    }
+
+    public void setAiReviewedAt(LocalDateTime aiReviewedAt) {
+        this.aiReviewedAt = aiReviewedAt;
+    }
+
+    public String getAiReviewedByName() {
+        return aiReviewedBy != null ? aiReviewedBy.getFullName() : null;
+    }
+
+    public String getAiReviewedByEmail() {
+        return aiReviewedBy != null ? aiReviewedBy.getEmail() : null;
     }
 }
