@@ -110,6 +110,9 @@ public class ServiceRequest {
     @Column(name = "ai_reviewed_at")
     private LocalDateTime aiReviewedAt;
 
+    @Column(name = "assignment_override_reason", length = 500)
+    private String assignmentOverrideReason;
+
     // Technician Assignment
     @ManyToOne
     @JoinColumn(name = "technician_id")
@@ -420,5 +423,13 @@ public class ServiceRequest {
 
     public String getAiReviewedByEmail() {
         return aiReviewedBy != null ? aiReviewedBy.getEmail() : null;
+    }
+
+    public String getAssignmentOverrideReason() {
+        return assignmentOverrideReason;
+    }
+
+    public void setAssignmentOverrideReason(String assignmentOverrideReason) {
+        this.assignmentOverrideReason = assignmentOverrideReason;
     }
 }

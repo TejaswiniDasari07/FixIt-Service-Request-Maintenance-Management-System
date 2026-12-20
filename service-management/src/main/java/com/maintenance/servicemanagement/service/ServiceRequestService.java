@@ -3,11 +3,13 @@ package com.maintenance.servicemanagement.service;
 import com.maintenance.servicemanagement.dto.AiAnalysisResponseDto;
 import com.maintenance.servicemanagement.dto.AiAnalyzeRequestDto;
 import com.maintenance.servicemanagement.dto.AiReviewRequestDto;
+import com.maintenance.servicemanagement.dto.AssignTechnicianRequestDto;
 import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
 import com.maintenance.servicemanagement.entity.Role;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
 import com.maintenance.servicemanagement.entity.Technician;
 import com.maintenance.servicemanagement.entity.User;
+import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ForbiddenException;
 import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
@@ -203,9 +205,45 @@ public class ServiceRequestService {
 
     @Transactional
     public ServiceRequest assignTechnician(Long requestId, Long technicianId) {
+        return assignTechnician(requestId, technicianId, null);
+    }
+
+    @Transactional
+    public ServiceRequest assignTechnician(
+            Long requestId, Long technicianId, AssignTechnicianRequestDto options) {
         ServiceRequest request = findByIdOrThrow(requestId);
+        String currentStatus = normalizeOrDefault(request.getStatus(), DEFAULT_STATUS);
+
+        if ("COMPLETED".equals(currentStatus) || STATUS_CANCELLED.equals(currentStatus)) {
+            throw new ConflictException(
+                    "Cannot assign a technician to a " + currentStatus + " request."
+            );
+        }
+
         Technician oldTechnician = request.getTechnician();
+        if (oldTechnician != null && oldTechnician.getId().equals(technicianId)) {
+            throw new ConflictException("This technician is already assigned to this request.");
+        }
+
         Technician newTechnician = technicianService.getTechnicianById(technicianId);
+        boolean isAvailable = "AVAILABLE".equalsIgnoreCase(newTechnician.getAvailability());
+
+        boolean override = options != null && Boolean.TRUE.equals(options.getOverrideUnavailable());
+        String overrideReason = options != null && options.getOverrideReason() != null
+                ? options.getOverrideReason().trim()
+                : "";
+
+        if (!isAvailable) {
+            if (!override || overrideReason.isEmpty()) {
+                throw new ConflictException(
+                        "Technician is currently " + newTechnician.getAvailability()
+                                + ". Provide an explicit override and reason to assign."
+                );
+            }
+            request.setAssignmentOverrideReason(overrideReason);
+        } else {
+            request.setAssignmentOverrideReason(null);
+        }
 
         request.setTechnician(newTechnician);
         ServiceRequest savedRequest = repository.saveAndFlush(request);
@@ -224,6 +262,7 @@ public class ServiceRequestService {
         Technician oldTechnician = request.getTechnician();
 
         request.setTechnician(null);
+        request.setAssignmentOverrideReason(null);
         ServiceRequest savedRequest = repository.saveAndFlush(request);
 
         if (oldTechnician != null) {

@@ -519,6 +519,43 @@ td strong {
   padding: 14px;
 }
 
+/* Technician Recommendation Cards */
+.rec-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 11px 12px;
+  margin-top: 8px;
+}
+
+.rec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rec-score {
+  display: inline-block;
+  background: #e2edff;
+  color: #1e40af;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+
+.rec-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #475569;
+  margin: 6px 0;
+}
+
 .status.pending {
   background: #fff1d6;
   color: #a96500;

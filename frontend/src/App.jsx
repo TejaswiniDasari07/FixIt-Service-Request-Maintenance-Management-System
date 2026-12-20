@@ -87,6 +87,14 @@ function DashboardContent() {
   const [reviewPriority, setReviewPriority] = useState('MEDIUM');
   const [savingReview, setSavingReview] = useState(false);
 
+  const [recommendationsData, setRecommendationsData] = useState(null);
+  const [loadingRecs, setLoadingRecs] = useState(false);
+  const [recError, setRecError] = useState('');
+  const [manualTechId, setManualTechId] = useState('');
+  const [overrideUnavailable, setOverrideUnavailable] = useState(false);
+  const [overrideReason, setOverrideReason] = useState('');
+  const [assigningTech, setAssigningTech] = useState(false);
+
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -179,8 +187,53 @@ function DashboardContent() {
     setNotesDraft(request.maintenanceNotes || '');
     setReviewCategory(request.category || request.predictedCategory || 'Other');
     setReviewPriority(request.priority || request.suggestedPriority || 'MEDIUM');
+    setRecommendationsData(null);
+    setRecError('');
+    setManualTechId(request.technician?.id ? String(request.technician.id) : '');
+    setOverrideUnavailable(false);
+    setOverrideReason('');
     setMessage('');
     setError('');
+  };
+
+  const handleLoadRecommendations = async (requestId) => {
+    setLoadingRecs(true);
+    setRecError('');
+    try {
+      const data = await techniciansApi.recommend(requestId);
+      setRecommendationsData(data);
+    } catch (err) {
+      setRecError(err.message || 'Unable to load technician recommendations.');
+    } finally {
+      setLoadingRecs(false);
+    }
+  };
+
+  const handleAssignTechnician = async (techId, options = null) => {
+    if (!selectedRequest || !techId) return;
+    setAssigningTech(true);
+    setRecError('');
+    setError('');
+    setMessage('');
+
+    try {
+      const updated = await requestsApi.assignTechnician(
+        selectedRequest.id,
+        Number(techId),
+        options
+      );
+      setSelectedRequest(updated);
+      setManualTechId(updated.technician?.id ? String(updated.technician.id) : '');
+      setOverrideUnavailable(false);
+      setOverrideReason('');
+      setMessage('Technician assigned successfully!');
+      await Promise.all([fetchRequests(), fetchTechnicians()]);
+      setRecommendationsData(null);
+    } catch (err) {
+      setRecError(err.message || 'Unable to assign technician.');
+    } finally {
+      setAssigningTech(false);
+    }
   };
 
   const openForm = () => {
@@ -1132,10 +1185,167 @@ function DashboardContent() {
                     <p>Phone: {selectedRequest.technician.phone}</p>
                     <p>Specialization: {selectedRequest.technician.specialization}</p>
                     <p>Availability: {selectedRequest.technician.availability}</p>
+                    {selectedRequest.assignmentOverrideReason && (
+                      <p className="ai-meta-text">
+                        <strong>Override Reason:</strong>{' '}
+                        {selectedRequest.assignmentOverrideReason}
+                      </p>
+                    )}
                   </>
                 ) : (
                   <p>No technician assigned.</p>
                 )}
+
+                {isAdmin &&
+                  selectedRequest.status !== 'COMPLETED' &&
+                  selectedRequest.status !== 'CANCELLED' && (
+                    <div className="ai-review-box" style={{ marginTop: 12 }}>
+                      <div className="ai-result-row">
+                        <strong style={{ fontSize: 13 }}>
+                          Intelligent Technician Recommendation
+                        </strong>
+                        <button
+                          type="button"
+                          className="view-btn"
+                          disabled={loadingRecs}
+                          onClick={() => handleLoadRecommendations(selectedRequest.id)}
+                        >
+                          {loadingRecs
+                            ? 'Loading...'
+                            : recommendationsData
+                            ? 'Refresh Recommendations'
+                            : 'Get Recommendations'}
+                        </button>
+                      </div>
+                      <small style={{ color: '#647187', display: 'block', marginBottom: 6 }}>
+                        Rule-based weighted scoring: Specialization 50% • Availability 25% • Workload 25%
+                      </small>
+
+                      {recError && (
+                        <div className="error-message" style={{ marginTop: 8, marginBottom: 8 }}>
+                          {recError}
+                        </div>
+                      )}
+
+                      {recommendationsData && (
+                        <div>
+                          <p className="ai-meta-text">{recommendationsData.message}</p>
+                          {recommendationsData.recommendations.map((rec) => (
+                            <div key={rec.technicianId} className="rec-card">
+                              <div className="rec-header">
+                                <strong>{rec.technicianName}</strong>
+                                <span className="rec-score">
+                                  Score: {rec.score}/100
+                                </span>
+                              </div>
+                              <div className="rec-stats">
+                                <span>{rec.specialization}</span>
+                                <span>• {rec.availability}</span>
+                                <span>• Active: {rec.activeWorkload}</span>
+                                <span>• Pending: {rec.pendingCount}</span>
+                              </div>
+                              <p className="ai-meta-text">{rec.reason}</p>
+                              <button
+                                type="button"
+                                className="primary-btn"
+                                style={{ marginTop: 8, padding: '7px 12px', fontSize: 12 }}
+                                disabled={
+                                  assigningTech ||
+                                  selectedRequest.technician?.id === rec.technicianId
+                                }
+                                onClick={() => handleAssignTechnician(rec.technicianId)}
+                              >
+                                {selectedRequest.technician?.id === rec.technicianId
+                                  ? 'Already Assigned'
+                                  : assigningTech
+                                  ? 'Assigning...'
+                                  : 'Assign Technician'}
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div style={{ marginTop: 12, borderTop: '1px solid #e2e8f0', paddingTop: 10 }}>
+                        <label>Manual Assignment</label>
+                        <select
+                          value={manualTechId}
+                          onChange={(e) => setManualTechId(e.target.value)}
+                          style={{
+                            width: '100%',
+                            padding: '8px 10px',
+                            borderRadius: 6,
+                            border: '1px solid #cbd5e1',
+                            marginBottom: 8
+                          }}
+                        >
+                          <option value="">Select technician...</option>
+                          {technicians.map((tech) => (
+                            <option key={tech.id} value={tech.id}>
+                              {tech.name} — {tech.specialization} ({tech.availability})
+                            </option>
+                          ))}
+                        </select>
+
+                        {(() => {
+                          const picked = technicians.find(
+                            (t) => String(t.id) === String(manualTechId)
+                          );
+                          const isBusy = picked && picked.availability !== 'AVAILABLE';
+                          if (!isBusy) return null;
+                          return (
+                            <div style={{ marginBottom: 8 }}>
+                              <label className="ai-checkbox-label" style={{ marginBottom: 6 }}>
+                                <input
+                                  type="checkbox"
+                                  checked={overrideUnavailable}
+                                  onChange={(e) => setOverrideUnavailable(e.target.checked)}
+                                />
+                                Override unavailable ({picked.availability}) status
+                              </label>
+                              {overrideUnavailable && (
+                                <input
+                                  type="text"
+                                  value={overrideReason}
+                                  onChange={(e) => setOverrideReason(e.target.value)}
+                                  placeholder="Required reason for override..."
+                                  style={{
+                                    width: '100%',
+                                    padding: '8px 10px',
+                                    borderRadius: 6,
+                                    border: '1px solid #cbd5e1'
+                                  }}
+                                />
+                              )}
+                            </div>
+                          );
+                        })()}
+
+                        <button
+                          type="button"
+                          className="edit-btn"
+                          disabled={assigningTech || !manualTechId}
+                          onClick={() => {
+                            const picked = technicians.find(
+                              (t) => String(t.id) === String(manualTechId)
+                            );
+                            const isBusy = picked && picked.availability !== 'AVAILABLE';
+                            handleAssignTechnician(
+                              manualTechId,
+                              isBusy
+                                ? {
+                                    overrideUnavailable,
+                                    overrideReason
+                                  }
+                                : null
+                            );
+                          }}
+                        >
+                          {assigningTech ? 'Assigning...' : 'Confirm Manual Assignment'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
               </div>
 
               <div className="detail-item">

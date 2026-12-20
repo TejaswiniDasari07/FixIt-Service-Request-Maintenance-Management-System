@@ -21,6 +21,8 @@ public interface ServiceRequestRepository
 
     long countByTechnicianIdAndStatusNotIn(Long technicianId, Collection<String> statuses);
 
+    long countByTechnicianIdAndStatusIgnoreCase(Long technicianId, String status);
+
     List<ServiceRequest> findByCreatedById(Long userId);
 
     @Query("SELECT sr FROM ServiceRequest sr WHERE sr.technician.user.id = :userId")

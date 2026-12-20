@@ -1,6 +1,7 @@
 package com.maintenance.servicemanagement.controller;
 
 import com.maintenance.servicemanagement.dto.AiReviewRequestDto;
+import com.maintenance.servicemanagement.dto.AssignTechnicianRequestDto;
 import com.maintenance.servicemanagement.dto.MaintenanceNotesDto;
 import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
@@ -88,8 +89,9 @@ public class ServiceRequestController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ServiceRequest> assignTechnician(
             @PathVariable Long requestId,
-            @PathVariable Long technicianId) {
-        return ResponseEntity.ok(service.assignTechnician(requestId, technicianId));
+            @PathVariable Long technicianId,
+            @Valid @RequestBody(required = false) AssignTechnicianRequestDto options) {
+        return ResponseEntity.ok(service.assignTechnician(requestId, technicianId, options));
     }
 
     @PutMapping("/{requestId}/unassign")

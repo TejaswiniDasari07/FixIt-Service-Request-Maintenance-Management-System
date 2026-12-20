@@ -19,9 +19,10 @@ export const requestsApi = {
       body: JSON.stringify(payload)
     }),
 
-  assignTechnician: (requestId, technicianId) =>
+  assignTechnician: (requestId, technicianId, options) =>
     apiRequest(`${BASE_PATH}/${requestId}/assign/${technicianId}`, {
-      method: 'PUT'
+      method: 'PUT',
+      ...(options ? { body: JSON.stringify(options) } : {})
     }),
 
   unassignTechnician: (requestId) =>

@@ -22,5 +22,11 @@ export const techniciansApi = {
   remove: (id) =>
     apiRequest(`${BASE_PATH}/${id}`, {
       method: 'DELETE'
+    }),
+
+  recommend: (requestId) =>
+    apiRequest(`${BASE_PATH}/recommend`, {
+      method: 'POST',
+      body: JSON.stringify({ requestId })
     })
 };

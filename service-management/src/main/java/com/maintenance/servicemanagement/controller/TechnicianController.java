@@ -1,11 +1,15 @@
 package com.maintenance.servicemanagement.controller;
 
 import com.maintenance.servicemanagement.dto.TechnicianInputDto;
+import com.maintenance.servicemanagement.dto.TechnicianRecommendRequestDto;
+import com.maintenance.servicemanagement.dto.TechnicianRecommendationResponseDto;
 import com.maintenance.servicemanagement.entity.Technician;
+import com.maintenance.servicemanagement.service.TechnicianRecommendationService;
 import com.maintenance.servicemanagement.service.TechnicianService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,9 +19,22 @@ import java.util.List;
 public class TechnicianController {
 
     private final TechnicianService technicianService;
+    private final TechnicianRecommendationService recommendationService;
 
-    public TechnicianController(TechnicianService technicianService) {
+    public TechnicianController(
+            TechnicianService technicianService,
+            TechnicianRecommendationService recommendationService) {
         this.technicianService = technicianService;
+        this.recommendationService = recommendationService;
+    }
+
+    @PostMapping("/recommend")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<TechnicianRecommendationResponseDto> recommendTechnicians(
+            @Valid @RequestBody TechnicianRecommendRequestDto request) {
+        return ResponseEntity.ok(
+                recommendationService.recommendForRequest(request.getRequestId())
+        );
     }
 
     @GetMapping
