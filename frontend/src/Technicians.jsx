@@ -15,6 +15,10 @@ function Technicians() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  const [loginTarget, setLoginTarget] = useState(null);
+  const [loginPassword, setLoginPassword] = useState('');
+  const [creatingLogin, setCreatingLogin] = useState(false);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -177,6 +181,35 @@ function Technicians() {
     }
   };
 
+  // Create login account for an existing technician without one
+  const openCreateLogin = (technician) => {
+    setLoginTarget(technician);
+    setLoginPassword('');
+    setMessage('');
+    setError('');
+  };
+
+  const handleCreateLogin = async (e) => {
+    e.preventDefault();
+    if (!loginTarget) return;
+    setCreatingLogin(true);
+    setMessage('');
+    setError('');
+    try {
+      await techniciansApi.createLogin(loginTarget.id, loginPassword);
+      setMessage(
+        `Login account created for ${loginTarget.email}! They can now sign in at /login.`
+      );
+      setLoginTarget(null);
+      setLoginPassword('');
+      await fetchTechnicians();
+    } catch (err) {
+      setError(err.message || 'Unable to create technician login account.');
+    } finally {
+      setCreatingLogin(false);
+    }
+  };
+
   // Search technicians
   const filteredTechnicians = technicians.filter((technician) => {
     const search = searchTerm.toLowerCase();
@@ -321,6 +354,16 @@ function Technicians() {
                       </td>
 
                       <td className="tech-actions">
+
+                        {!technician.userId && (
+                          <button
+                            className="tech-primary-btn"
+                            style={{ padding: '7px 10px', fontSize: 11, marginRight: 5 }}
+                            onClick={() => openCreateLogin(technician)}
+                          >
+                            Create Login
+                          </button>
+                        )}
 
                         <button
                           className="tech-edit-btn"
@@ -505,6 +548,62 @@ function Technicians() {
 
         </div>
 
+      )}
+
+      {/* Create Login Modal for Existing Technician */}
+      {loginTarget && (
+        <div className="tech-modal-overlay" onClick={() => setLoginTarget(null)}>
+          <div className="tech-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="tech-modal-header">
+              <h2>Create Technician Login</h2>
+              <button
+                className="tech-close-btn"
+                onClick={() => setLoginTarget(null)}
+              >
+                ×
+              </button>
+            </div>
+            <form onSubmit={handleCreateLogin}>
+              <label>Technician</label>
+              <input type="text" value={loginTarget.name} readOnly disabled />
+
+              <label>Login Email</label>
+              <input type="email" value={loginTarget.email} readOnly disabled />
+
+              <label>Initial Password</label>
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="At least 8 characters"
+                minLength={8}
+                maxLength={72}
+                autoComplete="new-password"
+                required
+              />
+              <small style={{ color: '#647187', marginTop: '-12px', marginBottom: '16px' }}>
+                Assigns the TECHNICIAN role automatically (BCrypt hashed).
+              </small>
+
+              <div className="tech-form-actions">
+                <button
+                  type="button"
+                  className="tech-cancel-btn"
+                  onClick={() => setLoginTarget(null)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="tech-primary-btn"
+                  disabled={creatingLogin}
+                >
+                  {creatingLogin ? 'Creating...' : 'Create Login'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
 
     </div>

@@ -1,6 +1,7 @@
 package com.maintenance.servicemanagement.controller;
 
 import com.maintenance.servicemanagement.dto.TechnicianInputDto;
+import com.maintenance.servicemanagement.dto.TechnicianLoginDto;
 import com.maintenance.servicemanagement.dto.TechnicianRecommendRequestDto;
 import com.maintenance.servicemanagement.dto.TechnicianRecommendationResponseDto;
 import com.maintenance.servicemanagement.entity.Technician;
@@ -60,6 +61,15 @@ public class TechnicianController {
             @Valid @RequestBody TechnicianInputDto technician) {
         Technician updatedTechnician = technicianService.updateTechnician(id, technician);
         return ResponseEntity.ok(updatedTechnician);
+    }
+
+    @PostMapping("/{id}/login")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Technician> createTechnicianLogin(
+            @PathVariable Long id,
+            @Valid @RequestBody TechnicianLoginDto dto) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(technicianService.createLoginForTechnician(id, dto.getPassword()));
     }
 
     @DeleteMapping("/{id}")

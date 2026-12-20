@@ -28,5 +28,11 @@ export const techniciansApi = {
     apiRequest(`${BASE_PATH}/recommend`, {
       method: 'POST',
       body: JSON.stringify({ requestId })
+    }),
+
+  createLogin: (id, password) =>
+    apiRequest(`${BASE_PATH}/${id}/login`, {
+      method: 'POST',
+      body: JSON.stringify({ password })
     })
 };

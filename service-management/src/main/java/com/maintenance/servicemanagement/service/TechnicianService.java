@@ -133,6 +133,44 @@ public class TechnicianService {
     }
 
     @Transactional
+    public Technician createLoginForTechnician(Long id, String password) {
+        Technician technician = getTechnicianById(id);
+
+        if (technician.getUser() != null) {
+            throw new ConflictException("This technician already has a linked login account.");
+        }
+
+        if (technician.getEmail() == null || technician.getEmail().isBlank()) {
+            throw new ConflictException("Technician must have an email address before creating a login.");
+        }
+
+        String normalizedEmail = normalizeEmail(technician.getEmail());
+        User existingUser = userRepository.findByEmail(normalizedEmail).orElse(null);
+        if (existingUser != null) {
+            if (existingUser.getRole() != Role.TECHNICIAN) {
+                throw new ConflictException(
+                        "An account with this email already exists with role " + existingUser.getRole() + "."
+                );
+            }
+            if (technicianRepository.findByUserId(existingUser.getId()).isPresent()) {
+                throw new ConflictException("This technician login account is already linked.");
+            }
+            technician.setUser(existingUser);
+        } else {
+            User techUser = new User();
+            techUser.setFullName(technician.getName() != null ? technician.getName().trim() : normalizedEmail);
+            techUser.setEmail(normalizedEmail);
+            techUser.setPhone(technician.getPhone());
+            techUser.setPassword(passwordEncoder.encode(password));
+            techUser.setRole(Role.TECHNICIAN);
+            techUser.setEnabled(true);
+            technician.setUser(userRepository.save(techUser));
+        }
+
+        return technicianRepository.save(technician);
+    }
+
+    @Transactional
     public void deleteTechnician(Long id) {
         if (!technicianRepository.existsById(id)) {
             throw new ResourceNotFoundException("Technician not found: " + id);
