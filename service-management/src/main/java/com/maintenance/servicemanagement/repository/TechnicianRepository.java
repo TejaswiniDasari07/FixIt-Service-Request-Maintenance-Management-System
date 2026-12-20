@@ -2,6 +2,8 @@ package com.maintenance.servicemanagement.repository;
 
 import com.maintenance.servicemanagement.entity.Technician;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -14,4 +16,7 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
     boolean existsByEmail(String email);
 
     boolean existsByEmailAndIdNot(String email, Long id);
+
+    @Query("SELECT t FROM Technician t WHERE t.user.id = :userId")
+    Optional<Technician> findByUserId(@Param("userId") Long userId);
 }

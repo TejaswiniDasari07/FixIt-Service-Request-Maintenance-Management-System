@@ -25,10 +25,13 @@ public class ServiceRequestInputDto {
     private String priority;
 
     @Pattern(
-            regexp = "(?i)^(PENDING|IN_PROGRESS|COMPLETED)$",
-            message = "Status must be PENDING, IN_PROGRESS, or COMPLETED."
+            regexp = "(?i)^(PENDING|IN_PROGRESS|COMPLETED|CANCELLED)$",
+            message = "Status must be PENDING, IN_PROGRESS, COMPLETED, or CANCELLED."
     )
     private String status;
+
+    @Size(max = 2000, message = "Maintenance notes must be at most 2000 characters.")
+    private String maintenanceNotes;
 
     /** Optional technician ID for atomic assign/reassign during create or update. */
     private Long technicianId;
@@ -90,5 +93,13 @@ public class ServiceRequestInputDto {
 
     public void setUnassignTechnician(Boolean unassignTechnician) {
         this.unassignTechnician = unassignTechnician;
+    }
+
+    public String getMaintenanceNotes() {
+        return maintenanceNotes;
+    }
+
+    public void setMaintenanceNotes(String maintenanceNotes) {
+        this.maintenanceNotes = maintenanceNotes;
     }
 }

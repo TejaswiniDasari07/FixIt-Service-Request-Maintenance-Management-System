@@ -3,3 +3,11 @@
 spring.datasource.url=jdbc:mysql://localhost:3306/service_management
 spring.datasource.username=root
 spring.datasource.password=CHANGE_ME
+
+# Use at least 32 random characters for HS256 JWT signing
+app.jwt.secret=REPLACE_WITH_AT_LEAST_32_RANDOM_CHARACTERS_SECRET_KEY
+
+# Optional bootstrap ADMIN user created on first startup
+app.bootstrap.admin.name=System Admin
+app.bootstrap.admin.email=admin@fixit.local
+app.bootstrap.admin.password=CHANGE_ME_STRONG_PASSWORD

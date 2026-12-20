@@ -1,0 +1,188 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #17243a 0%, #2454a6 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 34px 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #17243a;
+  margin-bottom: 10px;
+}
+
+.auth-card h1 {
+  font-size: 22px;
+  color: #17243a;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: #647187;
+  font-size: 14px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #42516a;
+  margin-bottom: 6px;
+}
+
+.auth-form input {
+  width: 100%;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #263247;
+  background: #ffffff;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #2454a6;
+  box-shadow: 0 0 0 3px rgba(36, 84, 166, 0.12);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  border: none;
+  background: #2454a6;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 4px;
+  transition: 0.2s;
+}
+
+.auth-submit-btn:hover {
+  background: #173e82;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #647187;
+}
+
+.auth-footer a {
+  color: #2454a6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: #42516a;
+  background: #f5f7fb;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.role-badge.admin {
+  background: #e2edff;
+  color: #1e40af;
+}
+
+.role-badge.technician {
+  background: #fff1d6;
+  color: #a96500;
+}
+
+.role-badge.user {
+  background: #e2f4e8;
+  color: #247342;
+}
+
+.status.cancelled {
+  background: #eceff4;
+  color: #5a6578;
+}
+
+.logout-btn {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.sidebar-user-card {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.sidebar-user-card strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-user-card small {
+  display: block;
+  color: #a9b5c7;
+  font-size: 11px;
+  margin-top: 3px;
+}

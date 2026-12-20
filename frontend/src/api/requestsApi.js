@@ -29,6 +29,12 @@ export const requestsApi = {
       method: 'PUT'
     }),
 
+  updateNotes: (requestId, maintenanceNotes) =>
+    apiRequest(`${BASE_PATH}/${requestId}/notes`, {
+      method: 'PUT',
+      body: JSON.stringify({ maintenanceNotes })
+    }),
+
   remove: (id) =>
     apiRequest(`${BASE_PATH}/${id}`, {
       method: 'DELETE'

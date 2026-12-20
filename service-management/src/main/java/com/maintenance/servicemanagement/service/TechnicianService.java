@@ -1,11 +1,13 @@
 package com.maintenance.servicemanagement.service;
 
 import com.maintenance.servicemanagement.dto.TechnicianInputDto;
+import com.maintenance.servicemanagement.entity.Role;
 import com.maintenance.servicemanagement.entity.Technician;
 import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
 import com.maintenance.servicemanagement.repository.TechnicianRepository;
+import com.maintenance.servicemanagement.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,16 +19,19 @@ public class TechnicianService {
 
     private static final String AVAILABILITY_AVAILABLE = "AVAILABLE";
     private static final String AVAILABILITY_BUSY = "BUSY";
-    private static final String STATUS_COMPLETED = "COMPLETED";
+    private static final List<String> INACTIVE_STATUSES = List.of("COMPLETED", "CANCELLED");
 
     private final TechnicianRepository technicianRepository;
     private final ServiceRequestRepository serviceRequestRepository;
+    private final UserRepository userRepository;
 
     public TechnicianService(
             TechnicianRepository technicianRepository,
-            ServiceRequestRepository serviceRequestRepository) {
+            ServiceRequestRepository serviceRequestRepository,
+            UserRepository userRepository) {
         this.technicianRepository = technicianRepository;
         this.serviceRequestRepository = serviceRequestRepository;
+        this.userRepository = userRepository;
     }
 
     @Transactional(readOnly = true)
@@ -55,6 +60,7 @@ public class TechnicianService {
         technician.setSpecialization(dto.getSpecialization().trim());
         // New technicians have no active assigned requests yet.
         technician.setAvailability(AVAILABILITY_AVAILABLE);
+        linkUserIfMatching(technician);
 
         return technicianRepository.save(technician);
     }
@@ -72,6 +78,7 @@ public class TechnicianService {
         existingTechnician.setEmail(normalizedEmail);
         existingTechnician.setPhone(dto.getPhone().trim());
         existingTechnician.setSpecialization(dto.getSpecialization().trim());
+        linkUserIfMatching(existingTechnician);
 
         Technician savedTechnician = technicianRepository.save(existingTechnician);
         updateTechnicianAvailability(savedTechnician);
@@ -85,7 +92,7 @@ public class TechnicianService {
     @Transactional
     public void updateTechnicianAvailability(Technician technician) {
         boolean hasActiveRequests = serviceRequestRepository
-                .existsByTechnicianIdAndStatusNotIgnoreCase(technician.getId(), STATUS_COMPLETED);
+                .existsByTechnicianIdAndStatusNotIn(technician.getId(), INACTIVE_STATUSES);
 
         String targetAvailability = hasActiveRequests ? AVAILABILITY_BUSY : AVAILABILITY_AVAILABLE;
         if (!targetAvailability.equals(technician.getAvailability())) {
@@ -111,5 +118,17 @@ public class TechnicianService {
 
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private void linkUserIfMatching(Technician technician) {
+        if (technician.getUser() != null) {
+            return;
+        }
+        userRepository.findByEmail(technician.getEmail()).ifPresent(user -> {
+            if (user.getRole() == Role.TECHNICIAN
+                    && technicianRepository.findByUserId(user.getId()).isEmpty()) {
+                technician.setUser(user);
+            }
+        });
     }
 }

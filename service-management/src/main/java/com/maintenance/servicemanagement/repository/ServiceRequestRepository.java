@@ -2,7 +2,12 @@ package com.maintenance.servicemanagement.repository;
 
 import com.maintenance.servicemanagement.entity.ServiceRequest;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import java.util.Collection;
+import java.util.List;
 
 @Repository
 public interface ServiceRequestRepository
@@ -12,5 +17,12 @@ public interface ServiceRequestRepository
 
     boolean existsByTechnicianIdAndStatusNotIgnoreCase(Long technicianId, String status);
 
-    long countByTechnicianIdAndStatusNotIgnoreCase(Long technicianId, String status);
+    boolean existsByTechnicianIdAndStatusNotIn(Long technicianId, Collection<String> statuses);
+
+    long countByTechnicianIdAndStatusNotIn(Long technicianId, Collection<String> statuses);
+
+    List<ServiceRequest> findByCreatedById(Long userId);
+
+    @Query("SELECT sr FROM ServiceRequest sr WHERE sr.technician.user.id = :userId")
+    List<ServiceRequest> findByAssignedTechnicianUserId(@Param("userId") Long userId);
 }

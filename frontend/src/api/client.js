@@ -2,6 +2,12 @@ const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 ).replace(/\/$/, '');
 
+let unauthorizedHandler = null;
+
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = handler;
+}
+
 async function parseErrorMessage(response) {
   const contentType = response.headers.get('content-type') || '';
 
@@ -36,11 +42,22 @@ export async function apiRequest(path, options = {}) {
   };
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
+    credentials: 'include',
     ...options,
     headers
   });
 
   if (!response.ok) {
+    if (
+      response.status === 401 &&
+      !path.startsWith('/api/auth/login') &&
+      !path.startsWith('/api/auth/register') &&
+      !path.startsWith('/api/auth/me') &&
+      unauthorizedHandler
+    ) {
+      unauthorizedHandler();
+    }
+
     const message = await parseErrorMessage(response);
     const error = new Error(message);
     error.status = response.status;

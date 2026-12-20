@@ -1,6 +1,7 @@
 
 package com.maintenance.servicemanagement.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -26,6 +27,16 @@ public class ServiceRequest {
 
     private LocalDateTime createdAt;
 
+    private LocalDateTime updatedAt;
+
+    @Column(name = "maintenance_notes", length = 2000)
+    private String maintenanceNotes;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by_user_id")
+    private User createdBy;
+
     // Technician Assignment
     @ManyToOne
     @JoinColumn(name = "technician_id")
@@ -34,6 +45,12 @@ public class ServiceRequest {
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
     }
 
     // Getters and Setters
@@ -102,5 +119,41 @@ public class ServiceRequest {
 
     public void setTechnician(Technician technician) {
         this.technician = technician;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public String getMaintenanceNotes() {
+        return maintenanceNotes;
+    }
+
+    public void setMaintenanceNotes(String maintenanceNotes) {
+        this.maintenanceNotes = maintenanceNotes;
+    }
+
+    public User getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(User createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Long getCreatedByUserId() {
+        return createdBy != null ? createdBy.getId() : null;
+    }
+
+    public String getCreatedByName() {
+        return createdBy != null ? createdBy.getFullName() : null;
+    }
+
+    public String getCreatedByEmail() {
+        return createdBy != null ? createdBy.getEmail() : null;
     }
 }
