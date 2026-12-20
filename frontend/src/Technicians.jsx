@@ -20,7 +20,8 @@ function Technicians() {
     email: '',
     phone: '',
     specialization: '',
-    availability: 'AVAILABLE'
+    availability: 'AVAILABLE',
+    initialPassword: ''
   });
 
   // Fetch technicians
@@ -82,7 +83,8 @@ function Technicians() {
       email: '',
       phone: '',
       specialization: '',
-      availability: 'AVAILABLE'
+      availability: 'AVAILABLE',
+      initialPassword: ''
     });
 
     setShowForm(true);
@@ -105,7 +107,8 @@ function Technicians() {
       email: technician.email || '',
       phone: technician.phone || '',
       specialization: technician.specialization || '',
-      availability: technician.availability || 'AVAILABLE'
+      availability: technician.availability || 'AVAILABLE',
+      initialPassword: ''
     });
 
     setShowForm(true);
@@ -122,16 +125,25 @@ function Technicians() {
     setError('');
 
     try {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        specialization: formData.specialization,
+        availability: formData.availability,
+        ...(editingId ? {} : { initialPassword: formData.initialPassword })
+      };
+
       if (editingId) {
-        await techniciansApi.update(editingId, formData);
+        await techniciansApi.update(editingId, payload);
       } else {
-        await techniciansApi.create(formData);
+        await techniciansApi.create(payload);
       }
 
       setMessage(
         editingId
           ? 'Technician updated successfully!'
-          : 'Technician added successfully!'
+          : 'Technician and login account created successfully!'
       );
 
       closeForm();
@@ -263,6 +275,7 @@ function Technicians() {
                   <th>Phone</th>
                   <th>Specialization</th>
                   <th>Availability</th>
+                  <th>Login Account</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -297,6 +310,16 @@ function Technicians() {
                         </span>
                       </td>
 
+                      <td>
+                        <span
+                          className={`tech-availability ${
+                            technician.userId ? 'available' : 'busy'
+                          }`}
+                        >
+                          {technician.userId ? 'ACTIVE' : 'NO LOGIN'}
+                        </span>
+                      </td>
+
                       <td className="tech-actions">
 
                         <button
@@ -322,7 +345,7 @@ function Technicians() {
                 ) : (
 
                   <tr>
-                    <td colSpan="7" className="tech-empty">
+                    <td colSpan="8" className="tech-empty">
                       {technicians.length === 0
                         ? 'No technicians registered yet.'
                         : 'No matching technicians found.'}
@@ -419,6 +442,26 @@ function Technicians() {
                 <option value="Carpentry">Carpentry</option>
                 <option value="General Maintenance">General Maintenance</option>
               </select>
+
+              {!editingId && (
+                <>
+                  <label>Initial Login Password</label>
+                  <input
+                    type="password"
+                    name="initialPassword"
+                    value={formData.initialPassword}
+                    onChange={handleChange}
+                    placeholder="At least 8 characters"
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    required
+                  />
+                  <small style={{ color: '#647187', marginTop: '-12px', marginBottom: '16px' }}>
+                    Creates a linked TECHNICIAN login account (password is BCrypt hashed).
+                  </small>
+                </>
+              )}
 
               <label>Availability</label>
 

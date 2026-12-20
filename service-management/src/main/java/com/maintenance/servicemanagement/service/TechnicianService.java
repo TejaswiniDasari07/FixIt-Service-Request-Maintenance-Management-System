@@ -3,11 +3,13 @@ package com.maintenance.servicemanagement.service;
 import com.maintenance.servicemanagement.dto.TechnicianInputDto;
 import com.maintenance.servicemanagement.entity.Role;
 import com.maintenance.servicemanagement.entity.Technician;
+import com.maintenance.servicemanagement.entity.User;
 import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
 import com.maintenance.servicemanagement.repository.TechnicianRepository;
 import com.maintenance.servicemanagement.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,14 +26,17 @@ public class TechnicianService {
     private final TechnicianRepository technicianRepository;
     private final ServiceRequestRepository serviceRequestRepository;
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public TechnicianService(
             TechnicianRepository technicianRepository,
             ServiceRequestRepository serviceRequestRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
         this.technicianRepository = technicianRepository;
         this.serviceRequestRepository = serviceRequestRepository;
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional(readOnly = true)
@@ -60,7 +65,33 @@ public class TechnicianService {
         technician.setSpecialization(dto.getSpecialization().trim());
         // New technicians have no active assigned requests yet.
         technician.setAvailability(AVAILABILITY_AVAILABLE);
-        linkUserIfMatching(technician);
+
+        String initialPassword = dto.getInitialPassword();
+        if (initialPassword != null && !initialPassword.isBlank()) {
+            User existingUser = userRepository.findByEmail(normalizedEmail).orElse(null);
+            if (existingUser != null) {
+                if (existingUser.getRole() != Role.TECHNICIAN) {
+                    throw new ConflictException(
+                            "An account with this email already exists with role " + existingUser.getRole() + "."
+                    );
+                }
+                if (technicianRepository.findByUserId(existingUser.getId()).isPresent()) {
+                    throw new ConflictException("This technician login account is already linked.");
+                }
+                technician.setUser(existingUser);
+            } else {
+                User techUser = new User();
+                techUser.setFullName(dto.getName().trim());
+                techUser.setEmail(normalizedEmail);
+                techUser.setPhone(dto.getPhone().trim());
+                techUser.setPassword(passwordEncoder.encode(initialPassword));
+                techUser.setRole(Role.TECHNICIAN);
+                techUser.setEnabled(true);
+                technician.setUser(userRepository.save(techUser));
+            }
+        } else {
+            linkUserIfMatching(technician);
+        }
 
         return technicianRepository.save(technician);
     }

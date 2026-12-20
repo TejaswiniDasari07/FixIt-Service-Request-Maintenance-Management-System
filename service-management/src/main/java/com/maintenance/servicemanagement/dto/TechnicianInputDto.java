@@ -30,6 +30,13 @@ public class TechnicianInputDto {
     )
     private String availability;
 
+    /**
+     * Optional initial password for creating a linked TECHNICIAN login account
+     * atomically when an admin adds a new technician.
+     */
+    @Size(min = 8, max = 72, message = "Initial password must be between 8 and 72 characters.")
+    private String initialPassword;
+
     public String getName() {
         return name;
     }
@@ -68,5 +75,13 @@ public class TechnicianInputDto {
 
     public void setAvailability(String availability) {
         this.availability = availability;
+    }
+
+    public String getInitialPassword() {
+        return initialPassword;
+    }
+
+    public void setInitialPassword(String initialPassword) {
+        this.initialPassword = initialPassword;
     }
 }
