@@ -1,0 +1,467 @@
+{
+  "trained_at_utc": "2026-12-20T16:38:54.651486+00:00",
+  "dataset": {
+    "dataset_path": "maintenance_complaints.csv",
+    "raw_rows": 490,
+    "clean_unique_rows": 490,
+    "duplicates_removed": 0,
+    "data_origins": [
+      "synthetic_curated"
+    ],
+    "category_counts": {
+      "Civil": 70,
+      "Cleaning": 70,
+      "Electrical": 70,
+      "HVAC": 70,
+      "IT Support": 70,
+      "Other": 70,
+      "Plumbing": 70
+    }
+  },
+  "split": {
+    "strategy": "stratified train_test_split (80/20)",
+    "random_state": 42,
+    "train_size": 392,
+    "test_size": 98
+  },
+  "validation": "5-fold StratifiedKFold on training split only",
+  "selection_criterion": "Highest 5-fold CV macro F1-score (tie-break: CV accuracy)",
+  "selected_model": "Calibrated Linear SVM",
+  "labels": [
+    "Civil",
+    "Cleaning",
+    "Electrical",
+    "HVAC",
+    "IT Support",
+    "Other",
+    "Plumbing"
+  ],
+  "models": [
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "cv_5fold": {
+        "accuracy_mean": 0.6607,
+        "accuracy_std": 0.0456,
+        "precision_macro_mean": 0.6814,
+        "recall_macro_mean": 0.6615,
+        "f1_macro_mean": 0.6586,
+        "f1_macro_std": 0.0471,
+        "f1_weighted_mean": 0.6578
+      },
+      "test_set": {
+        "accuracy": 0.7347,
+        "precision_macro": 0.7578,
+        "recall_macro": 0.7347,
+        "f1_macro": 0.7271,
+        "f1_weighted": 0.7271,
+        "classification_report": {
+          "Civil": {
+            "precision": 0.6,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.7058823529411765,
+            "support": 14.0
+          },
+          "Cleaning": {
+            "precision": 0.6,
+            "recall": 0.42857142857142855,
+            "f1-score": 0.5,
+            "support": 14.0
+          },
+          "Electrical": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6896551724137931,
+            "support": 14.0
+          },
+          "HVAC": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 14.0
+          },
+          "IT Support": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 14.0
+          },
+          "Other": {
+            "precision": 0.9230769230769231,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8888888888888888,
+            "support": 14.0
+          },
+          "Plumbing": {
+            "precision": 0.7647058823529411,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.8387096774193549,
+            "support": 14.0
+          },
+          "accuracy": 0.7346938775510204,
+          "macro avg": {
+            "precision": 0.7577784960137901,
+            "recall": 0.7346938775510204,
+            "f1-score": 0.7271146797614115,
+            "support": 98.0
+          },
+          "weighted avg": {
+            "precision": 0.7577784960137901,
+            "recall": 0.7346938775510204,
+            "f1-score": 0.7271146797614113,
+            "support": 98.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n       Civil       0.60      0.86      0.71        14\n    Cleaning       0.60      0.43      0.50        14\n  Electrical       0.67      0.71      0.69        14\n        HVAC       0.75      0.86      0.80        14\n  IT Support       1.00      0.50      0.67        14\n       Other       0.92      0.86      0.89        14\n    Plumbing       0.76      0.93      0.84        14\n\n    accuracy                           0.73        98\n   macro avg       0.76      0.73      0.73        98\nweighted avg       0.76      0.73      0.73        98\n",
+        "confusion_matrix": [
+          [
+            12,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            6,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            10,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            12,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            2,
+            7,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "model_name": "Logistic Regression",
+      "cv_5fold": {
+        "accuracy_mean": 0.6939,
+        "accuracy_std": 0.0384,
+        "precision_macro_mean": 0.712,
+        "recall_macro_mean": 0.6946,
+        "f1_macro_mean": 0.6949,
+        "f1_macro_std": 0.0368,
+        "f1_weighted_mean": 0.694
+      },
+      "test_set": {
+        "accuracy": 0.7959,
+        "precision_macro": 0.7906,
+        "recall_macro": 0.7959,
+        "f1_macro": 0.7898,
+        "f1_weighted": 0.7898,
+        "classification_report": {
+          "Civil": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 14.0
+          },
+          "Cleaning": {
+            "precision": 0.7272727272727273,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.64,
+            "support": 14.0
+          },
+          "Electrical": {
+            "precision": 0.6153846153846154,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5925925925925926,
+            "support": 14.0
+          },
+          "HVAC": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1-score": 0.9333333333333333,
+            "support": 14.0
+          },
+          "IT Support": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 14.0
+          },
+          "Other": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.896551724137931,
+            "support": 14.0
+          },
+          "Plumbing": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.896551724137931,
+            "support": 14.0
+          },
+          "accuracy": 0.7959183673469388,
+          "macro avg": {
+            "precision": 0.7906177156177157,
+            "recall": 0.7959183673469389,
+            "f1-score": 0.7897514490617937,
+            "support": 98.0
+          },
+          "weighted avg": {
+            "precision": 0.7906177156177157,
+            "recall": 0.7959183673469388,
+            "f1-score": 0.7897514490617938,
+            "support": 98.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n       Civil       0.75      0.86      0.80        14\n    Cleaning       0.73      0.57      0.64        14\n  Electrical       0.62      0.57      0.59        14\n        HVAC       0.88      1.00      0.93        14\n  IT Support       0.83      0.71      0.77        14\n       Other       0.87      0.93      0.90        14\n    Plumbing       0.87      0.93      0.90        14\n\n    accuracy                           0.80        98\n   macro avg       0.79      0.80      0.79        98\nweighted avg       0.79      0.80      0.79        98\n",
+        "confusion_matrix": [
+          [
+            12,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            8,
+            2,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            10,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "model_name": "Calibrated Linear SVM",
+      "cv_5fold": {
+        "accuracy_mean": 0.6964,
+        "accuracy_std": 0.0315,
+        "precision_macro_mean": 0.7135,
+        "recall_macro_mean": 0.697,
+        "f1_macro_mean": 0.6978,
+        "f1_macro_std": 0.03,
+        "f1_weighted_mean": 0.6971
+      },
+      "test_set": {
+        "accuracy": 0.8061,
+        "precision_macro": 0.8084,
+        "recall_macro": 0.8061,
+        "f1_macro": 0.8038,
+        "f1_weighted": 0.8038,
+        "classification_report": {
+          "Civil": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 14.0
+          },
+          "Cleaning": {
+            "precision": 0.7272727272727273,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.64,
+            "support": 14.0
+          },
+          "Electrical": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6666666666666666,
+            "support": 14.0
+          },
+          "HVAC": {
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.9655172413793104,
+            "support": 14.0
+          },
+          "IT Support": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 14.0
+          },
+          "Other": {
+            "precision": 0.9230769230769231,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8888888888888888,
+            "support": 14.0
+          },
+          "Plumbing": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.896551724137931,
+            "support": 14.0
+          },
+          "accuracy": 0.8061224489795918,
+          "macro avg": {
+            "precision": 0.8083832833832835,
+            "recall": 0.8061224489795918,
+            "f1-score": 0.8038364700433664,
+            "support": 98.0
+          },
+          "weighted avg": {
+            "precision": 0.8083832833832834,
+            "recall": 0.8061224489795918,
+            "f1-score": 0.8038364700433666,
+            "support": 98.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n       Civil       0.75      0.86      0.80        14\n    Cleaning       0.73      0.57      0.64        14\n  Electrical       0.62      0.71      0.67        14\n        HVAC       0.93      1.00      0.97        14\n  IT Support       0.83      0.71      0.77        14\n       Other       0.92      0.86      0.89        14\n    Plumbing       0.87      0.93      0.90        14\n\n    accuracy                           0.81        98\n   macro avg       0.81      0.81      0.80        98\nweighted avg       0.81      0.81      0.80        98\n",
+        "confusion_matrix": [
+          [
+            12,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            10,
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            10,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            13
+          ]
+        ]
+      }
+    }
+  ]
+}

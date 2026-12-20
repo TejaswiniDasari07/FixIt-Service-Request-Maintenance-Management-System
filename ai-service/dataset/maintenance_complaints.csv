@@ -1,0 +1,491 @@
+description,category,data_origin
+The classroom fan is not working,Electrical,synthetic_curated
+Ceiling fan in room 204 stopped spinning suddenly,Electrical,synthetic_curated
+Tube light is flickering continuously in the corridor,Electrical,synthetic_curated
+Flourescent bulb flickring badly near the main staircase,Electrical,synthetic_curated
+Power socket near the back bench has no electricity,Electrical,synthetic_curated
+Wall outlet is dead and my laptop charger will not work,Electrical,synthetic_curated
+Main circuit breaker keeps tripping every ten minutes,Electrical,synthetic_curated
+MCB tripped on the second floor wing B panel,Electrical,synthetic_curated
+Electric switch board is sparking when we turn it on,Electrical,synthetic_curated
+Loose wiring exposed behind the seminar hall stage,Electrical,synthetic_curated
+Short circuit smell coming from the electrical distribution box,Electrical,synthetic_curated
+Complete power outage in block A offices since morning,Electrical,synthetic_curated
+Voltage fluctuation is damaging appliances in the staff room,Electrical,synthetic_curated
+Emergency exit lights are not glowing after power cut,Electrical,synthetic_curated
+Street light outside the hostel gate is completely dark,Electrical,synthetic_curated
+UPS backup battery is not holding charge during outages,Electrical,synthetic_curated
+Inverter stopped supplying power to the reception desk,Electrical,synthetic_curated
+Electric geyser in bathroom 3 is not heating water,Electrical,synthetic_curated
+Geaser indicator light is on but water stays cold,Electrical,synthetic_curated
+Mild electric shock felt from the metal body of the water cooler,Electrical,synthetic_curated
+Switch for the whiteboard spotlight is stuck and broken,Electrical,synthetic_curated
+Extension board socket melted slightly near desk five,Electrical,synthetic_curated
+Two LED panel lights in the library reading area are dead,Electrical,synthetic_curated
+Exhaust fan motor is humming loudly without rotating,Electrical,synthetic_curated
+Fuse blew out inside the hostel corridor lighting panel,Electrical,synthetic_curated
+Corridor night lamps stay off automatically after sunset,Electrical,synthetic_curated
+Generator failed to start during the afternoon blackout,Electrical,synthetic_curated
+Electrical meter box door is sparking and feels hot,Electrical,synthetic_curated
+Three pin plug point in lab 1 is loose and crackling,Electrical,synthetic_curated
+Earthing issue causing buzzing sound and small shocks on appliances,Electrical,synthetic_curated
+Fan regulator knob is jammed on maximum speed,Electrical,synthetic_curated
+Bathroom mirror lamp stopped turning on yesterday,Electrical,synthetic_curated
+Auditorium dimmers are flickering during presentations,Electrical,synthetic_curated
+Power strip in cubicle 12 burned out with smoke,Electrical,synthetic_curated
+Room heater tripped the bedroom wall breaker again,Electrical,synthetic_curated
+Stabilizer relay is clicking rapidly in the admin cabin,Electrical,synthetic_curated
+Hanging electric wire near the balcony door looks unsafe,Electrical,synthetic_curated
+Overhead floodlight on the parking pole is dead,Electrical,synthetic_curated
+No power supply to the ground floor coffee vending machine,Electrical,synthetic_curated
+Light swithc in conference room B is cracked and unresponsive,Electrical,synthetic_curated
+Buzzing noise coming from the fluorescent ballast overhead,Electrical,synthetic_curated
+Backup lights did not turn on during the power failure,Electrical,synthetic_curated
+Basement parking tube lights are completely out,Electrical,synthetic_curated
+Charging point beside seat 8 in the seminar hall is dead,Electrical,synthetic_curated
+Wall socket sparks briefly whenever a plug is inserted,Electrical,synthetic_curated
+Frequent voltage drop dimming all room lights,Electrical,synthetic_curated
+Geyser wiring near the junction box smells burnt,Electrical,synthetic_curated
+Electric bell at the main office reception is not ringing,Electrical,synthetic_curated
+Pantry microwave socket stopped giving power,Electrical,synthetic_curated
+Outdoor garden lamp post wiring is torn and exposed,Electrical,synthetic_curated
+Ceiling light fixture is dangling by two wires,Electrical,synthetic_curated
+Power distribution board keeps making popping sounds,Electrical,synthetic_curated
+No electricity in washroom lighting circuit,Electrical,synthetic_curated
+Fan speed drops very low even at the highest setting,Electrical,synthetic_curated
+Electrical socket cover broke off exposing live terminals,Electrical,synthetic_curated
+Reading lamp in hostel room 112 keeps shutting off,Electrical,synthetic_curated
+Basement sump pump electrical starter panel is dead,Electrical,synthetic_curated
+Lights in aisle 3 keep blinking on and off randomly,Electrical,synthetic_curated
+Main fuse box lock is hot and smells like melted plastic,Electrical,synthetic_curated
+Need replacement for four burnt LED bulbs in room 302,Electrical,synthetic_curated
+Phase failure left half of the floor without power,Electrical,synthetic_curated
+Old damaged electrical cable needs insulation or replacement,Electrical,synthetic_curated
+Reception chandelier has three bulbs that went out,Electrical,synthetic_curated
+Smart switch panel on the wall stopped responding to touch,Electrical,synthetic_curated
+Power cut off in just one classroom while others work,Electrical,synthetic_curated
+Burnt smell from ceiling fan capacitor in room 105,Electrical,synthetic_curated
+Two sockets under the front counter have no current,Electrical,synthetic_curated
+External light timer is not switching lamps on at night,Electrical,synthetic_curated
+Intermittent power trips whenever the kettle is plugged in,Electrical,synthetic_curated
+Broken plug socket near the bed inside dorm 4B,Electrical,synthetic_curated
+Water pipe is leaking continuously under the kitchen sink,Plumbing,synthetic_curated
+Tap in the ground floor washroom will not shut off completely,Plumbing,synthetic_curated
+Washbasin faucet is dripping water all night long,Plumbing,synthetic_curated
+Toilet flush tank is not refilling after flushing,Plumbing,synthetic_curated
+Commode flush handle is broken and stuck inside the cistern,Plumbing,synthetic_curated
+Drainage pipe is clogged and dirty water is backing up,Plumbing,synthetic_curated
+Sink drain in the cafeteria is completely blocked,Plumbing,synthetic_curated
+Shower head is broken and spraying water sideways,Plumbing,synthetic_curated
+Overhead water tank is overflowing onto the terrace floor,Plumbing,synthetic_curated
+There is no water supply in the third floor restrooms,Plumbing,synthetic_curated
+Very low water pressure coming from all taps in block C,Plumbing,synthetic_curated
+Pipe leakge behind the bathroom wall is soaking the floor,Plumbing,synthetic_curated
+Sewage water overflowing from the manhole near the canteen,Plumbing,synthetic_curated
+Urinal flush valve is leaking continuously in men's washroom,Plumbing,synthetic_curated
+Water is pooling around the base of the toilet bowl,Plumbing,synthetic_curated
+Jet spray pipe burst inside restroom stall number two,Plumbing,synthetic_curated
+Bathroom floor drain is cloged with hair and debris,Plumbing,synthetic_curated
+Main water inlet valve is jammed and cannot be turned,Plumbing,synthetic_curated
+Hot water pipeline joint is dripping steadily into a bucket,Plumbing,synthetic_curated
+Faucet handle came off completely in room 210 bathroom,Plumbing,synthetic_curated
+Slow draining sink causing standing water after washing hands,Plumbing,synthetic_curated
+Burst water pipe near the garden lawn flooding the walkway,Plumbing,synthetic_curated
+Water cooler drain hose detached and flooded the hallway,Plumbing,synthetic_curated
+Cistern lever is loose so the toilet keeps running constantly,Plumbing,synthetic_curated
+Bad drainage blockage making water rise from the shower trap,Plumbing,synthetic_curated
+Water seepage from leaking pipe inside the service shaft,Plumbing,synthetic_curated
+Broken stopcock under the washbasin spraying water everywhere,Plumbing,synthetic_curated
+Submersible water pump stopped pumping water to the roof tank,Plumbing,synthetic_curated
+Gutter downspout pipe is cracked and spilling rainwater,Plumbing,synthetic_curated
+No running water in the girls hostel east wing since 7 am,Plumbing,synthetic_curated
+Pantry sink trap is leaking onto the cabinet floor below,Plumbing,synthetic_curated
+Loose shower diverter valve keeps dripping cold water,Plumbing,synthetic_curated
+Float valve in the water storage tank is stuck open,Plumbing,synthetic_curated
+Water tap spout is corroded and leaking from the base,Plumbing,synthetic_curated
+Blocked outdoor storm drain flooding the front entrance,Plumbing,synthetic_curated
+Flexible supply hose behind the washing machine ruptured,Plumbing,synthetic_curated
+Rusty water is coming out of the washbasin tap in block B,Plumbing,synthetic_curated
+Leak inside the wall pipe leaving wet patches near the baseboard,Plumbing,synthetic_curated
+Washroom sink plug is stuck closed and water will not drain,Plumbing,synthetic_curated
+Hand shower holder snapped and the hose is leaking,Plumbing,synthetic_curated
+Underground water main appears to be leaking near gate 2,Plumbing,synthetic_curated
+Two urinals in the lobby restroom are out of order and blocked,Plumbing,synthetic_curated
+Kitchen grease trap is overflowing with wastewater,Plumbing,synthetic_curated
+Toilet seat bidet valve will not close properly,Plumbing,synthetic_curated
+Constant trickling sound inside the flush tank wasting water,Plumbing,synthetic_curated
+Broken PVC elbow pipe under the lab sink,Plumbing,synthetic_curated
+Water faucet aerator is clogged restricting flow,Plumbing,synthetic_curated
+Basement sump drain pipe is leaking along the pillar,Plumbing,synthetic_curated
+Outdoor drinking fountain tap is stuck in the open position,Plumbing,synthetic_curated
+Puddle keeps forming under the water filter outlet pipe,Plumbing,synthetic_curated
+Cracked drain cover near the hostel wash area,Plumbing,synthetic_curated
+No water reaching the top floor pantry sink,Plumbing,synthetic_curated
+Backflow coming up through the floor trap in utility room,Plumbing,synthetic_curated
+Pressure relief valve on the plumbing line keeps dripping,Plumbing,synthetic_curated
+Bathroom tap keeps spinning without turning water off,Plumbing,synthetic_curated
+Blocked rainwater outlet pipe on the building roof,Plumbing,synthetic_curated
+Leaking brass gate valve inside the pump room,Plumbing,synthetic_curated
+Flush button is jammed inside the concealed toilet wall tank,Plumbing,synthetic_curated
+Wastewater pipe joint came loose behind the cafeteria wall,Plumbing,synthetic_curated
+Drinking water tap handle is cracked and spraying sideways,Plumbing,synthetic_curated
+Water line pressure dropped suddenly across the west wing,Plumbing,synthetic_curated
+Washroom drain grate is clogged causing ankle deep water,Plumbing,synthetic_curated
+Leaking gasket around the sink strainer basket,Plumbing,synthetic_curated
+Overhead tank level sensor stuck causing overflow,Plumbing,synthetic_curated
+Corroded iron pipe dripping brown water in the corridor,Plumbing,synthetic_curated
+Foul drain backup appearing in the ground floor utility sink,Plumbing,synthetic_curated
+Water is leaking from the ceiling pipe into the store room,Plumbing,synthetic_curated
+Pipe connector near the laundry sink keeps slipping off,Plumbing,synthetic_curated
+Stopped water flow in restroom stall 4 faucet,Plumbing,synthetic_curated
+Slow leak at the base of the washbasin pillar tap,Plumbing,synthetic_curated
+Air conditioner in room 301 is not cooling at all,HVAC,synthetic_curated
+Split AC is blowing warm air instead of cold air,HVAC,synthetic_curated
+Central AC thermostat is stuck at 28 degrees and unresponsive,HVAC,synthetic_curated
+HVAC unit in the conference room makes a loud rattling noise,HVAC,synthetic_curated
+Water is dripping from the indoor AC unit onto the desk,HVAC,synthetic_curated
+No airflow coming out of the ceiling air conditioning vents,HVAC,synthetic_curated
+Office feels extremely stuffy and hot due to poor ventilation,HVAC,synthetic_curated
+AC remote sensor is not responding even with new batteries,HVAC,synthetic_curated
+Chiller plant cooling appears down across the entire fourth floor,HVAC,synthetic_curated
+Air vent grille in auditorium is loose and vibrating loudly,HVAC,synthetic_curated
+HVAC compressor keeps cycling on and off every few minutes,HVAC,synthetic_curated
+Bad musty odor blowing out whenever the AC starts up,HVAC,synthetic_curated
+Window AC in the security cabin stopped cooling yesterday,HVAC,synthetic_curated
+Thermostate display in the server lobby is blank,HVAC,synthetic_curated
+AC filters are heavily clogged reducing cooling efficiency,HVAC,synthetic_curated
+Classroom temperature is freezing cold and vents cannot be adjusted,HVAC,synthetic_curated
+Exhaust ventilation in the chemistry lab is very weak,HVAC,synthetic_curated
+Ductwork above the hallway ceiling is leaking cold air,HVAC,synthetic_curated
+Refrigerant gas seems low because the AC coils are icing up,HVAC,synthetic_curated
+AHU blower belt appears slipped causing weak airflow,HVAC,synthetic_curated
+Cooling system shuts down automatically after fifteen minutes,HVAC,synthetic_curated
+Fresh air intake louver on the roof is jammed shut,HVAC,synthetic_curated
+Condenser fan outside the window is making grinding sounds,HVAC,synthetic_curated
+Air conditioner trips off with an error code E4 on the screen,HVAC,synthetic_curated
+Lab fume ventilation hood suction is noticeably reduced,HVAC,synthetic_curated
+Basement parking ventilation blowers are not running,HVAC,synthetic_curated
+Room stays humid and warm even when AC is set to 18 degrees,HVAC,synthetic_curated
+Uneven cooling leaving corner cabins uncomfortably hot,HVAC,synthetic_curated
+HVAC duct insulation is torn and dripping condensation,HVAC,synthetic_curated
+AC drain pipe is blocked causing indoor water leakage,HVAC,synthetic_curated
+Split unit swing flap is stuck pointing straight down,HVAC,synthetic_curated
+Ventilation shaft in the pantry is pulling cooking fumes backward,HVAC,synthetic_curated
+Central air cooling stopped after the scheduled shutdown,HVAC,synthetic_curated
+Noise from rooftop cooling tower fans echoing into floor 5,HVAC,synthetic_curated
+Damper actuator in the conference room duct is stuck closed,HVAC,synthetic_curated
+Outdoor AC unit is vibrating heavily on the wall bracket,HVAC,synthetic_curated
+Ice buildup observed along the copper suction pipe of the AC,HVAC,synthetic_curated
+Office thermostat reads 32 degrees despite AC running nonstop,HVAC,synthetic_curated
+Fresh air circulation in the seminar hall feels nonexistent,HVAC,synthetic_curated
+AC unit turns on briefly and immediately shuts down,HVAC,synthetic_curated
+Ceiling diffuser vent is blowing cold air directly on one desk,HVAC,synthetic_curated
+Cooling coil needs servicing because air conditioner smells sour,HVAC,synthetic_curated
+Heating mode in the winter lounge is blowing cold air,HVAC,synthetic_curated
+Ventilation fan inside the basement gym is stopped,HVAC,synthetic_curated
+Window AC mounting is loose and letting hot outdoor air inside,HVAC,synthetic_curated
+Lobby cassette AC shows flashing red warning light,HVAC,synthetic_curated
+Duct fan noise in library floor 2 is distracting readers,HVAC,synthetic_curated
+Cooling stopped in cabins 10 to 15 while the rest of floor works,HVAC,synthetic_curated
+Exhaust duct in the cafeteria kitchen is weak and smoky,HVAC,synthetic_curated
+Thermostat sensor appears miscalibrated showing wrong temperature,HVAC,synthetic_curated
+HVAC controller panel at the reception desk is frozen,HVAC,synthetic_curated
+Condensation forming heavily around the ceiling AC grille,HVAC,synthetic_curated
+Air conditioner compressor fails to kick in on humid afternoons,HVAC,synthetic_curated
+Strong warm draft blowing through the supply vent,HVAC,synthetic_curated
+Split AC outdoor fan blade is bent and wobbling,HVAC,synthetic_curated
+Air handling unit alarm light is blinking inside the plant room,HVAC,synthetic_curated
+Second floor meeting room needs ventilation balancing,HVAC,synthetic_curated
+AC unit won't turn off even from the wall thermostat,HVAC,synthetic_curated
+Frost forming on the evaporator fins of the pantry AC,HVAC,synthetic_curated
+Airflow volume dropped sharply in block D classrooms,HVAC,synthetic_curated
+HVAC duct joint separated slightly above the false ceiling,HVAC,synthetic_curated
+Cooling system takes over two hours to lower room temperature,HVAC,synthetic_curated
+Cassette AC middle panel is leaking condensation droplets,HVAC,synthetic_curated
+Stale air and high humidity inside the windowless studio,HVAC,synthetic_curated
+Replacement needed for dirty HVAC return air filter,HVAC,synthetic_curated
+A/C unit making high pitched whistling noise on high fan,HVAC,synthetic_curated
+Central chiller supply line feels warm to the touch,HVAC,synthetic_curated
+Exhaust airflow in the underground garage is inadequate,HVAC,synthetic_curated
+Wall thermostat buttons are worn out and unresponsive,HVAC,synthetic_curated
+Air conditioning fan runs but cooling never starts,HVAC,synthetic_curated
+Deep crack appeared along the concrete wall in room 108,Civil,synthetic_curated
+Plaster is peeling and falling from the corridor ceiling,Civil,synthetic_curated
+Two ceramic floor tiles are cracked and loose near the entrance,Civil,synthetic_curated
+Wooden classroom door hinge is broken so the door drags on the floor,Civil,synthetic_curated
+Door lock latch is jammed and the office cannot be secured,Civil,synthetic_curated
+Window glass pane is shattered on the second floor stairwell,Civil,synthetic_curated
+Paint is flaking badly on the damp wall beside the library window,Civil,synthetic_curated
+False ceiling tile sagged and broke open above cubicle 4,Civil,synthetic_curated
+Staircase handrail is loose and wobbling near the first landing,Civil,synthetic_curated
+Large pothole formed in the asphalt driveway near the main gate,Civil,synthetic_curated
+Aluminum window frame is bent and will not close properly,Civil,synthetic_curated
+Student desk bench leg snapped during morning lecture,Civil,synthetic_curated
+Office swivel chair wheel base broke off completely,Civil,synthetic_curated
+Cupboard door inside the staff room fell off its hinges,Civil,synthetic_curated
+Concrete step edge is chipped on the outdoor entry stairs,Civil,synthetic_curated
+Waterproofing damage caused blistering paint on the terrace wall,Civil,synthetic_curated
+Brick parapet wall near the roof edge has visible structural cracks,Civil,synthetic_curated
+Glass partition door handle came loose in the meeting room,Civil,synthetic_curated
+Wooden shelf bracket pulled out from the drywall,Civil,synthetic_curated
+Main entrance door closer is broken causing it to slam hard,Civil,synthetic_curated
+Pavement block stones near the bike stand are sunken and uneven,Civil,synthetic_curated
+Ceiling damp patch is peeling off whitewash in dorm 205,Civil,synthetic_curated
+Sliding window track is jammed and will not budge,Civil,synthetic_curated
+Whiteboard wall mounting bracket is loose on the left corner,Civil,synthetic_curated
+Broken plywood panel on the side of the auditorium podium,Civil,synthetic_curated
+Door stopper fell off causing the door knob to dent the wall,Civil,synthetic_curated
+Masonry mortar is crumbling around the exterior pillar base,Civil,synthetic_curated
+Loose wooden tabletop needs refixing in study room B,Civil,synthetic_curated
+Wall corner beading got damaged by a moving trolley,Civil,synthetic_curated
+Window blind rod snapped and the curtain hangs crooked,Civil,synthetic_curated
+Cracked marble slab on the reception lobby floor,Civil,synthetic_curated
+Gap under the exterior door letting rainwater and wind enter,Civil,synthetic_curated
+Roof concrete slab shows spalling flakes in the store room,Civil,synthetic_curated
+Bathroom door bolt latch no longer aligns with the strike plate,Civil,synthetic_curated
+Metal gate hinge broke at the rear service entrance,Civil,synthetic_curated
+Carpentry repair needed for loose drawer slides in office desk,Civil,synthetic_curated
+Acoustic wall panel detached from the seminar hall wall,Civil,synthetic_curated
+Peeling vinyl flooring edge creates a tripping hazard in hall 2,Civil,synthetic_curated
+Broken glass louver blade in the corridor ventilation window,Civil,synthetic_curated
+Rusted railing post along the balcony needs welding repair,Civil,synthetic_curated
+Table edge laminate is chipping off sharply in the conference room,Civil,synthetic_curated
+Cracked concrete curb beside the accessible ramp,Civil,synthetic_curated
+Door frame wood is swollen from moisture and will not latch,Civil,synthetic_curated
+Loose skirting tile fell off the wall in the hallway,Civil,synthetic_curated
+Paint touch up required after drywall patch in room 401,Civil,synthetic_curated
+Steel locker door hinge bent so it cannot close flush,Civil,synthetic_curated
+Window lock hook is missing on ground floor classroom 3,Civil,synthetic_curated
+Overhead plasterboard shows hairline cracks across the seam,Civil,synthetic_curated
+Outdoor concrete bench armrest is broken in half,Civil,synthetic_curated
+Uneven ramp surface makes wheelchair access difficult,Civil,synthetic_curated
+Wooden chair backrest cracked and became unstable,Civil,synthetic_curated
+Partition wall drywall has a hole from door impact,Civil,synthetic_curated
+Broken brass handle on the main conference room double door,Civil,synthetic_curated
+Loose paving slabs outside block A wobble when stepped on,Civil,synthetic_curated
+Damp plaster flaking behind the notice board in lobby,Civil,synthetic_curated
+Cracked window sill letting rainwater seep inward,Civil,synthetic_curated
+Sliding door roller came off the track inside the pantry,Civil,synthetic_curated
+Floor expansion joint sealant is missing in the parking deck,Civil,synthetic_curated
+Ceiling beam concrete cover chipped off near bay 6,Civil,synthetic_curated
+Classroom podium lid hinge is snapped off,Civil,synthetic_curated
+Rust holes forming at the bottom edge of the metal fire door,Civil,synthetic_curated
+Drywall screw pops visible along the newly painted wall,Civil,synthetic_curated
+Broken tile grout creating sharp gaps across the restroom floor,Civil,synthetic_curated
+Door peephole frame fell out of the hostel room door,Civil,synthetic_curated
+Window mosquito mesh frame torn along the bottom side,Civil,synthetic_curated
+Wooden step nosing came loose on the library mezzanine,Civil,synthetic_curated
+Wall plaster dampness spreading above the ground floor plinth,Civil,synthetic_curated
+Corridor ceiling cornice piece cracked and hanging loose,Civil,synthetic_curated
+Cabinet shelf bowed sharply under heavy folders,Civil,synthetic_curated
+Main courtyard concrete slab settled leaving a trip lip,Civil,synthetic_curated
+Washroom on the second floor is very dirty and needs immediate mopping,Cleaning,synthetic_curated
+Garbage bins in the cafeteria are overflowing with food waste,Cleaning,synthetic_curated
+Coffee spilled across the reception hallway carpet leaving stains,Cleaning,synthetic_curated
+Strong foul smell coming from the men's restroom near block B,Cleaning,synthetic_curated
+Heavy dust accumulated on all bookshelves in the reading room,Cleaning,synthetic_curated
+Corridor floor is muddy from rainwater footprints near the entrance,Cleaning,synthetic_curated
+Overflowing dustbin beside the elevator lobby needs emptying,Cleaning,synthetic_curated
+Cockroaches spotted near the pantry sink and storage cabinets,Cleaning,synthetic_curated
+Cobwebs hanging heavily along the stairwell ceiling corners,Cleaning,synthetic_curated
+Please sanitize the conference table and chairs before the meeting,Cleaning,synthetic_curated
+Restroom lacks hand soap refills and paper towels since morning,Cleaning,synthetic_curated
+Trash bags left piled up outside the rear hostel door,Cleaning,synthetic_curated
+Oil spill on the parking ramp floor looks slippery and unsafe,Cleaning,synthetic_curated
+Deep cleaning required in classroom 112 after the workshop event,Cleaning,synthetic_curated
+Dead rodent odor reported near the store room corner,Cleaning,synthetic_curated
+Stains on the auditorium fabric seats need shampoo cleaning,Cleaning,synthetic_curated
+Washroom mirrors are covered in splashes and need wiping,Cleaning,synthetic_curated
+Litter scattered across the central lawn after yesterday's fest,Cleaning,synthetic_curated
+Dirty wet footprints all over the freshly mopped lobby tiles,Cleaning,synthetic_curated
+Unpleasant odor lingering inside the elevator cabin,Cleaning,synthetic_curated
+Grease buildup on the canteen exhaust hood and counter tiles,Cleaning,synthetic_curated
+Window glass panels in the foyer are covered in thick dust,Cleaning,synthetic_curated
+Sweep and mop requested for empty hostel room 305 before check in,Cleaning,synthetic_curated
+Mosquitoes breeding near stagnant puddles behind the shed,Cleaning,synthetic_curated
+Food scraps left on the break room counter attracting ants,Cleaning,synthetic_curated
+Dustbin liner tore and leaked sticky liquid across the floor,Cleaning,synthetic_curated
+Restroom stall floor needs scrubbing and disinfectant wash,Cleaning,synthetic_curated
+Pigeon droppings need cleaning from the third floor balcony ledge,Cleaning,synthetic_curated
+Housekeeping missed sweeping the west wing corridor today,Cleaning,synthetic_curated
+Strong urine odor persisting inside restroom stall number 3,Cleaning,synthetic_curated
+Mud and dry leaves clogging the front walkway need sweeping,Cleaning,synthetic_curated
+Whiteboard eraser dust heavily coating the classroom ledge,Cleaning,synthetic_curated
+Sticky soda spill on the staircase steps near floor two,Cleaning,synthetic_curated
+Sanitation needed for the drinking water cooler area,Cleaning,synthetic_curated
+Rats seen scurrying near the outdoor garbage dump area,Cleaning,synthetic_curated
+Dust layers covering the overhead light shades and vents,Cleaning,synthetic_curated
+Unclean pantry refrigerator needs interior defrosting and wiping,Cleaning,synthetic_curated
+Vomit cleanup urgently required outside room 201,Cleaning,synthetic_curated
+Dirty washroom tissue dispenser is empty and soiled,Cleaning,synthetic_curated
+Carpet in the director cabin has visible tea stains,Cleaning,synthetic_curated
+Leaves and wrappers piled around the main entrance planters,Cleaning,synthetic_curated
+Foul trash smell radiating from the utility closet,Cleaning,synthetic_curated
+Post renovation sawdust covers every surface in wing C,Cleaning,synthetic_curated
+Soap scum staining the washbasin bowls in block A,Cleaning,synthetic_curated
+Urgent mopping needed near the overflowing wet umbrella stand,Cleaning,synthetic_curated
+Pest control spray needed for termites and ants in archive room,Cleaning,synthetic_curated
+Dirty smudges covering the glass entrance doors,Cleaning,synthetic_curated
+Gym mats need disinfectant wiping after evening sessions,Cleaning,synthetic_curated
+Overflowing recycling bin next to the printer station,Cleaning,synthetic_curated
+Unclean hostel bathroom drain grate covered in grime,Cleaning,synthetic_curated
+Dry mud tracked across the ground floor elevator mat,Cleaning,synthetic_curated
+Stagnant dirty water left inside the mop bucket closet,Cleaning,synthetic_curated
+Spider webs across the corridor notice board glass,Cleaning,synthetic_curated
+Sweeping required inside the basement storage bay,Cleaning,synthetic_curated
+Sticky food stains left on the library group study table,Cleaning,synthetic_curated
+Restroom air freshener dispensers are empty and odor is bad,Cleaning,synthetic_curated
+Spilled ink blot on the lab desk and floor tiles,Cleaning,synthetic_curated
+Trash chute on floor four is backing up with unbagged waste,Cleaning,synthetic_curated
+Deep scrub needed for stained tiles beside the water dispenser,Cleaning,synthetic_curated
+Dusty curtains in the seminar hall need vacuuming,Cleaning,synthetic_curated
+Bird feathers and droppings littered around the rooftop door,Cleaning,synthetic_curated
+Grease spots across the kitchen doorway tiles,Cleaning,synthetic_curated
+Washroom floor looks dirty and sticky after afternoon rush,Cleaning,synthetic_curated
+Please empty all office desk dustbins on the third floor,Cleaning,synthetic_curated
+Moldy smell coming from damp carpet near the north wall,Cleaning,synthetic_curated
+Overflowing sanitary waste bin inside ladies restroom,Cleaning,synthetic_curated
+Unwashed mugs and leftover food piled in the lounge sink,Cleaning,synthetic_curated
+Clean up broken glass shards swept near the pantry entrance,Cleaning,synthetic_curated
+Dust accumulation inside the server room corridor needs vacuuming,Cleaning,synthetic_curated
+Stale damp smell inside closed conference room C,Cleaning,synthetic_curated
+Classroom projector is not detecting HDMI input from my laptop,IT Support,synthetic_curated
+Campus WiFi keeps disconnecting every five minutes in block A,IT Support,synthetic_curated
+Wi-Fi signal is completely unavailable on the third floor,IT Support,synthetic_curated
+Desktop computer in lab 2 fails to boot past the BIOS screen,IT Support,synthetic_curated
+Network printer on floor 3 is stuck offline and will not print,IT Support,synthetic_curated
+Ethernet LAN port near desk 7 shows no internet connection,IT Support,synthetic_curated
+My office email account password reset is urgently required,IT Support,synthetic_curated
+Laptop screen keeps freezing during online video meetings,IT Support,synthetic_curated
+Smart board touch calibration is off in seminar hall 1,IT Support,synthetic_curated
+USB keyboard and mouse stopped working on workstation 14,IT Support,synthetic_curated
+VPN client fails to authenticate when connecting remotely,IT Support,synthetic_curated
+Projector lamp is very dim and image looks blurry on screen,IT Support,synthetic_curated
+Slow internet speed making web portals time out in the library,IT Support,synthetic_curated
+Biometric attendance scanner is not recognizing fingerprints,IT Support,synthetic_curated
+CCTV camera feed for the parking gate shows black screen,IT Support,synthetic_curated
+Unable to log into the Windows domain PC after password change,IT Support,synthetic_curated
+Shared office scanner produces blank PDF pages,IT Support,synthetic_curated
+Conference room microphone has heavy static and drops audio,IT Support,synthetic_curated
+Router in the east wing hallway has red blinking LOS light,IT Support,synthetic_curated
+Need software installation of MATLAB and VS Code on lab machines,IT Support,synthetic_curated
+Blue screen crash appearing randomly on accounting desktop,IT Support,synthetic_curated
+Monitor displays no signal even though the CPU tower is running,IT Support,synthetic_curated
+DNS lookup errors blocking access to internal intranet sites,IT Support,synthetic_curated
+IP address conflict warning popping up on front desk terminal,IT Support,synthetic_curated
+Printer paper jam error persists even after clearing the tray,IT Support,synthetic_curated
+Audio speakers in auditorium are producing no sound,IT Support,synthetic_curated
+Antivirus alert flagged suspicious malware on reception PC,IT Support,synthetic_curated
+HDMI cable behind the lecture podium has bent pins,IT Support,synthetic_curated
+Server rack UPS management dashboard is unreachable over SSH,IT Support,synthetic_curated
+Zoom room tablet controller is stuck on the loading spinner,IT Support,synthetic_curated
+Wireless mouse dongle is missing from cabin 9 workstation,IT Support,synthetic_curated
+Cannot access shared network folder from finance laptop,IT Support,synthetic_curated
+Barcode scanner at the library counter stopped reading books,IT Support,synthetic_curated
+Two monitors dual display setup stopped extending properly,IT Support,synthetic_curated
+Frequent packet loss detected on the hostel network switch,IT Support,synthetic_curated
+Firewall seems to be blocking the exam portal on lab computers,IT Support,synthetic_curated
+Laptop battery drains in twenty minutes and needs replacement,IT Support,synthetic_curated
+Need new user account created for the newly joined intern,IT Support,synthetic_curated
+Projector ceiling mount remote will not power on the unit,IT Support,synthetic_curated
+Webcam feed shows upside down inside Google Meet calls,IT Support,synthetic_curated
+Corrupted operating system update stuck in boot loop,IT Support,synthetic_curated
+Database server backup job failed overnight with timeout error,IT Support,synthetic_curated
+Network modem in the admin office keeps rebooting randomly,IT Support,synthetic_curated
+Print queue is stuck with 40 pending jobs that will not cancel,IT Support,synthetic_curated
+Display flickering pink lines on the designer monitor,IT Support,synthetic_curated
+Ethernet wall jack plastic clip broke so cable slips out,IT Support,synthetic_curated
+Software license expired for CAD tool on engineering lab PCs,IT Support,synthetic_curated
+Student portal login throws HTTP 500 error on submit,IT Support,synthetic_curated
+Microphone batteries drained or wireless receiver unpaired,IT Support,synthetic_curated
+Access control RFID card reader is not unlocking server door,IT Support,synthetic_curated
+Desktop fan noise very loud followed by thermal shutdown,IT Support,synthetic_curated
+Forgot portal credentials and recovery OTP email never arrives,IT Support,synthetic_curated
+WiFi captive portal login page fails to load on Android phones,IT Support,synthetic_curated
+Scanner glass works but ADF document feeder jams every sheet,IT Support,synthetic_curated
+Need static IP configured for the new reception label printer,IT Support,synthetic_curated
+USB ports on the front panel of lab PC 6 are unresponsive,IT Support,synthetic_curated
+Smart TV in lounge stuck on firmware update error,IT Support,synthetic_curated
+Outlook desktop app crashes immediately after opening attachments,IT Support,synthetic_curated
+Switch port uplink light is off inside the floor 2 rack,IT Support,synthetic_curated
+Bluetooth speaker keeps dropping connection from lectern laptop,IT Support,synthetic_curated
+Hard drive running at 100 percent disk usage making PC unusable,IT Support,synthetic_curated
+Toner cartridge replacement alert blocking color print jobs,IT Support,synthetic_curated
+Laptop trackpad right click is stuck and unresponsive,IT Support,synthetic_curated
+Shared drive permissions denied for marketing team folder,IT Support,synthetic_curated
+Need CCTV footage export assistance for yesterday evening,IT Support,synthetic_curated
+Network cable from patch panel 4 needs crimping and testing,IT Support,synthetic_curated
+Computer clock keeps resetting losing HTTPS certificate trust,IT Support,synthetic_curated
+Projecor displays inverted image after factory reset,IT Support,synthetic_curated
+VoIP desk phone has no dial tone and says registering,IT Support,synthetic_curated
+Unable to install printer driver on new Windows laptop,IT Support,synthetic_curated
+Need permission to book the auditorium for next Friday event,Other,synthetic_curated
+Please help shift three extra cardboard boxes to the archive,Other,synthetic_curated
+Lost my water bottle somewhere near the north canteen seating,Other,synthetic_curated
+Requesting updated campus map signage near the visitor parking,Other,synthetic_curated
+Inquiry about office timings during the upcoming holiday week,Other,synthetic_curated
+Need extra visitor badges printed for tomorrow's guests,Other,synthetic_curated
+Can someone open the locked storage room for inventory check,Other,synthetic_curated
+Suggestion to add more bicycle parking racks near block D,Other,synthetic_curated
+Package delivery arrived at the security gate awaiting pickup,Other,synthetic_curated
+Noise complaint about construction activity outside during exams,Other,synthetic_curated
+Please update the staff directory board with new department names,Other,synthetic_curated
+Requesting spare keys for the second floor seminar hall,Other,synthetic_curated
+General feedback regarding cafeteria menu variety this month,Other,synthetic_curated
+Need temporary tent setup permission for the sports meet,Other,synthetic_curated
+Stray dog keeps sleeping right outside the main reception doorway,Other,synthetic_curated
+ID card lanyard replacement requested at the admin counter,Other,synthetic_curated
+Where should we drop off old printed brochures for recycling,Other,synthetic_curated
+Need assistance arranging seating layout for orientation day,Other,synthetic_curated
+Complaint about someone parking across the reserved exit bay,Other,synthetic_curated
+Requesting quotation approval status for office stationery order,Other,synthetic_curated
+Flagpole rope snapped during the morning assembly ceremony,Other,synthetic_curated
+Notice board poster from last month needs to be taken down,Other,synthetic_curated
+Can security escort a late night team out to the parking lot,Other,synthetic_curated
+Need direction signs placed for the blood donation camp,Other,synthetic_curated
+Duplicate vehicle pass requested for my newly purchased scooter,Other,synthetic_curated
+Requesting first aid kit refill for the sports pavilion,Other,synthetic_curated
+Umbrella left behind in conference room B yesterday afternoon,Other,synthetic_curated
+Asking whether courier pickup is available from the main office,Other,synthetic_curated
+Need permission to extend lab access hours for project demo,Other,synthetic_curated
+Complaint about loud music coming from the adjacent courtyard,Other,synthetic_curated
+Request to put up directional banners for the annual seminar,Other,synthetic_curated
+Please provide additional drinking water jars for the guest house,Other,synthetic_curated
+Need an escort pass for external auditors visiting Monday,Other,synthetic_curated
+Inquiry regarding locker allocation process for new students,Other,synthetic_curated
+Feedback praising prompt help received from the front desk staff,Other,synthetic_curated
+Requesting stationery supplies including markers and chart paper,Other,synthetic_curated
+Someone parked a delivery van blocking the service gate,Other,synthetic_curated
+Lost keychain containing two silver keys near the basketball court,Other,synthetic_curated
+Need trolley support to move seminar materials upstairs,Other,synthetic_curated
+Fire extinguisher inspection tag looks overdue in the east corridor,Other,synthetic_curated
+Requesting schedule details for the upcoming fire safety drill,Other,synthetic_curated
+Please assign a volunteer guide for visiting alumni group,Other,synthetic_curated
+General query about hostel check out formalities and clearance,Other,synthetic_curated
+Suggestion to install speed bumps along the internal campus road,Other,synthetic_curated
+Requesting bottled water cartons for the board meeting,Other,synthetic_curated
+Need sign off form for moving lab equipment off campus,Other,synthetic_curated
+Found an unattended backpack near the bus stop bench,Other,synthetic_curated
+Inquiry about parking permit renewal charges for next year,Other,synthetic_curated
+Please replace the torn welcome banner at gate number 1,Other,synthetic_curated
+Need seating cushions moved from the hall to the lounge,Other,synthetic_curated
+Complaint regarding vendor delivery arriving before opening hours,Other,synthetic_curated
+Requesting contact details of the campus transport coordinator,Other,synthetic_curated
+Can someone check why the main lobby wall clock is behind time,Other,synthetic_curated
+Need temporary pass for a photography crew on Wednesday,Other,synthetic_curated
+Asking how to reserve the outdoor amphitheater for rehearsal,Other,synthetic_curated
+Requesting new nameplate sticker outside cabin 207,Other,synthetic_curated
+General question regarding lost and found collection timings,Other,synthetic_curated
+Please send a delivery cart to collect event banners from gate 3,Other,synthetic_curated
+Suggestion to place more shaded benches along the walking track,Other,synthetic_curated
+Need printed copies of the emergency evacuation floor map,Other,synthetic_curated
+Requesting assistance carrying boxed books up to floor two,Other,synthetic_curated
+Inquiry about library membership extension during summer break,Other,synthetic_curated
+Need confirmation on the guest house room booking reference,Other,synthetic_curated
+Complaint about smoking near the non smoking courtyard area,Other,synthetic_curated
+Please arrange refreshments table placement before 10 am,Other,synthetic_curated
+Found a student ID card lying beside the elevator entrance,Other,synthetic_curated
+Need approval to keep the cafeteria open late for hackathon,Other,synthetic_curated
+Requesting spare batteries for the wall clock and podium timer,Other,synthetic_curated
+Inquiry about shuttle bus timings to the railway station,Other,synthetic_curated
+General administrative request unrelated to repairs or IT,Other,synthetic_curated

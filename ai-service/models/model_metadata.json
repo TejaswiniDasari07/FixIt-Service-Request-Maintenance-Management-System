@@ -1,0 +1,51 @@
+{
+  "model_name": "Calibrated Linear SVM",
+  "categories": [
+    "Civil",
+    "Cleaning",
+    "Electrical",
+    "HVAC",
+    "IT Support",
+    "Other",
+    "Plumbing"
+  ],
+  "confidence_threshold": 0.4,
+  "calibration": "CalibratedClassifierCV (sigmoid, 5-fold) wrapping LinearSVC",
+  "trained_at_utc": "2026-12-20T16:38:54.651486+00:00",
+  "dataset_stats": {
+    "dataset_path": "maintenance_complaints.csv",
+    "raw_rows": 490,
+    "clean_unique_rows": 490,
+    "duplicates_removed": 0,
+    "data_origins": [
+      "synthetic_curated"
+    ],
+    "category_counts": {
+      "Civil": 70,
+      "Cleaning": 70,
+      "Electrical": 70,
+      "HVAC": 70,
+      "IT Support": 70,
+      "Other": 70,
+      "Plumbing": 70
+    }
+  },
+  "selected_cv_metrics": {
+    "accuracy_mean": 0.6964,
+    "accuracy_std": 0.0315,
+    "precision_macro_mean": 0.7135,
+    "recall_macro_mean": 0.697,
+    "f1_macro_mean": 0.6978,
+    "f1_macro_std": 0.03,
+    "f1_weighted_mean": 0.6971
+  },
+  "selected_test_metrics": {
+    "accuracy": 0.8061,
+    "precision_macro": 0.8084,
+    "recall_macro": 0.8061,
+    "f1_macro": 0.8038,
+    "f1_weighted": 0.8038
+  },
+  "python_version": "3.13.2",
+  "sklearn_version": "1.10.0"
+}

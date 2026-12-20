@@ -1,0 +1,8 @@
+,pred_Civil,pred_Cleaning,pred_Electrical,pred_HVAC,pred_IT Support,pred_Other,pred_Plumbing
+true_Civil,12,2,0,0,0,0,0
+true_Cleaning,3,8,2,0,0,0,1
+true_Electrical,0,0,10,1,2,0,1
+true_HVAC,0,0,0,14,0,0,0
+true_IT Support,0,0,3,0,10,1,0
+true_Other,1,0,1,0,0,12,0
+true_Plumbing,0,1,0,0,0,0,13

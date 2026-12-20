@@ -26,6 +26,7 @@ backups/
 *.py[cod]
 **/.venv/
 **/venv/
+.pytest_cache/
 
 # IDEs and OS
 .idea/
