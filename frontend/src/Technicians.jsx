@@ -1,8 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import './Technicians.css';
-
-const API_URL = 'http://localhost:8080/api/technicians';
+import { techniciansApi } from './api/techniciansApi';
 
 function Technicians() {
   const [technicians, setTechnicians] = useState([]);
@@ -28,26 +27,42 @@ function Technicians() {
   const fetchTechnicians = async () => {
     try {
       setLoading(true);
-
-      const response = await fetch(API_URL);
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch technicians');
-      }
-
-      const data = await response.json();
+      const data = await techniciansApi.getAll();
       setTechnicians(data);
       setError('');
-
     } catch (err) {
-      setError('Unable to load technicians. Check your backend.');
+      setError(err.message || 'Unable to load technicians. Check your backend.');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchTechnicians();
+    let active = true;
+
+    const loadTechnicians = async () => {
+      try {
+        const data = await techniciansApi.getAll();
+        if (active) {
+          setTechnicians(data);
+          setError('');
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message || 'Unable to load technicians. Check your backend.');
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadTechnicians();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Handle input changes
@@ -107,20 +122,10 @@ function Technicians() {
     setError('');
 
     try {
-      const response = await fetch(
-        editingId ? `${API_URL}/${editingId}` : API_URL,
-        {
-          method: editingId ? 'PUT' : 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(formData)
-        }
-      );
-
-      if (!response.ok) {
-        const errorMessage = await response.text();
-        throw new Error(errorMessage || 'Unable to save technician');
+      if (editingId) {
+        await techniciansApi.update(editingId, formData);
+      } else {
+        await techniciansApi.create(formData);
       }
 
       setMessage(
@@ -131,7 +136,6 @@ function Technicians() {
 
       closeForm();
       await fetchTechnicians();
-
     } catch (err) {
       setError(err.message || 'Something went wrong.');
     } finally {
@@ -148,13 +152,7 @@ function Technicians() {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
-        method: 'DELETE'
-      });
-
-      if (!response.ok) {
-        throw new Error('Unable to delete technician');
-      }
+      await techniciansApi.remove(id);
 
       setTechnicians((previous) =>
         previous.filter((technician) => technician.id !== id)
@@ -162,9 +160,8 @@ function Technicians() {
 
       setMessage('Technician deleted successfully!');
       setError('');
-
     } catch (err) {
-      setError('Unable to delete technician.');
+      setError(err.message || 'Unable to delete technician.');
     }
   };
 
@@ -425,14 +422,15 @@ function Technicians() {
 
               <label>Availability</label>
 
-              <select
-                name="availability"
-                value={formData.availability}
-                onChange={handleChange}
-              >
-                <option value="AVAILABLE">Available</option>
-                <option value="BUSY">Busy</option>
-              </select>
+              <input
+                type="text"
+                value={editingId ? formData.availability : 'AVAILABLE'}
+                readOnly
+                disabled
+              />
+              <small style={{ color: '#647187', marginTop: '-12px', marginBottom: '16px' }}>
+                Availability is automatically calculated from active assigned requests.
+              </small>
 
               <div className="tech-form-actions">
 

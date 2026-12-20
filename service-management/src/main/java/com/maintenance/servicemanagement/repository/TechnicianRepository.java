@@ -1,4 +1,3 @@
-
 package com.maintenance.servicemanagement.repository;
 
 import com.maintenance.servicemanagement.entity.Technician;
@@ -13,4 +12,6 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
     Optional<Technician> findByEmail(String email);
 
     boolean existsByEmail(String email);
+
+    boolean existsByEmailAndIdNot(String email, Long id);
 }

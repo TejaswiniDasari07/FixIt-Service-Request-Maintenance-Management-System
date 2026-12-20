@@ -1,16 +1,17 @@
-
 package com.maintenance.servicemanagement.controller;
 
+import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
 import com.maintenance.servicemanagement.service.ServiceRequestService;
-
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/requests")
-@CrossOrigin(origins = "http://localhost:5173")
 public class ServiceRequestController {
 
     private final ServiceRequestService service;
@@ -19,54 +20,46 @@ public class ServiceRequestController {
         this.service = service;
     }
 
-    // Create request
     @PostMapping
-    public ServiceRequest createRequest(@RequestBody ServiceRequest request) {
-        return service.createRequest(request);
+    public ResponseEntity<ServiceRequest> createRequest(
+            @Valid @RequestBody ServiceRequestInputDto request) {
+        ServiceRequest saved = service.createRequest(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    // Get all requests
     @GetMapping
-    public List<ServiceRequest> getAllRequests() {
-        return service.getAllRequests();
+    public ResponseEntity<List<ServiceRequest>> getAllRequests() {
+        return ResponseEntity.ok(service.getAllRequests());
     }
 
-    // Get request by ID
     @GetMapping("/{id}")
-    public ServiceRequest getRequestById(@PathVariable Long id) {
-        return service.getRequestById(id);
+    public ResponseEntity<ServiceRequest> getRequestById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getRequestById(id));
     }
 
-    // Update request
     @PutMapping("/{id}")
-    public ServiceRequest updateRequest(
+    public ResponseEntity<ServiceRequest> updateRequest(
             @PathVariable Long id,
-            @RequestBody ServiceRequest request) {
-
-        return service.updateRequest(id, request);
+            @Valid @RequestBody ServiceRequestInputDto request) {
+        return ResponseEntity.ok(service.updateRequest(id, request));
     }
 
-    // Assign technician to request
     @PutMapping("/{requestId}/assign/{technicianId}")
-    public ServiceRequest assignTechnician(
+    public ResponseEntity<ServiceRequest> assignTechnician(
             @PathVariable Long requestId,
             @PathVariable Long technicianId) {
-
-        return service.assignTechnician(requestId, technicianId);
+        return ResponseEntity.ok(service.assignTechnician(requestId, technicianId));
     }
 
-    // Remove technician assignment
     @PutMapping("/{requestId}/unassign")
-    public ServiceRequest unassignTechnician(
+    public ResponseEntity<ServiceRequest> unassignTechnician(
             @PathVariable Long requestId) {
-
-        return service.unassignTechnician(requestId);
+        return ResponseEntity.ok(service.unassignTechnician(requestId));
     }
 
-    // Delete request
     @DeleteMapping("/{id}")
-    public String deleteRequest(@PathVariable Long id) {
+    public ResponseEntity<String> deleteRequest(@PathVariable Long id) {
         service.deleteRequest(id);
-        return "Service request deleted successfully";
+        return ResponseEntity.ok("Service request deleted successfully");
     }
 }

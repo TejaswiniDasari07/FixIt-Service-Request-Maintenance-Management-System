@@ -1,157 +1,156 @@
-
 package com.maintenance.servicemanagement.service;
 
+import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
 import com.maintenance.servicemanagement.entity.ServiceRequest;
 import com.maintenance.servicemanagement.entity.Technician;
-
+import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
-import com.maintenance.servicemanagement.repository.TechnicianRepository;
-
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class ServiceRequestService {
 
+    private static final String DEFAULT_PRIORITY = "MEDIUM";
+    private static final String DEFAULT_STATUS = "PENDING";
+
     private final ServiceRequestRepository repository;
-    private final TechnicianRepository technicianRepository;
+    private final TechnicianService technicianService;
 
     public ServiceRequestService(
             ServiceRequestRepository repository,
-            TechnicianRepository technicianRepository) {
-
+            TechnicianService technicianService) {
         this.repository = repository;
-        this.technicianRepository = technicianRepository;
+        this.technicianService = technicianService;
     }
 
-    // Create a new service request
-    public ServiceRequest createRequest(ServiceRequest request) {
+    @Transactional
+    public ServiceRequest createRequest(ServiceRequestInputDto dto) {
+        ServiceRequest request = new ServiceRequest();
+        request.setTitle(dto.getTitle().trim());
+        request.setDescription(dto.getDescription().trim());
+        request.setLocation(dto.getLocation().trim());
+        request.setPriority(normalizeOrDefault(dto.getPriority(), DEFAULT_PRIORITY));
+        request.setStatus(normalizeOrDefault(dto.getStatus(), DEFAULT_STATUS));
 
-        ServiceRequest savedRequest = repository.save(request);
+        Technician assignedTechnician = null;
+        if (dto.getTechnicianId() != null) {
+            assignedTechnician = technicianService.getTechnicianById(dto.getTechnicianId());
+            request.setTechnician(assignedTechnician);
+        }
 
-        if (savedRequest.getTechnician() != null) {
-            updateTechnicianAvailability(savedRequest.getTechnician());
+        ServiceRequest savedRequest = repository.saveAndFlush(request);
+
+        if (assignedTechnician != null) {
+            technicianService.updateTechnicianAvailability(assignedTechnician);
         }
 
         return savedRequest;
     }
 
-    // Get all service requests
+    @Transactional(readOnly = true)
     public List<ServiceRequest> getAllRequests() {
         return repository.findAll();
     }
 
-    // Get request by ID
+    @Transactional(readOnly = true)
     public ServiceRequest getRequestById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() ->
-                    new RuntimeException("Service request not found: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Service request not found: " + id));
     }
 
-    // Update an existing request
-    public ServiceRequest updateRequest(
-            Long id,
-            ServiceRequest updatedRequest) {
-
+    @Transactional
+    public ServiceRequest updateRequest(Long id, ServiceRequestInputDto dto) {
         ServiceRequest existingRequest = getRequestById(id);
+        Technician oldTechnician = existingRequest.getTechnician();
 
-        existingRequest.setTitle(updatedRequest.getTitle());
-        existingRequest.setDescription(updatedRequest.getDescription());
-        existingRequest.setLocation(updatedRequest.getLocation());
-        existingRequest.setPriority(updatedRequest.getPriority());
-        existingRequest.setStatus(updatedRequest.getStatus());
+        existingRequest.setTitle(dto.getTitle().trim());
+        existingRequest.setDescription(dto.getDescription().trim());
+        existingRequest.setLocation(dto.getLocation().trim());
+        existingRequest.setPriority(normalizeOrDefault(
+                dto.getPriority(),
+                existingRequest.getPriority() != null ? existingRequest.getPriority() : DEFAULT_PRIORITY
+        ));
+        existingRequest.setStatus(normalizeOrDefault(
+                dto.getStatus(),
+                existingRequest.getStatus() != null ? existingRequest.getStatus() : DEFAULT_STATUS
+        ));
 
-        ServiceRequest savedRequest = repository.save(existingRequest);
+        // Atomic optional technician reassignment or explicit unassignment
+        if (Boolean.TRUE.equals(dto.getUnassignTechnician())) {
+            existingRequest.setTechnician(null);
+        } else if (dto.getTechnicianId() != null) {
+            Technician newTechnician = technicianService.getTechnicianById(dto.getTechnicianId());
+            existingRequest.setTechnician(newTechnician);
+        }
 
-        // Recalculate availability after status changes
-        if (savedRequest.getTechnician() != null) {
-            updateTechnicianAvailability(savedRequest.getTechnician());
+        ServiceRequest savedRequest = repository.saveAndFlush(existingRequest);
+        Technician currentTechnician = savedRequest.getTechnician();
+
+        if (oldTechnician != null
+                && (currentTechnician == null || !oldTechnician.getId().equals(currentTechnician.getId()))) {
+            technicianService.updateTechnicianAvailability(oldTechnician);
+        }
+
+        if (currentTechnician != null) {
+            technicianService.updateTechnicianAvailability(currentTechnician);
         }
 
         return savedRequest;
     }
 
-    // Assign technician to service request
-    public ServiceRequest assignTechnician(
-            Long requestId,
-            Long technicianId) {
-
+    @Transactional
+    public ServiceRequest assignTechnician(Long requestId, Long technicianId) {
         ServiceRequest request = getRequestById(requestId);
-
         Technician oldTechnician = request.getTechnician();
-
-        Technician newTechnician = technicianRepository.findById(technicianId)
-                .orElseThrow(() ->
-                    new RuntimeException("Technician not found: " + technicianId));
+        Technician newTechnician = technicianService.getTechnicianById(technicianId);
 
         request.setTechnician(newTechnician);
+        ServiceRequest savedRequest = repository.saveAndFlush(request);
 
-        ServiceRequest savedRequest = repository.save(request);
-
-        // Recalculate old technician availability after reassignment
-        if (oldTechnician != null
-                && !oldTechnician.getId().equals(newTechnician.getId())) {
-            updateTechnicianAvailability(oldTechnician);
+        if (oldTechnician != null && !oldTechnician.getId().equals(newTechnician.getId())) {
+            technicianService.updateTechnicianAvailability(oldTechnician);
         }
 
-        // Recalculate new technician availability
-        updateTechnicianAvailability(newTechnician);
-
+        technicianService.updateTechnicianAvailability(newTechnician);
         return savedRequest;
     }
 
-    // Remove technician assignment
+    @Transactional
     public ServiceRequest unassignTechnician(Long requestId) {
-
         ServiceRequest request = getRequestById(requestId);
-
         Technician oldTechnician = request.getTechnician();
 
         request.setTechnician(null);
+        ServiceRequest savedRequest = repository.saveAndFlush(request);
 
-        ServiceRequest savedRequest = repository.save(request);
-
-        // Recalculate previous technician availability
         if (oldTechnician != null) {
-            updateTechnicianAvailability(oldTechnician);
+            technicianService.updateTechnicianAvailability(oldTechnician);
         }
 
         return savedRequest;
     }
 
-    // Delete a request
+    @Transactional
     public void deleteRequest(Long id) {
-
         ServiceRequest request = getRequestById(id);
-
         Technician assignedTechnician = request.getTechnician();
 
         repository.delete(request);
+        repository.flush();
 
-        // Recalculate technician availability after deletion
         if (assignedTechnician != null) {
-            updateTechnicianAvailability(assignedTechnician);
+            technicianService.updateTechnicianAvailability(assignedTechnician);
         }
     }
 
-    // Automatically calculate technician availability
-    private void updateTechnicianAvailability(Technician technician) {
-
-        boolean hasActiveRequests = repository.findAll()
-                .stream()
-                .anyMatch(request ->
-                        request.getTechnician() != null
-                        && request.getTechnician().getId().equals(technician.getId())
-                        && !"COMPLETED".equalsIgnoreCase(request.getStatus())
-                );
-
-        if (hasActiveRequests) {
-            technician.setAvailability("BUSY");
-        } else {
-            technician.setAvailability("AVAILABLE");
+    private String normalizeOrDefault(String value, String defaultValue) {
+        if (value == null || value.isBlank()) {
+            return defaultValue;
         }
-
-        technicianRepository.save(technician);
+        return value.trim().toUpperCase(Locale.ROOT);
     }
 }

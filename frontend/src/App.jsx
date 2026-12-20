@@ -2,9 +2,8 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 import Technicians from './Technicians';
-
-const API_URL = 'http://localhost:8080/api/requests';
-const TECHNICIAN_API_URL = 'http://localhost:8080/api/technicians';
+import { requestsApi } from './api/requestsApi';
+import { techniciansApi } from './api/techniciansApi';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
@@ -40,18 +39,14 @@ function App() {
   const fetchRequests = async () => {
     try {
       setLoading(true);
-
-      const response = await fetch(API_URL);
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch requests');
-      }
-
-      const data = await response.json();
+      const data = await requestsApi.getAll();
       setRequests(data);
       setError('');
     } catch (err) {
-      setError('Unable to connect to the server. Please check your backend.');
+      setError(
+        err.message ||
+          'Unable to connect to the server. Please check your backend.'
+      );
     } finally {
       setLoading(false);
     }
@@ -60,16 +55,10 @@ function App() {
   // Fetch technicians
   const fetchTechnicians = async () => {
     try {
-      const response = await fetch(TECHNICIAN_API_URL);
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch technicians');
-      }
-
-      const data = await response.json();
+      const data = await techniciansApi.getAll();
       setTechnicians(data);
     } catch (err) {
-      console.error('Error fetching technicians:', err);
+      setError((prev) => prev || err.message || 'Unable to load technicians.');
     }
   };
 
@@ -140,7 +129,7 @@ function App() {
     fetchTechnicians();
   };
 
-  // Create or update request and assign technician
+  // Create or update request atomically with optional technician assignment
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -150,58 +139,16 @@ function App() {
 
     const requestData = {
       ...formData,
-      status: editingId ? formData.status : 'PENDING'
+      status: editingId ? formData.status : 'PENDING',
+      technicianId: technicianId ? Number(technicianId) : null,
+      unassignTechnician: Boolean(editingId && !technicianId)
     };
 
     try {
-      // Save service request first
-      const response = await fetch(
-        editingId ? `${API_URL}/${editingId}` : API_URL,
-        {
-          method: editingId ? 'PUT' : 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(requestData)
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error('Unable to save request');
-      }
-
-      const savedRequest = await response.json();
-
-      const requestId = editingId || savedRequest.id;
-
-      // Assign or unassign technician
-      if (technicianId) {
-        const assignResponse = await fetch(
-          `${API_URL}/${requestId}/assign/${technicianId}`,
-          {
-            method: 'PUT'
-          }
-        );
-
-        if (!assignResponse.ok) {
-          throw new Error(
-            'Request saved, but technician assignment failed.'
-          );
-        }
-      } else if (editingId) {
-        // Clear previous assignment when editing and selecting none
-        const unassignResponse = await fetch(
-          `${API_URL}/${requestId}/unassign`,
-          {
-            method: 'PUT'
-          }
-        );
-
-        if (!unassignResponse.ok) {
-          throw new Error(
-            'Request saved, but technician could not be unassigned.'
-          );
-        }
+      if (editingId) {
+        await requestsApi.update(editingId, requestData);
+      } else {
+        await requestsApi.create(requestData);
       }
 
       setMessage(
@@ -212,9 +159,7 @@ function App() {
 
       closeForm();
 
-      await fetchRequests();
-      await fetchTechnicians();
-
+      await Promise.all([fetchRequests(), fetchTechnicians()]);
     } catch (err) {
       setError(
         err.message || 'Something went wrong while saving the request.'
@@ -233,13 +178,7 @@ function App() {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
-        method: 'DELETE'
-      });
-
-      if (!response.ok) {
-        throw new Error('Delete failed');
-      }
+      await requestsApi.remove(id);
 
       setRequests((previous) =>
         previous.filter((request) => request.id !== id)
@@ -249,18 +188,23 @@ function App() {
       setMessage('Request deleted successfully!');
       setError('');
 
+      await fetchTechnicians();
     } catch (err) {
-      setError('Unable to delete request.');
+      setError(err.message || 'Unable to delete request.');
     }
   };
 
   // Search and filter
   const filteredRequests = requests.filter((request) => {
-    const search = searchTerm.toLowerCase();
+    const search = searchTerm.toLowerCase().trim();
 
     const matchesSearch =
+      !search ||
+      String(request.id || '').includes(search) ||
       (request.title || '').toLowerCase().includes(search) ||
-      (request.location || '').toLowerCase().includes(search);
+      (request.description || '').toLowerCase().includes(search) ||
+      (request.location || '').toLowerCase().includes(search) ||
+      (request.technician?.name || '').toLowerCase().includes(search);
 
     const matchesStatus =
       statusFilter === 'ALL' ||
@@ -459,7 +403,7 @@ function App() {
                 <input
                   type="text"
                   className="search-input"
-                  placeholder="Search by title or location..."
+                  placeholder="Search by ID, title, description, location, or technician..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />

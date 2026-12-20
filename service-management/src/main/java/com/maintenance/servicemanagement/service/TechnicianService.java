@@ -1,19 +1,23 @@
-
 package com.maintenance.servicemanagement.service;
 
+import com.maintenance.servicemanagement.dto.TechnicianInputDto;
 import com.maintenance.servicemanagement.entity.Technician;
-import com.maintenance.servicemanagement.entity.ServiceRequest;
-
-import com.maintenance.servicemanagement.repository.TechnicianRepository;
+import com.maintenance.servicemanagement.exception.ConflictException;
+import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
-
+import com.maintenance.servicemanagement.repository.TechnicianRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Locale;
 
 @Service
 public class TechnicianService {
+
+    private static final String AVAILABILITY_AVAILABLE = "AVAILABLE";
+    private static final String AVAILABILITY_BUSY = "BUSY";
+    private static final String STATUS_COMPLETED = "COMPLETED";
 
     private final TechnicianRepository technicianRepository;
     private final ServiceRequestRepository serviceRequestRepository;
@@ -21,104 +25,91 @@ public class TechnicianService {
     public TechnicianService(
             TechnicianRepository technicianRepository,
             ServiceRequestRepository serviceRequestRepository) {
-
         this.technicianRepository = technicianRepository;
         this.serviceRequestRepository = serviceRequestRepository;
     }
 
-    // Get all technicians
+    @Transactional(readOnly = true)
     public List<Technician> getAllTechnicians() {
         return technicianRepository.findAll();
     }
 
-    // Get technician by ID
-    public Optional<Technician> getTechnicianById(Long id) {
-        return technicianRepository.findById(id);
+    @Transactional(readOnly = true)
+    public Technician getTechnicianById(Long id) {
+        return technicianRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Technician not found: " + id));
     }
 
-    // Add technician
-    public Technician addTechnician(Technician technician) {
+    @Transactional
+    public Technician addTechnician(TechnicianInputDto dto) {
+        String normalizedEmail = normalizeEmail(dto.getEmail());
 
-        if (technicianRepository.existsByEmail(technician.getEmail())) {
-            throw new IllegalArgumentException("Email already exists!");
+        if (technicianRepository.existsByEmail(normalizedEmail)) {
+            throw new ConflictException("Email already exists!");
         }
 
-        if (technician.getAvailability() == null) {
-            technician.setAvailability("AVAILABLE");
-        }
+        Technician technician = new Technician();
+        technician.setName(dto.getName().trim());
+        technician.setEmail(normalizedEmail);
+        technician.setPhone(dto.getPhone().trim());
+        technician.setSpecialization(dto.getSpecialization().trim());
+        // New technicians have no active assigned requests yet.
+        technician.setAvailability(AVAILABILITY_AVAILABLE);
 
         return technicianRepository.save(technician);
     }
 
-    // Update technician
-    public Technician updateTechnician(Long id, Technician updatedTechnician) {
+    @Transactional
+    public Technician updateTechnician(Long id, TechnicianInputDto dto) {
+        Technician existingTechnician = getTechnicianById(id);
+        String normalizedEmail = normalizeEmail(dto.getEmail());
 
-        Technician existingTechnician = technicianRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Technician not found"));
-
-        Optional<Technician> technicianWithEmail =
-                technicianRepository.findByEmail(updatedTechnician.getEmail());
-
-        if (technicianWithEmail.isPresent()
-                && !technicianWithEmail.get().getId().equals(id)) {
-            throw new IllegalArgumentException("Email already exists!");
+        if (technicianRepository.existsByEmailAndIdNot(normalizedEmail, id)) {
+            throw new ConflictException("Email already exists!");
         }
 
-        existingTechnician.setName(updatedTechnician.getName());
-        existingTechnician.setEmail(updatedTechnician.getEmail());
-        existingTechnician.setPhone(updatedTechnician.getPhone());
-        existingTechnician.setSpecialization(updatedTechnician.getSpecialization());
+        existingTechnician.setName(dto.getName().trim());
+        existingTechnician.setEmail(normalizedEmail);
+        existingTechnician.setPhone(dto.getPhone().trim());
+        existingTechnician.setSpecialization(dto.getSpecialization().trim());
 
-        Technician savedTechnician =
-                technicianRepository.save(existingTechnician);
-
-        // Automatically calculate availability
+        Technician savedTechnician = technicianRepository.save(existingTechnician);
         updateTechnicianAvailability(savedTechnician);
-
-        return technicianRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Technician not found"));
+        return savedTechnician;
     }
 
-    // Automatically calculate technician availability
+    /**
+     * Single source of truth for technician availability, computed via an indexed
+     * EXISTS query instead of loading all service requests into memory.
+     */
+    @Transactional
     public void updateTechnicianAvailability(Technician technician) {
+        boolean hasActiveRequests = serviceRequestRepository
+                .existsByTechnicianIdAndStatusNotIgnoreCase(technician.getId(), STATUS_COMPLETED);
 
-        boolean hasActiveRequests = serviceRequestRepository.findAll()
-                .stream()
-                .anyMatch(request ->
-                        request.getTechnician() != null
-                        && request.getTechnician().getId().equals(technician.getId())
-                        && !"COMPLETED".equalsIgnoreCase(request.getStatus())
-                );
-
-        if (hasActiveRequests) {
-            technician.setAvailability("BUSY");
-        } else {
-            technician.setAvailability("AVAILABLE");
+        String targetAvailability = hasActiveRequests ? AVAILABILITY_BUSY : AVAILABILITY_AVAILABLE;
+        if (!targetAvailability.equals(technician.getAvailability())) {
+            technician.setAvailability(targetAvailability);
+            technicianRepository.save(technician);
         }
-
-        technicianRepository.save(technician);
     }
 
-    // Delete technician
+    @Transactional
     public void deleteTechnician(Long id) {
-
         if (!technicianRepository.existsById(id)) {
-            throw new RuntimeException("Technician not found");
+            throw new ResourceNotFoundException("Technician not found: " + id);
         }
 
-        boolean hasAssignedRequests = serviceRequestRepository.findAll()
-                .stream()
-                .anyMatch(request ->
-                        request.getTechnician() != null
-                        && request.getTechnician().getId().equals(id)
-                );
-
-        if (hasAssignedRequests) {
-            throw new IllegalStateException(
+        if (serviceRequestRepository.existsByTechnicianId(id)) {
+            throw new ConflictException(
                     "Cannot delete technician. Please unassign their service requests first."
             );
         }
 
         technicianRepository.deleteById(id);
+    }
+
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 }
