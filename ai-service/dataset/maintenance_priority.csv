@@ -1,0 +1,641 @@
+description,category,location_type,people_affected,safety_concern,essential_service_interrupted,recurring_issue,priority,data_origin
+"Since morning, small bedside reading lamp switch feels slightly stiff on the second floor",Electrical,Hostel,5,False,False,False,LOW,synthetic_curated
+Reported by staff: strong sewage stench and wet slippery restroom floor on the second floor,Cleaning,Washroom,80,True,True,True,HIGH,synthetic_curated
+Noticed recently: conference room spotlight switch feels unresponsive in block A,Electrical,Washroom,5,False,False,False,MEDIUM,synthetic_curated
+Cobweb observed near upper staircase ceiling corner,Cleaning,Hostel,1,False,False,False,LOW,synthetic_curated
+Follow up needed: thermostat buttons require firm press to change temperature near wing B,HVAC,Office,15,False,False,True,MEDIUM,synthetic_curated
+Minor scuff marks visible along the cabin wall paint since yesterday,Civil,Office,1,False,False,True,LOW,synthetic_curated
+Air conditioner swing flap stuck pointing downward,HVAC,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+"Since morning, ventilation fan feels weak during peak lunch crowd",HVAC,Cafeteria,5,False,False,False,MEDIUM,synthetic_curated
+"Since morning, thick smoke and burning smell coming from UPS rack since yesterday",Electrical,Server Room,60,True,True,False,CRITICAL,synthetic_curated
+Water pouring heavily onto live server rack cables,Plumbing,Server Room,60,True,True,True,CRITICAL,synthetic_curated
+Please check — exam portal network unreachable on all lab desktops near wing B,IT Support,Laboratory,35,False,True,False,HIGH,synthetic_curated
+Classroom needs sweeping and mopping after workshop,Cleaning,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: hand shower holder cracked and detached from wall,Plumbing,Washroom,3,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: coffee spill stain on reception hallway carpet affecting daily work,Cleaning,Outdoor / Parking,5,False,False,False,MEDIUM,synthetic_curated
+Complete cooling failure with server room over 42 degrees,HVAC,Server Room,60,True,True,False,CRITICAL,synthetic_curated
+"Since morning, coffee spill stain on reception hallway carpet affecting daily work",Cleaning,Office,1,False,True,False,MEDIUM,synthetic_curated
+Musty odor noticed for first minute when AC turns on,HVAC,Laboratory,5,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: wiFi speed slows down noticeably in wing B evenings on the second floor,IT Support,Hostel,5,False,False,False,MEDIUM,synthetic_curated
+AC remote holder bracket came loose from wall tape since yesterday,HVAC,Classroom,1,False,False,False,LOW,synthetic_curated
+Small laminate chip on side edge of spare filing cabinet,Civil,Office,1,False,False,False,LOW,synthetic_curated
+Hairline crack in decorative plaster near the back wall,Civil,Classroom,2,False,False,False,LOW,synthetic_curated
+Lost water bottle inquiry from yesterday afternoon meeting near wing B,Other,Office,1,False,False,False,LOW,synthetic_curated
+"Since morning, hand shower holder cracked and detached from wall",Plumbing,Washroom,10,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: lab keyboard keys sticking on workstation 9 near wing B,IT Support,Laboratory,1,False,False,True,MEDIUM,synthetic_curated
+Follow up needed: single decorative lobby spotlight bulb is dim,Electrical,Office,3,False,False,False,LOW,synthetic_curated
+Observed today: drainage line completely blocked and backing up onto floor in block A,Plumbing,Washroom,50,False,True,False,HIGH,synthetic_curated
+Oil spill across steep parking ramp creating slip risk in block A,Cleaning,Cafeteria,50,False,True,False,HIGH,synthetic_curated
+Observed today: hairline crack in decorative plaster near the back wall on the second floor,Civil,Classroom,5,False,False,True,LOW,synthetic_curated
+Reported by staff: staircase handrail snapped loose creating fall hazard on the second floor,Civil,Outdoor / Parking,10,True,True,True,HIGH,synthetic_curated
+Please check — complete outage of lighting circuit along floor two affecting daily work,Electrical,Corridor,20,False,True,True,HIGH,synthetic_curated
+Torn welcome banner at main gate needs replacement,Other,Outdoor / Parking,5,False,False,False,MEDIUM,synthetic_curated
+Observed today: shower head sprays water sideways due to worn nozzle since yesterday,Plumbing,Hostel,5,False,False,False,MEDIUM,synthetic_curated
+Observed today: one loose ceramic floor tile shifts slightly when stepped on on the second floor,Civil,Corridor,10,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: a few dry leaves gathered near the garden bench,Cleaning,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Please check — pantry water filter outlet pipe has slow drip near wing B,Plumbing,Office,3,False,False,True,MEDIUM,synthetic_curated
+Follow up needed: requesting updated nameplate sticker outside cabin 207,Other,Office,2,False,False,False,LOW,synthetic_curated
+Restroom stall latch bolt does not line up smoothly in block A,Civil,Hostel,15,False,False,False,MEDIUM,synthetic_curated
+Observed today: cobweb observed near upper staircase ceiling corner since yesterday,Cleaning,Hostel,1,False,False,False,LOW,synthetic_curated
+"Since morning, major burst pipe flooding electrical switchgear room in block A",Plumbing,Outdoor / Parking,40,True,True,True,CRITICAL,synthetic_curated
+Noticed recently: whiteboard bottom marker tray bracket came loose near wing B,Civil,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Campus WiFi completely down across entire block A,IT Support,Classroom,10,True,True,False,HIGH,synthetic_curated
+Observed today: heavy ceiling concrete chunk fell onto busy hallway since yesterday,Civil,Corridor,60,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: hand shower holder cracked and detached from wall since yesterday,Plumbing,Server Room,3,False,False,True,MEDIUM,synthetic_curated
+Observed today: charging outlet near front bench is loose and unreliable affecting daily work,Electrical,Classroom,10,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: database backup server offline since early morning in block A,IT Support,Utility Room,20,False,True,True,HIGH,synthetic_curated
+Observed today: toilet flush button sticks occasionally and needs second press,Plumbing,Washroom,10,False,False,True,MEDIUM,synthetic_curated
+Reported by staff: single decorative lobby spotlight bulb is dim near wing B,Electrical,Office,3,False,False,False,LOW,synthetic_curated
+Reported by staff: need trolley assistance moving three archived boxes in block A,Other,Office,15,False,False,True,MEDIUM,synthetic_curated
+Please check — toxic chemical fumes backing up inside closed chemistry lab affecting daily work,HVAC,Laboratory,150,True,False,False,CRITICAL,synthetic_curated
+One loose ceramic floor tile shifts slightly when stepped on on the second floor,Civil,Corridor,3,False,False,False,MEDIUM,synthetic_curated
+Junction box sparking and popping loudly above ceiling,Electrical,Office,40,False,True,False,CRITICAL,synthetic_curated
+Noticed recently: student bench leg wobbles and needs tightening near wing B,Civil,Classroom,10,True,False,False,MEDIUM,synthetic_curated
+Reported by staff: window glass pane cracked deeply and vibrates in wind since yesterday,Civil,Classroom,20,False,True,True,HIGH,synthetic_curated
+Noticed recently: conference room spotlight switch feels unresponsive affecting daily work,Electrical,Corridor,1,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: desktop wallpaper policy sync requested for new workstation near wing B,IT Support,Washroom,2,False,False,False,LOW,synthetic_curated
+Please check — fingerprint smudges visible on the glass cabin door in block A,Cleaning,Office,1,False,False,False,LOW,synthetic_curated
+Small laminate chip on side edge of spare filing cabinet affecting daily work,Civil,Office,5,False,False,False,LOW,synthetic_curated
+Please check — toilet flush button sticks occasionally and needs second press,Plumbing,Washroom,15,False,False,False,MEDIUM,synthetic_curated
+Please check — entire lab bench row lost power mid experiment on the second floor,Electrical,Laboratory,20,False,True,False,HIGH,synthetic_curated
+Table mat slightly stained near corner window seat,Cleaning,Cafeteria,2,False,False,False,LOW,synthetic_curated
+Observed today: core router blinking red with total internet outage in block A,IT Support,Office,5,False,True,False,HIGH,synthetic_curated
+"Since morning, whiteboard bottom marker tray bracket came loose affecting daily work",Civil,Classroom,5,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: campus WiFi completely down across entire block A on the second floor,IT Support,Classroom,80,False,False,False,HIGH,synthetic_curated
+Staircase handrail snapped loose creating fall hazard,Civil,Corridor,35,True,True,False,HIGH,synthetic_curated
+Follow up needed: electric geyser stopped heating water for wing A rooms in block A,Electrical,Hostel,80,False,False,False,HIGH,synthetic_curated
+Waterproofing failure peeling ceiling plaster onto bed near wing B,Civil,Hostel,35,True,True,True,HIGH,synthetic_curated
+Follow up needed: two people trapped inside stuck elevator between floors affecting daily work,Civil,Corridor,40,True,True,True,CRITICAL,synthetic_curated
+Observed today: ceiling fan stopped working completely during afternoon class,Electrical,Cafeteria,50,False,True,False,HIGH,synthetic_curated
+Paint touch up needed near the notice board corner since yesterday,Civil,Corridor,5,False,False,False,LOW,synthetic_curated
+Reported by staff: minor scratch on reception wooden counter top in block A,Civil,Office,1,False,False,False,LOW,synthetic_curated
+Uncontained chemical spill spreading across lab doorway,Cleaning,Laboratory,10,True,True,True,CRITICAL,synthetic_curated
+Noticed recently: sliding window track is stiff and hard to open fully affecting daily work,Civil,Corridor,10,False,False,False,MEDIUM,synthetic_curated
+Need three spare whiteboard markers delivered this week,Other,Classroom,5,False,False,False,LOW,synthetic_curated
+Faded paint on balcony door outer frame near wing B,Civil,Hostel,2,False,False,False,LOW,synthetic_curated
+Follow up needed: main office door lock jammed preventing room from closing near wing B,Civil,Office,5,False,True,True,HIGH,synthetic_curated
+Strong gas leak smell coming from kitchen pipeline,HVAC,Cafeteria,40,True,True,False,CRITICAL,synthetic_curated
+Follow up needed: minor scratch on reception wooden counter top in block A,Civil,Laboratory,2,False,False,False,LOW,synthetic_curated
+"Since morning, fingerprint smudges visible on the glass cabin door",Cleaning,Office,5,False,False,False,LOW,synthetic_curated
+Reported by staff: need email password reset for returning staff member in block A,IT Support,Office,5,False,True,True,MEDIUM,synthetic_curated
+Follow up needed: requesting updated nameplate sticker outside cabin 207 affecting daily work,Other,Office,3,False,True,True,LOW,synthetic_curated
+Noticed recently: slow leak from faucet gasket into bucket below,Plumbing,Utility Room,10,False,False,False,MEDIUM,synthetic_curated
+Observed today: exhaust fan in pantry rotates slowly and hums near wing B,Electrical,Server Room,5,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: restroom stall latch bolt does not line up smoothly on the second floor,Civil,Washroom,15,False,False,True,MEDIUM,synthetic_curated
+"Since morning, need three spare whiteboard markers delivered this week",Other,Classroom,1,False,False,False,LOW,synthetic_curated
+Database backup server offline since early morning,IT Support,Server Room,50,False,True,False,HIGH,synthetic_curated
+Toilet flush button sticks occasionally and needs second press in block A,Plumbing,Washroom,5,False,True,True,MEDIUM,synthetic_curated
+Electric switch board is sparking violently near wet bench,Electrical,Laboratory,60,False,True,False,CRITICAL,synthetic_curated
+"Since morning, recycling bin is nearly full near printer area on the second floor",Cleaning,Cafeteria,2,False,False,False,LOW,synthetic_curated
+Reported by staff: strong gas leak smell coming from kitchen pipeline affecting daily work,HVAC,Cafeteria,40,True,True,True,CRITICAL,synthetic_curated
+Noticed recently: database backup server offline since early morning since yesterday,IT Support,Server Room,20,False,True,False,HIGH,synthetic_curated
+Drainage line completely blocked and backing up onto floor in block A,Plumbing,Washroom,5,False,True,True,HIGH,synthetic_curated
+Observed today: campus WiFi completely down across entire block A on the second floor,IT Support,Cafeteria,20,True,True,False,HIGH,synthetic_curated
+Noticed recently: wiFi speed slows down noticeably in wing B evenings in block A,IT Support,Corridor,25,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: food crumbs and sticky stains left on corner tables,Cleaning,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Observed today: slow leak from faucet gasket into bucket below affecting daily work,Plumbing,Utility Room,5,False,False,False,MEDIUM,synthetic_curated
+Please check — multiple toilets out of order with zero flush pressure in block A,Plumbing,Hostel,35,False,True,False,HIGH,synthetic_curated
+"Since morning, requesting shortcut cleanup and minor app update on spare PC since yesterday",IT Support,Office,2,False,False,False,LOW,synthetic_curated
+Thick smoke and burning smell coming from UPS rack on the second floor,Electrical,Server Room,10,True,True,False,CRITICAL,synthetic_curated
+Noticed recently: server room AC stopped cooling and temperature rising fast on the second floor,HVAC,Server Room,50,False,True,True,HIGH,synthetic_curated
+Thick smoke and burning smell coming from UPS rack,Electrical,Server Room,40,True,True,True,CRITICAL,synthetic_curated
+Please check — food crumbs and sticky stains left on corner tables affecting daily work,Cleaning,Cafeteria,25,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: water pouring heavily onto live server rack cables since yesterday,Plumbing,Server Room,40,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: water dripping heavily from indoor AC unit over desks since yesterday,HVAC,Classroom,5,False,True,True,HIGH,synthetic_curated
+Power socket beside desk six has no output,Electrical,Office,5,False,False,False,MEDIUM,synthetic_curated
+Observed today: severe voltage fluctuation rebooting staff computers since yesterday,Electrical,Office,5,False,True,False,HIGH,synthetic_curated
+Noticed recently: cobweb observed near upper staircase ceiling corner since yesterday,Cleaning,Hostel,1,False,False,False,LOW,synthetic_curated
+Follow up needed: shattered window glass shards scattered across front seats since yesterday,Civil,Classroom,100,True,True,False,CRITICAL,synthetic_curated
+Kitchen sink drains slowly leaving shallow standing water affecting daily work,Plumbing,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Please check — washbasin tap drips steadily after shutting off on the second floor,Plumbing,Utility Room,1,False,True,True,MEDIUM,synthetic_curated
+Observed today: one garden pathway bollard light is dimmer than others on the second floor,Electrical,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Follow up needed: split AC blowing warm air leaving full room uncomfortably hot affecting daily work,HVAC,Hostel,35,False,True,False,HIGH,synthetic_curated
+No running water supply on entire third floor restrooms,Plumbing,Washroom,20,False,True,False,HIGH,synthetic_curated
+Noticed recently: grease trap overflowing wastewater into kitchen corridor near wing B,Plumbing,Cafeteria,5,False,False,False,HIGH,synthetic_curated
+Observed today: inquiry about adding extra bicycle rack near block D,Other,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Cockroaches and rodents sighted around kitchen pantry on the second floor,Cleaning,Utility Room,20,True,True,False,HIGH,synthetic_curated
+Garbage bin overflowing on second floor landing,Cleaning,Hostel,25,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: short circuit flames inside main distribution panel affecting daily work,Electrical,Utility Room,40,True,True,True,CRITICAL,synthetic_curated
+Reported by staff: exam portal network unreachable on all lab desktops in block A,IT Support,Laboratory,20,False,False,False,HIGH,synthetic_curated
+Waterproofing failure peeling ceiling plaster onto bed,Civil,Hostel,50,True,False,False,HIGH,synthetic_curated
+Single decorative lobby spotlight bulb is dim,Electrical,Office,8,False,False,False,LOW,synthetic_curated
+Grease trap overflowing wastewater into kitchen corridor,Plumbing,Cafeteria,35,False,True,True,HIGH,synthetic_curated
+Observed today: sliding window track is stiff and hard to open fully on the second floor,Civil,Office,10,False,False,False,MEDIUM,synthetic_curated
+Need three spare whiteboard markers delivered this week since yesterday,Other,Corridor,5,False,False,False,LOW,synthetic_curated
+Please check — restroom stall latch bolt does not line up smoothly since yesterday,Civil,Washroom,5,False,False,True,MEDIUM,synthetic_curated
+"Since morning, second HDMI adapter needed as backup at podium",IT Support,Classroom,3,False,False,False,LOW,synthetic_curated
+Noticed recently: fire exit metal door rusted shut at lower corner,Civil,Office,20,False,True,False,HIGH,synthetic_curated
+"Since morning, vPN disconnects periodically during remote sessions affecting daily work",IT Support,Office,5,False,False,False,MEDIUM,synthetic_curated
+Waterproofing failure peeling ceiling plaster onto bed since yesterday,Civil,Hostel,35,True,True,False,HIGH,synthetic_curated
+Deep structural cracks opening along concrete balcony wall,Civil,Outdoor / Parking,25,True,True,False,CRITICAL,synthetic_curated
+"Since morning, student bench leg wobbles and needs tightening since yesterday",Civil,Classroom,25,False,False,False,MEDIUM,synthetic_curated
+Observed today: oil spill across steep parking ramp creating slip risk affecting daily work,Cleaning,Utility Room,20,False,True,True,HIGH,synthetic_curated
+Please check — deep structural cracks opening along concrete balcony wall near wing B,Civil,Outdoor / Parking,10,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: toilet flush button sticks occasionally and needs second press since yesterday,Plumbing,Washroom,5,False,False,False,MEDIUM,synthetic_curated
+Please check — whiteboard bottom marker tray bracket came loose near wing B,Civil,Classroom,5,False,False,False,MEDIUM,synthetic_curated
+"Since morning, deep structural cracks opening along concrete balcony wall affecting daily work",Civil,Classroom,150,True,True,False,CRITICAL,synthetic_curated
+Please check — single decorative lobby spotlight bulb is dim near wing B,Electrical,Office,1,False,False,False,LOW,synthetic_curated
+Observed today: minor scuff marks visible along the cabin wall paint since yesterday,Civil,Office,2,False,False,False,LOW,synthetic_curated
+Exhaust fan in pantry rotates slowly and hums on the second floor,Electrical,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Observed today: central AC chiller down across entire fourth floor near wing B,HVAC,Office,50,False,False,True,HIGH,synthetic_curated
+Follow up needed: kitchen exhaust ventilation stopped leaving room smoky near wing B,HVAC,Cafeteria,35,False,True,True,HIGH,synthetic_curated
+Directional arrow sign peeled off near staircase,Other,Corridor,10,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: complete cooling failure with server room over 42 degrees near wing B,HVAC,Server Room,60,True,True,True,CRITICAL,synthetic_curated
+Please check — musty odor noticed for first minute when AC turns on,HVAC,Laboratory,3,False,False,False,MEDIUM,synthetic_curated
+Please check — room feels slightly warm in afternoon despite AC running,HVAC,Office,15,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: grease trap overflowing wastewater into kitchen corridor in block A,Plumbing,Cafeteria,20,False,False,False,HIGH,synthetic_curated
+"Since morning, requesting seating rearrangement for Friday seminar since yesterday",Other,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: main gate CCTV cameras offline with black feed in block A,IT Support,Washroom,35,True,True,True,HIGH,synthetic_curated
+Reported by staff: shower head angle swivel is loose though water flows fine on the second floor,Plumbing,Hostel,1,False,False,False,LOW,synthetic_curated
+Electric geyser stopped heating water for wing A rooms near wing B,Electrical,Hostel,50,True,False,False,HIGH,synthetic_curated
+Observed today: need three spare whiteboard markers delivered this week near wing B,Other,Classroom,1,False,False,False,LOW,synthetic_curated
+Reported by staff: waterproofing failure peeling ceiling plaster onto bed,Civil,Hostel,20,False,False,True,HIGH,synthetic_curated
+Observed today: power socket beside desk six has no output affecting daily work,Electrical,Office,5,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: pantry water filter outlet pipe has slow drip,Plumbing,Corridor,5,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: toilet flush button sticks occasionally and needs second press near wing B,Plumbing,Hostel,5,False,False,False,MEDIUM,synthetic_curated
+Observed today: single decorative lobby spotlight bulb is dim since yesterday,Electrical,Office,2,False,False,False,LOW,synthetic_curated
+Noticed recently: lost water bottle inquiry from yesterday afternoon meeting on the second floor,Other,Office,2,False,False,False,LOW,synthetic_curated
+"Since morning, chalk dust residue left along whiteboard tray since yesterday",Cleaning,Classroom,2,False,False,True,LOW,synthetic_curated
+Water is leaking steadily from the ceiling into lab,Plumbing,Laboratory,20,True,False,False,HIGH,synthetic_curated
+Please check — wall clock battery seems weak and runs two minutes slow since yesterday,Electrical,Corridor,8,False,False,True,LOW,synthetic_curated
+Complete outage of lighting circuit along floor two,Electrical,Corridor,50,False,True,False,HIGH,synthetic_curated
+"Since morning, drinking fountain knob feels slightly tight to turn near wing B",Plumbing,Outdoor / Parking,1,False,False,False,LOW,synthetic_curated
+Door stopper rubber cap worn slightly in wing C,Civil,Corridor,3,False,False,False,LOW,synthetic_curated
+Noticed recently: main water inlet valve jammed preventing supply shutoff affecting daily work,Plumbing,Washroom,10,False,True,False,HIGH,synthetic_curated
+Reported by staff: core router blinking red with total internet outage affecting daily work,IT Support,Office,50,False,False,True,HIGH,synthetic_curated
+Please check — muddy footprints tracked across main lobby tiles affecting daily work,Cleaning,Corridor,3,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: requesting updated nameplate sticker outside cabin 207 since yesterday,Other,Cafeteria,3,False,False,False,LOW,synthetic_curated
+Paint touch up needed near the notice board corner,Civil,Corridor,3,False,False,True,LOW,synthetic_curated
+Please check — shattered window glass shards scattered across front seats affecting daily work,Civil,Classroom,100,True,True,False,CRITICAL,synthetic_curated
+"Since morning, kitchen exhaust ventilation stopped leaving room smoky since yesterday",HVAC,Cafeteria,50,False,True,True,HIGH,synthetic_curated
+Noticed recently: requesting seating rearrangement for Friday seminar,Other,Classroom,1,False,False,False,MEDIUM,synthetic_curated
+Ceiling fan stopped working completely during afternoon class,Electrical,Classroom,20,False,True,True,HIGH,synthetic_curated
+Central AC chiller down across entire fourth floor,HVAC,Office,20,False,True,True,HIGH,synthetic_curated
+Noticed recently: single decorative lobby spotlight bulb is dim on the second floor,Electrical,Office,1,False,False,False,LOW,synthetic_curated
+Fire exit metal door rusted shut at lower corner affecting daily work,Civil,Office,50,False,False,False,HIGH,synthetic_curated
+Please check — corridor LED panel keeps flickering intermittently affecting daily work,Electrical,Washroom,15,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: power outage cut supply to kitchen refrigerators since yesterday,Electrical,Cafeteria,20,False,True,False,HIGH,synthetic_curated
+Please check — one garden pathway bollard light is dimmer than others affecting daily work,Electrical,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Noticed recently: drinking fountain knob feels slightly tight to turn,Plumbing,Hostel,2,False,False,False,LOW,synthetic_curated
+Waterproofing failure peeling ceiling plaster onto bed affecting daily work,Civil,Hostel,20,False,True,True,HIGH,synthetic_curated
+"Since morning, shattered window glass shards scattered across front seats near wing B",Civil,Classroom,40,True,True,False,CRITICAL,synthetic_curated
+"Since morning, need trolley assistance moving three archived boxes affecting daily work",Other,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: database backup server offline since early morning near wing B,IT Support,Server Room,10,False,True,False,HIGH,synthetic_curated
+Reported by staff: corridor LED panel keeps flickering intermittently near wing B,Electrical,Corridor,3,True,False,True,MEDIUM,synthetic_curated
+Window glass pane cracked deeply and vibrates in wind on the second floor,Civil,Corridor,20,False,False,False,HIGH,synthetic_curated
+Shared scanner occasionally feeds crooked pages on the second floor,IT Support,Office,10,False,True,False,MEDIUM,synthetic_curated
+Electric geyser stopped heating water for wing A rooms,Electrical,Hostel,50,False,False,False,HIGH,synthetic_curated
+"Since morning, window blind cord slightly tangled on the left side since yesterday",Civil,Laboratory,5,False,False,False,LOW,synthetic_curated
+Reported by staff: cupboard door hinge loose and does not shut flush near wing B,Civil,Hostel,15,False,False,False,MEDIUM,synthetic_curated
+"Since morning, no running water supply on entire third floor restrooms near wing B",Plumbing,Washroom,20,True,True,True,HIGH,synthetic_curated
+Observed today: chalk dust residue left along whiteboard tray in block A,Cleaning,Classroom,1,False,False,False,LOW,synthetic_curated
+Reported by staff: torn welcome banner at main gate needs replacement in block A,Other,Outdoor / Parking,10,False,False,True,MEDIUM,synthetic_curated
+Power strip melted with smoke pouring out beside desks in block A,Electrical,Classroom,100,True,True,False,CRITICAL,synthetic_curated
+Vomit and foul biohazard spill blocking corridor entrance,Cleaning,Washroom,35,True,True,False,HIGH,synthetic_curated
+Noticed recently: second HDMI adapter needed as backup at podium in block A,IT Support,Office,8,False,False,False,LOW,synthetic_curated
+Noticed recently: student bench leg wobbles and needs tightening affecting daily work,Civil,Classroom,10,False,False,False,MEDIUM,synthetic_curated
+Please check — major burst pipe flooding electrical switchgear room on the second floor,Plumbing,Utility Room,60,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: very slow occasional drip from unused corner tap since yesterday,Plumbing,Washroom,1,False,False,False,LOW,synthetic_curated
+Please check — musty odor noticed for first minute when AC turns on near wing B,HVAC,Corridor,5,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: requesting updated nameplate sticker outside cabin 207 on the second floor,Other,Office,1,False,False,True,LOW,synthetic_curated
+Critical malware alert actively encrypting shared servers,IT Support,Server Room,25,True,True,False,CRITICAL,synthetic_curated
+"Since morning, conference room spotlight switch feels unresponsive in block A",Electrical,Hostel,10,False,False,False,MEDIUM,synthetic_curated
+Observed today: ceiling fan regulator stuck on speed three in room 204 in block A,Electrical,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+Uncontained chemical spill spreading across lab doorway since yesterday,Cleaning,Hostel,150,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: complete outage of lighting circuit along floor two near wing B,Electrical,Corridor,10,False,True,True,HIGH,synthetic_curated
+Hairline crack in decorative plaster near the back wall affecting daily work,Civil,Classroom,5,False,False,True,LOW,synthetic_curated
+Follow up needed: vomit and foul biohazard spill blocking corridor entrance in block A,Cleaning,Hostel,50,False,True,False,HIGH,synthetic_curated
+Reported by staff: exhaust fan in pantry rotates slowly and hums,Electrical,Outdoor / Parking,3,False,False,True,MEDIUM,synthetic_curated
+Observed today: server room AC stopped cooling and temperature rising fast near wing B,HVAC,Server Room,35,True,False,True,HIGH,synthetic_curated
+Please check — table mat slightly stained near corner window seat affecting daily work,Cleaning,Cafeteria,2,False,False,False,LOW,synthetic_curated
+Server room AC stopped cooling and temperature rising fast,HVAC,Server Room,20,True,False,True,HIGH,synthetic_curated
+Follow up needed: small bedside reading lamp switch feels slightly stiff since yesterday,Electrical,Hostel,3,False,False,False,LOW,synthetic_curated
+Follow up needed: water pouring heavily onto live server rack cables affecting daily work,Plumbing,Server Room,40,True,True,False,CRITICAL,synthetic_curated
+Ventilation fan feels weak during peak lunch crowd,HVAC,Cafeteria,10,False,True,False,MEDIUM,synthetic_curated
+Noticed recently: minor scuff marks visible along the cabin wall paint affecting daily work,Civil,Office,1,False,False,False,LOW,synthetic_curated
+Slow leak from faucet gasket into bucket below,Plumbing,Utility Room,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: shattered window glass shards scattered across front seats near wing B,Civil,Classroom,100,False,True,False,CRITICAL,synthetic_curated
+Please check — aC remote holder bracket came loose from wall tape near wing B,HVAC,Classroom,1,False,False,False,LOW,synthetic_curated
+Corridor LED panel keeps flickering intermittently,Electrical,Corridor,3,False,True,False,MEDIUM,synthetic_curated
+Shared scanner occasionally feeds crooked pages,IT Support,Office,5,False,True,False,MEDIUM,synthetic_curated
+Mouse scroll wheel feels slightly stiff on cubicle 4,IT Support,Office,2,False,False,False,LOW,synthetic_curated
+Reported by staff: muddy footprints tracked across main lobby tiles affecting daily work,Cleaning,Corridor,5,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: lab keyboard keys sticking on workstation 9 affecting daily work,IT Support,Laboratory,25,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: office printer shows low toner warning on floor 3 since yesterday,IT Support,Office,15,False,False,False,MEDIUM,synthetic_curated
+Muddy footprints tracked across main lobby tiles,Cleaning,Corridor,3,False,False,True,MEDIUM,synthetic_curated
+Follow up needed: second HDMI adapter needed as backup at podium affecting daily work,IT Support,Classroom,3,False,False,False,LOW,synthetic_curated
+Noticed recently: muddy footprints tracked across main lobby tiles affecting daily work,Cleaning,Corridor,10,False,False,False,MEDIUM,synthetic_curated
+One tube light near the rear row stopped turning on,Electrical,Classroom,5,False,True,False,MEDIUM,synthetic_curated
+Follow up needed: auditorium projector and audio failed before keynote in block A,IT Support,Hostel,35,True,True,False,HIGH,synthetic_curated
+Follow up needed: faded paint on balcony door outer frame on the second floor,Civil,Hostel,2,False,False,False,LOW,synthetic_curated
+Washbasin tap drips steadily after shutting off,Plumbing,Washroom,10,True,False,False,MEDIUM,synthetic_curated
+"Since morning, office printer shows low toner warning on floor 3 in block A",IT Support,Corridor,15,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: central AC chiller down across entire fourth floor on the second floor,HVAC,Office,80,False,False,False,HIGH,synthetic_curated
+"Since morning, main gate CCTV cameras offline with black feed on the second floor",IT Support,Outdoor / Parking,10,False,False,True,HIGH,synthetic_curated
+Reported by staff: strong sewage stench and wet slippery restroom floor in block A,Cleaning,Washroom,5,False,True,False,HIGH,synthetic_curated
+Follow up needed: waterproofing failure peeling ceiling plaster onto bed near wing B,Civil,Hostel,35,True,True,False,HIGH,synthetic_curated
+Follow up needed: lost water bottle inquiry from yesterday afternoon meeting near wing B,Other,Office,5,False,False,False,LOW,synthetic_curated
+Sliding window track is stiff and hard to open fully,Civil,Office,15,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: directional arrow sign peeled off near staircase near wing B,Other,Office,1,False,False,True,MEDIUM,synthetic_curated
+Requesting shortcut cleanup and minor app update on spare PC,IT Support,Office,8,False,False,False,LOW,synthetic_curated
+Reported by staff: door stopper rubber cap worn slightly in wing C near wing B,Civil,Corridor,1,False,False,False,LOW,synthetic_curated
+Reported by staff: water leaking from ceiling directly onto electrical panel,Plumbing,Hostel,60,True,True,False,CRITICAL,synthetic_curated
+Slow leak from faucet gasket into bucket below in block A,Plumbing,Server Room,3,False,False,False,MEDIUM,synthetic_curated
+Very slow occasional drip from unused corner tap,Plumbing,Washroom,5,False,False,False,LOW,synthetic_curated
+Power strip melted with smoke pouring out beside desks,Electrical,Classroom,40,False,True,True,CRITICAL,synthetic_curated
+"Since morning, ceiling fan regulator stuck on speed three in room 204 on the second floor",Electrical,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+Wall clock battery seems weak and runs two minutes slow,Electrical,Corridor,5,False,False,False,LOW,synthetic_curated
+Observed today: drainage line completely blocked and backing up onto floor on the second floor,Plumbing,Utility Room,20,False,True,True,HIGH,synthetic_curated
+"Since morning, ventilation fan feels weak during peak lunch crowd on the second floor",HVAC,Laboratory,1,False,False,False,MEDIUM,synthetic_curated
+"Since morning, table mat slightly stained near corner window seat near wing B",Cleaning,Cafeteria,2,False,False,False,LOW,synthetic_curated
+Major burst pipe flooding electrical switchgear room,Plumbing,Utility Room,40,True,True,False,CRITICAL,synthetic_curated
+Follow up needed: minor scratch on reception wooden counter top since yesterday,Civil,Office,3,False,False,False,LOW,synthetic_curated
+Observed today: hand shower holder cracked and detached from wall near wing B,Plumbing,Washroom,25,False,False,False,MEDIUM,synthetic_curated
+Recycling bin is nearly full near printer area,Cleaning,Corridor,1,False,False,False,LOW,synthetic_curated
+Please check — toxic chemical fumes backing up inside closed chemistry lab,HVAC,Laboratory,10,False,True,True,CRITICAL,synthetic_curated
+"Since morning, strong gas leak smell coming from kitchen pipeline affecting daily work",HVAC,Cafeteria,40,True,True,False,CRITICAL,synthetic_curated
+Reported by staff: water pouring heavily onto live server rack cables near wing B,Plumbing,Server Room,150,True,True,False,CRITICAL,synthetic_curated
+Please check — one loose ceramic floor tile shifts slightly when stepped on in block A,Civil,Corridor,10,False,False,False,MEDIUM,synthetic_curated
+Split AC blowing warm air leaving full room uncomfortably hot,HVAC,Classroom,5,False,True,False,HIGH,synthetic_curated
+General feedback requesting healthier snack options,Other,Cafeteria,1,False,True,False,LOW,synthetic_curated
+Reported by staff: campus WiFi completely down across entire block A affecting daily work,IT Support,Classroom,10,False,True,False,HIGH,synthetic_curated
+Reported by staff: electric geyser stopped heating water for wing A rooms,Electrical,Hostel,35,True,True,True,HIGH,synthetic_curated
+Reported by staff: critical malware alert actively encrypting shared servers affecting daily work,IT Support,Server Room,60,True,True,False,CRITICAL,synthetic_curated
+Observed today: large deep pothole at main driveway damaging vehicles in block A,Civil,Outdoor / Parking,35,True,False,True,HIGH,synthetic_curated
+Reported by staff: toxic chemical fumes backing up inside closed chemistry lab since yesterday,HVAC,Washroom,40,True,True,False,CRITICAL,synthetic_curated
+Observed today: overhead water tank overflowing continuously onto terrace in block A,Plumbing,Corridor,20,False,True,False,HIGH,synthetic_curated
+Follow up needed: paint touch up needed near the notice board corner since yesterday,Civil,Utility Room,1,False,False,False,LOW,synthetic_curated
+"Since morning, water dripping heavily from indoor AC unit over desks",HVAC,Office,10,True,True,False,HIGH,synthetic_curated
+Follow up needed: database backup server offline since early morning affecting daily work,IT Support,Server Room,35,True,False,True,HIGH,synthetic_curated
+Noticed recently: a few dry leaves gathered near the garden bench on the second floor,Cleaning,Classroom,1,False,False,False,LOW,synthetic_curated
+Please check — directional arrow sign peeled off near staircase on the second floor,Other,Corridor,15,False,False,False,MEDIUM,synthetic_curated
+"Since morning, wiFi speed slows down noticeably in wing B evenings",IT Support,Server Room,15,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: torn welcome banner at main gate needs replacement near wing B,Other,Hostel,10,False,False,True,MEDIUM,synthetic_curated
+Please check — drinking fountain knob feels slightly tight to turn on the second floor,Plumbing,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Reported by staff: charging outlet near front bench is loose and unreliable affecting daily work,Electrical,Cafeteria,1,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: uncontained chemical spill spreading across lab doorway,Cleaning,Outdoor / Parking,60,True,True,True,CRITICAL,synthetic_curated
+Noticed recently: washbasin tap drips steadily after shutting off on the second floor,Plumbing,Washroom,10,False,False,True,MEDIUM,synthetic_curated
+Reported by staff: minor scuff marks visible along the cabin wall paint on the second floor,Civil,Office,2,False,False,False,LOW,synthetic_curated
+Follow up needed: large deep pothole at main driveway damaging vehicles since yesterday,Civil,Outdoor / Parking,35,False,False,False,HIGH,synthetic_curated
+Observed today: biometric attendance and access reader totally dead near wing B,IT Support,Outdoor / Parking,10,False,True,True,HIGH,synthetic_curated
+Reported by staff: minor scuff marks visible along the cabin wall paint affecting daily work,Civil,Office,5,False,False,False,LOW,synthetic_curated
+Air vent grille louver is slightly tilted toward one side,HVAC,Office,1,False,False,False,LOW,synthetic_curated
+Requesting schedule details for next month fire drill,Other,Hostel,1,False,False,False,LOW,synthetic_curated
+Noticed recently: directional arrow sign peeled off near staircase,Other,Corridor,3,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: hairline crack in decorative plaster near the back wall,Civil,Classroom,2,False,False,False,LOW,synthetic_curated
+Noticed recently: window glass pane cracked deeply and vibrates in wind in block A,Civil,Classroom,50,False,True,True,HIGH,synthetic_curated
+Observed today: air conditioner swing flap stuck pointing downward,HVAC,Classroom,25,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: requesting seating rearrangement for Friday seminar,Other,Classroom,5,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: office printer shows low toner warning on floor 3,IT Support,Office,15,False,False,True,MEDIUM,synthetic_curated
+"Since morning, complete outage of lighting circuit along floor two",Electrical,Corridor,20,False,True,True,HIGH,synthetic_curated
+Observed today: ceiling fan stopped working completely during afternoon class affecting daily work,Electrical,Classroom,10,False,False,False,HIGH,synthetic_curated
+Follow up needed: whiteboard bottom marker tray bracket came loose in block A,Civil,Classroom,25,False,False,False,MEDIUM,synthetic_curated
+"Since morning, kitchen sink drains slowly leaving shallow standing water near wing B",Plumbing,Cafeteria,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: complete cooling failure with server room over 42 degrees affecting daily work,HVAC,Server Room,60,True,True,False,CRITICAL,synthetic_curated
+Biometric attendance and access reader totally dead on the second floor,IT Support,Laboratory,35,False,True,True,HIGH,synthetic_curated
+VPN disconnects periodically during remote sessions,IT Support,Office,25,False,False,False,MEDIUM,synthetic_curated
+Observed today: thermostat buttons require firm press to change temperature,HVAC,Office,5,False,False,False,MEDIUM,synthetic_curated
+Asking about office timings during upcoming festival break,Other,Office,5,False,False,True,LOW,synthetic_curated
+Reported by staff: waterproofing failure peeling ceiling plaster onto bed on the second floor,Civil,Outdoor / Parking,20,False,False,False,HIGH,synthetic_curated
+Observed today: database backup server offline since early morning near wing B,IT Support,Office,20,False,True,True,HIGH,synthetic_curated
+Whiteboard bottom marker tray bracket came loose,Civil,Classroom,5,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: water is leaking steadily from the ceiling into lab affecting daily work,Plumbing,Laboratory,80,False,True,True,HIGH,synthetic_curated
+Observed today: door stopper rubber cap worn slightly in wing C near wing B,Civil,Corridor,2,False,False,True,LOW,synthetic_curated
+Office printer shows low toner warning on floor 3,IT Support,Office,25,False,False,False,MEDIUM,synthetic_curated
+Corridor LED panel keeps flickering intermittently on the second floor,Electrical,Corridor,15,False,False,False,MEDIUM,synthetic_curated
+Please check — power strip melted with smoke pouring out beside desks since yesterday,Electrical,Classroom,150,True,True,False,CRITICAL,synthetic_curated
+Follow up needed: lab exhaust fume hood suction dropped sharply in block A,HVAC,Corridor,10,True,False,True,HIGH,synthetic_curated
+Restroom stall latch bolt does not line up smoothly,Civil,Washroom,1,False,False,True,MEDIUM,synthetic_curated
+Water dripping heavily from indoor AC unit over desks,HVAC,Classroom,80,True,True,True,HIGH,synthetic_curated
+Large deep pothole at main driveway damaging vehicles affecting daily work,Civil,Outdoor / Parking,35,True,True,True,HIGH,synthetic_curated
+Observed today: minor scuff marks visible along the cabin wall paint in block A,Civil,Outdoor / Parking,1,False,False,True,LOW,synthetic_curated
+"Since morning, office printer shows low toner warning on floor 3 on the second floor",IT Support,Office,10,False,False,True,MEDIUM,synthetic_curated
+Water leaking from ceiling directly onto electrical panel near wing B,Plumbing,Laboratory,100,True,False,False,CRITICAL,synthetic_curated
+Noticed recently: corridor LED panel keeps flickering intermittently in block A,Electrical,Corridor,5,False,False,False,MEDIUM,synthetic_curated
+"Since morning, ceiling fan stopped working completely during afternoon class in block A",Electrical,Classroom,35,True,True,False,HIGH,synthetic_curated
+Follow up needed: requesting schedule details for next month fire drill affecting daily work,Other,Server Room,1,False,False,False,LOW,synthetic_curated
+Reported by staff: ventilation fan feels weak during peak lunch crowd affecting daily work,HVAC,Cafeteria,25,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: campus WiFi completely down across entire block A in block A,IT Support,Classroom,20,True,False,True,HIGH,synthetic_curated
+Reported by staff: need three spare whiteboard markers delivered this week on the second floor,Other,Corridor,5,False,False,False,LOW,synthetic_curated
+Noticed recently: musty odor noticed for first minute when AC turns on on the second floor,HVAC,Laboratory,1,False,False,False,MEDIUM,synthetic_curated
+Strong sewage stench and wet slippery restroom floor,Cleaning,Washroom,35,False,False,True,HIGH,synthetic_curated
+Please check — junction box sparking and popping loudly above ceiling since yesterday,Electrical,Office,40,True,True,False,CRITICAL,synthetic_curated
+Please check — main water inlet valve jammed preventing supply shutoff affecting daily work,Plumbing,Utility Room,10,False,True,True,HIGH,synthetic_curated
+Please check — split AC blowing warm air leaving full room uncomfortably hot on the second floor,HVAC,Classroom,10,False,True,False,HIGH,synthetic_curated
+Two people trapped inside stuck elevator between floors,Civil,Corridor,40,True,True,False,CRITICAL,synthetic_curated
+Follow up needed: major burst pipe flooding electrical switchgear room in block A,Plumbing,Washroom,40,False,True,True,CRITICAL,synthetic_curated
+Office printer shows low toner warning on floor 3 affecting daily work,IT Support,Office,5,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: power strip melted with smoke pouring out beside desks since yesterday,Electrical,Classroom,25,True,False,False,CRITICAL,synthetic_curated
+Cobweb observed near upper staircase ceiling corner affecting daily work,Cleaning,Hostel,1,False,False,False,LOW,synthetic_curated
+Follow up needed: sliding window track is stiff and hard to open fully near wing B,Civil,Office,1,False,False,True,MEDIUM,synthetic_curated
+Please check — projector focus looks slightly blurry on lecture screen affecting daily work,IT Support,Classroom,10,False,False,True,MEDIUM,synthetic_curated
+Observed today: toilet flush button sticks occasionally and needs second press in block A,Plumbing,Washroom,15,False,False,False,MEDIUM,synthetic_curated
+"Since morning, short circuit flames inside main distribution panel",Electrical,Utility Room,60,False,True,False,CRITICAL,synthetic_curated
+"Since morning, server room AC stopped cooling and temperature rising fast near wing B",HVAC,Office,35,True,False,False,HIGH,synthetic_curated
+"Since morning, drinking fountain knob feels slightly tight to turn since yesterday",Plumbing,Outdoor / Parking,1,False,False,False,LOW,synthetic_curated
+Cupboard door hinge loose and does not shut flush,Civil,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+"Since morning, severe voltage fluctuation rebooting staff computers near wing B",Electrical,Corridor,50,False,True,True,HIGH,synthetic_curated
+Fire exit metal door rusted shut at lower corner since yesterday,Civil,Utility Room,10,False,True,False,HIGH,synthetic_curated
+"Since morning, database backup server offline since early morning since yesterday",IT Support,Server Room,80,True,True,True,HIGH,synthetic_curated
+Noticed recently: strong sewage stench and wet slippery restroom floor,Cleaning,Washroom,35,False,True,True,HIGH,synthetic_curated
+Thermostat buttons require firm press to change temperature,HVAC,Office,5,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: kitchen sink drains slowly leaving shallow standing water affecting daily work,Plumbing,Cafeteria,25,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: one tube light near the rear row stopped turning on on the second floor,Electrical,Utility Room,10,False,False,False,MEDIUM,synthetic_curated
+Ceiling fan regulator stuck on speed three in room 204,Electrical,Hostel,15,False,False,True,MEDIUM,synthetic_curated
+Reported by staff: strong electric shock felt from metal water cooler body,Electrical,Hostel,40,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: window AC makes mild vibrating hum on high fan mode,HVAC,Hostel,10,False,False,False,MEDIUM,synthetic_curated
+Please check — water dripping heavily from indoor AC unit over desks,HVAC,Classroom,35,False,True,True,HIGH,synthetic_curated
+Noticed recently: window blind cord slightly tangled on the left side affecting daily work,Civil,Classroom,1,False,False,False,LOW,synthetic_curated
+Follow up needed: ventilation fan feels weak during peak lunch crowd on the second floor,HVAC,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: faded paint on balcony door outer frame on the second floor,Civil,Hostel,1,False,False,False,LOW,synthetic_curated
+Sliding window track is stiff and hard to open fully on the second floor,Civil,Office,3,False,False,False,MEDIUM,synthetic_curated
+Office swivel chair caster wheel cracked and rolls unevenly,Civil,Office,10,False,False,True,MEDIUM,synthetic_curated
+Please check — fire exit metal door rusted shut at lower corner on the second floor,Civil,Office,80,False,False,False,HIGH,synthetic_curated
+Inquiry about adding extra bicycle rack near block D,Other,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Waterproofing failure peeling ceiling plaster onto bed in block A,Civil,Hostel,80,True,True,False,HIGH,synthetic_curated
+Hand shower holder cracked and detached from wall,Plumbing,Washroom,5,False,False,False,MEDIUM,synthetic_curated
+Please check — complete outage of lighting circuit along floor two near wing B,Electrical,Corridor,50,False,False,False,HIGH,synthetic_curated
+Observed today: strong gas leak smell coming from kitchen pipeline in block A,HVAC,Cafeteria,100,True,True,False,CRITICAL,synthetic_curated
+Observed today: uPS backup battery failed self test and alarms loudly on the second floor,Electrical,Classroom,5,False,True,True,HIGH,synthetic_curated
+Reported by staff: staircase handrail snapped loose creating fall hazard affecting daily work,Civil,Corridor,80,False,False,False,HIGH,synthetic_curated
+Please check — major burst pipe flooding electrical switchgear room affecting daily work,Plumbing,Server Room,150,True,True,False,CRITICAL,synthetic_curated
+"Since morning, main floor circuit breaker tripped twice within an hour on the second floor",Electrical,Office,10,False,False,False,HIGH,synthetic_curated
+Observed today: requesting shortcut cleanup and minor app update on spare PC near wing B,IT Support,Office,3,False,False,False,LOW,synthetic_curated
+Large deep pothole at main driveway damaging vehicles near wing B,Civil,Outdoor / Parking,20,True,False,True,HIGH,synthetic_curated
+Noticed recently: requesting shortcut cleanup and minor app update on spare PC in block A,IT Support,Office,1,False,False,False,LOW,synthetic_curated
+Follow up needed: requesting seating rearrangement for Friday seminar on the second floor,Other,Classroom,15,False,False,False,MEDIUM,synthetic_curated
+Multiple toilets out of order with zero flush pressure on the second floor,Plumbing,Washroom,35,False,True,True,HIGH,synthetic_curated
+Follow up needed: shower head sprays water sideways due to worn nozzle on the second floor,Plumbing,Hostel,1,False,False,False,MEDIUM,synthetic_curated
+"Since morning, directional arrow sign peeled off near staircase on the second floor",Other,Corridor,1,False,True,False,MEDIUM,synthetic_curated
+"Since morning, exhaust fan in pantry rotates slowly and hums",Electrical,Cafeteria,3,False,False,False,MEDIUM,synthetic_curated
+Fire exit metal door rusted shut at lower corner,Civil,Office,10,False,True,False,HIGH,synthetic_curated
+Please check — multiple toilets out of order with zero flush pressure near wing B,Plumbing,Washroom,50,False,True,False,HIGH,synthetic_curated
+Observed today: toxic chemical fumes backing up inside closed chemistry lab near wing B,HVAC,Laboratory,25,True,True,True,CRITICAL,synthetic_curated
+Need trolley assistance moving three archived boxes,Other,Office,15,False,True,False,MEDIUM,synthetic_curated
+Observed today: single decorative lobby spotlight bulb is dim in block A,Electrical,Laboratory,2,False,False,False,LOW,synthetic_curated
+Follow up needed: raw sewage overflowing rapidly across cafeteria entry near wing B,Plumbing,Outdoor / Parking,150,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: shower head angle swivel is loose though water flows fine,Plumbing,Hostel,1,False,False,False,LOW,synthetic_curated
+Reported by staff: two people trapped inside stuck elevator between floors,Civil,Corridor,100,False,True,False,CRITICAL,synthetic_curated
+Main gate CCTV cameras offline with black feed near wing B,IT Support,Outdoor / Parking,35,True,False,True,HIGH,synthetic_curated
+Conference room spotlight switch feels unresponsive,Electrical,Office,5,False,False,False,MEDIUM,synthetic_curated
+"Since morning, coffee spill stain on reception hallway carpet",Cleaning,Washroom,3,False,False,False,MEDIUM,synthetic_curated
+"Since morning, smoke alarm triggered above main core network rack affecting daily work",IT Support,Server Room,150,True,True,False,CRITICAL,synthetic_curated
+"Since morning, minor scratch on reception wooden counter top",Civil,Office,1,False,False,False,LOW,synthetic_curated
+Minor scratch on reception wooden counter top since yesterday,Civil,Outdoor / Parking,1,False,False,False,LOW,synthetic_curated
+Noticed recently: kitchen exhaust ventilation stopped leaving room smoky,HVAC,Outdoor / Parking,20,False,True,True,HIGH,synthetic_curated
+Observed today: sliding window track is stiff and hard to open fully affecting daily work,Civil,Office,15,False,False,False,MEDIUM,synthetic_curated
+Please check — strong electric shock felt from metal water cooler body since yesterday,Electrical,Hostel,150,True,True,True,CRITICAL,synthetic_curated
+One loose ceramic floor tile shifts slightly when stepped on,Civil,Corridor,3,False,False,True,MEDIUM,synthetic_curated
+Observed today: uPS backup battery failed self test and alarms loudly since yesterday,Electrical,Server Room,80,True,True,False,HIGH,synthetic_curated
+Drinking fountain knob feels slightly tight to turn in block A,Plumbing,Outdoor / Parking,1,False,False,True,LOW,synthetic_curated
+Main gate CCTV cameras offline with black feed in block A,IT Support,Outdoor / Parking,50,False,True,False,HIGH,synthetic_curated
+Noticed recently: musty odor noticed for first minute when AC turns on,HVAC,Laboratory,10,False,False,False,MEDIUM,synthetic_curated
+Shattered window glass shards scattered across front seats,Civil,Classroom,60,True,True,False,CRITICAL,synthetic_curated
+Observed today: main office door lock jammed preventing room from closing near wing B,Civil,Office,20,False,False,True,HIGH,synthetic_curated
+Core router blinking red with total internet outage,IT Support,Office,80,False,True,False,HIGH,synthetic_curated
+Noticed recently: charging outlet near front bench is loose and unreliable affecting daily work,Electrical,Classroom,10,False,True,False,MEDIUM,synthetic_curated
+Overhead water tank overflowing continuously onto terrace,Plumbing,Hostel,5,False,True,True,HIGH,synthetic_curated
+Shower head angle swivel is loose though water flows fine,Plumbing,Hostel,2,False,False,False,LOW,synthetic_curated
+Observed today: uPS backup battery failed self test and alarms loudly in block A,Electrical,Office,35,False,False,True,HIGH,synthetic_curated
+"Since morning, projector focus looks slightly blurry on lecture screen",IT Support,Classroom,10,False,False,False,MEDIUM,synthetic_curated
+Two people trapped inside stuck elevator between floors near wing B,Civil,Corridor,40,False,True,False,CRITICAL,synthetic_curated
+Noticed recently: complete cooling failure with server room over 42 degrees in block A,HVAC,Server Room,40,True,True,False,CRITICAL,synthetic_curated
+Reported by staff: water is leaking steadily from the ceiling into lab since yesterday,Plumbing,Laboratory,50,False,False,True,HIGH,synthetic_curated
+Noticed recently: cupboard door hinge loose and does not shut flush affecting daily work,Civil,Hostel,15,False,False,False,MEDIUM,synthetic_curated
+Lab keyboard keys sticking on workstation 9,IT Support,Laboratory,5,False,False,True,MEDIUM,synthetic_curated
+Reported by staff: exhaust fan in pantry rotates slowly and hums affecting daily work,Electrical,Cafeteria,3,False,False,False,MEDIUM,synthetic_curated
+Observed today: smoke alarm triggered above main core network rack,IT Support,Server Room,60,True,True,False,CRITICAL,synthetic_curated
+Noticed recently: room feels slightly warm in afternoon despite AC running since yesterday,HVAC,Office,10,False,False,True,MEDIUM,synthetic_curated
+Reported by staff: kitchen exhaust ventilation stopped leaving room smoky near wing B,HVAC,Cafeteria,35,False,True,True,HIGH,synthetic_curated
+Fingerprint smudges visible on the glass cabin door affecting daily work,Cleaning,Office,5,False,False,False,LOW,synthetic_curated
+Reported by staff: oil spill across steep parking ramp creating slip risk on the second floor,Cleaning,Outdoor / Parking,50,True,True,False,HIGH,synthetic_curated
+Power outage cut supply to kitchen refrigerators,Electrical,Cafeteria,35,True,True,False,HIGH,synthetic_curated
+Reported by staff: office swivel chair caster wheel cracked and rolls unevenly near wing B,Civil,Office,25,False,True,False,MEDIUM,synthetic_curated
+Follow up needed: window blind cord slightly tangled on the left side in block A,Civil,Classroom,2,False,False,False,LOW,synthetic_curated
+One garden pathway bollard light is dimmer than others,Electrical,Outdoor / Parking,1,False,False,False,LOW,synthetic_curated
+Severe voltage fluctuation rebooting staff computers,Electrical,Office,35,False,True,False,HIGH,synthetic_curated
+"Since morning, chalk dust residue left along whiteboard tray",Cleaning,Classroom,8,False,False,False,LOW,synthetic_curated
+Observed today: cupboard door hinge loose and does not shut flush since yesterday,Civil,Hostel,10,False,False,False,MEDIUM,synthetic_curated
+Large deep pothole at main driveway damaging vehicles,Civil,Outdoor / Parking,20,False,True,True,HIGH,synthetic_curated
+WiFi speed slows down noticeably in wing B evenings,IT Support,Hostel,1,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: window blind cord slightly tangled on the left side near wing B,Civil,Classroom,1,False,False,True,LOW,synthetic_curated
+Water leaking from ceiling directly onto electrical panel,Plumbing,Laboratory,25,True,True,False,CRITICAL,synthetic_curated
+Window glass pane cracked deeply and vibrates in wind,Civil,Classroom,80,False,True,True,HIGH,synthetic_curated
+Observed today: last month event poster still pinned to hallway board on the second floor,Other,Washroom,1,False,False,False,LOW,synthetic_curated
+Window blind cord slightly tangled on the left side,Civil,Classroom,8,False,False,True,LOW,synthetic_curated
+Projector focus looks slightly blurry on lecture screen,IT Support,Classroom,5,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: main gate CCTV cameras offline with black feed since yesterday,IT Support,Outdoor / Parking,35,True,False,True,HIGH,synthetic_curated
+Noticed recently: strong electric shock felt from metal water cooler body affecting daily work,Electrical,Hostel,40,True,True,False,CRITICAL,synthetic_curated
+"Since morning, aC remote holder bracket came loose from wall tape affecting daily work",HVAC,Classroom,2,False,False,False,LOW,synthetic_curated
+Observed today: mouse scroll wheel feels slightly stiff on cubicle 4 since yesterday,IT Support,Server Room,3,False,False,False,LOW,synthetic_curated
+Reported by staff: junction box sparking and popping loudly above ceiling on the second floor,Electrical,Office,150,False,True,False,CRITICAL,synthetic_curated
+Short circuit flames inside main distribution panel,Electrical,Utility Room,100,True,True,False,CRITICAL,synthetic_curated
+Please check — mouse scroll wheel feels slightly stiff on cubicle 4 affecting daily work,IT Support,Washroom,3,False,False,False,LOW,synthetic_curated
+Need email password reset for returning staff member,IT Support,Office,15,False,False,False,MEDIUM,synthetic_curated
+Cockroaches and rodents sighted around kitchen pantry,Cleaning,Cafeteria,5,False,True,False,HIGH,synthetic_curated
+Observed today: second HDMI adapter needed as backup at podium,IT Support,Classroom,3,False,False,False,LOW,synthetic_curated
+Requesting updated nameplate sticker outside cabin 207,Other,Office,2,False,False,False,LOW,synthetic_curated
+Follow up needed: minor scuff marks visible along the cabin wall paint,Civil,Washroom,1,False,False,True,LOW,synthetic_curated
+Multiple toilets out of order with zero flush pressure,Plumbing,Washroom,35,True,True,False,HIGH,synthetic_curated
+Please check — exposed live wires hanging low across student stairwell near wing B,Electrical,Classroom,100,True,True,False,CRITICAL,synthetic_curated
+Noticed recently: small laminate chip on side edge of spare filing cabinet since yesterday,Civil,Laboratory,1,False,False,True,LOW,synthetic_curated
+Toilet flush button sticks occasionally and needs second press,Plumbing,Washroom,15,False,False,True,MEDIUM,synthetic_curated
+Small bedside reading lamp switch feels slightly stiff,Electrical,Hostel,3,False,False,True,LOW,synthetic_curated
+Auditorium projector and audio failed before keynote,IT Support,Classroom,50,False,True,True,HIGH,synthetic_curated
+"Since morning, slow leak from faucet gasket into bucket below affecting daily work",Plumbing,Utility Room,1,False,False,False,MEDIUM,synthetic_curated
+Please check — ceiling fan regulator stuck on speed three in room 204,Electrical,Hostel,10,False,False,True,MEDIUM,synthetic_curated
+Hand soap dispenser empty and mirror needs wiping,Cleaning,Washroom,10,False,True,True,MEDIUM,synthetic_curated
+Please check — campus WiFi completely down across entire block A,IT Support,Laboratory,35,True,True,True,HIGH,synthetic_curated
+Please check — biometric attendance and access reader totally dead since yesterday,IT Support,Office,5,False,False,True,HIGH,synthetic_curated
+Exam portal network unreachable on all lab desktops,IT Support,Laboratory,35,False,False,False,HIGH,synthetic_curated
+Observed today: main water inlet valve jammed preventing supply shutoff near wing B,Plumbing,Utility Room,35,True,True,False,HIGH,synthetic_curated
+Deep structural cracks opening along concrete balcony wall since yesterday,Civil,Outdoor / Parking,150,False,True,False,CRITICAL,synthetic_curated
+Room feels slightly warm in afternoon despite AC running,HVAC,Office,10,False,False,False,MEDIUM,synthetic_curated
+"Since morning, wall clock battery seems weak and runs two minutes slow",Electrical,Corridor,1,False,False,False,LOW,synthetic_curated
+Noticed recently: air conditioner swing flap stuck pointing downward in block A,HVAC,Cafeteria,10,True,False,False,MEDIUM,synthetic_curated
+"Since morning, core router blinking red with total internet outage affecting daily work",IT Support,Office,10,False,True,True,HIGH,synthetic_curated
+Please check — drainage line completely blocked and backing up onto floor in block A,Plumbing,Washroom,20,False,True,False,HIGH,synthetic_curated
+Please check — general feedback requesting healthier snack options in block A,Other,Cafeteria,8,False,False,False,LOW,synthetic_curated
+Noticed recently: single decorative lobby spotlight bulb is dim in block A,Electrical,Office,1,False,False,False,LOW,synthetic_curated
+Faded paint on balcony door outer frame,Civil,Hostel,1,False,False,True,LOW,synthetic_curated
+Main floor circuit breaker tripped twice within an hour,Electrical,Office,80,False,True,False,HIGH,synthetic_curated
+Observed today: lab keyboard keys sticking on workstation 9 in block A,IT Support,Laboratory,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: thermostat buttons require firm press to change temperature affecting daily work,HVAC,Hostel,5,False,False,False,MEDIUM,synthetic_curated
+Paint touch up needed near the notice board corner on the second floor,Civil,Corridor,8,False,False,False,LOW,synthetic_curated
+Noticed recently: lab exhaust fume hood suction dropped sharply on the second floor,HVAC,Corridor,35,False,True,True,HIGH,synthetic_curated
+Noticed recently: recycling bin is nearly full near printer area,Cleaning,Corridor,2,False,False,True,LOW,synthetic_curated
+Observed today: light dust noticed along the top edge of notice board,Cleaning,Hostel,1,False,False,False,LOW,synthetic_curated
+Please check — drinking fountain knob feels slightly tight to turn near wing B,Plumbing,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Fingerprint smudges visible on the glass cabin door,Cleaning,Office,1,False,False,False,LOW,synthetic_curated
+Follow up needed: strong gas leak smell coming from kitchen pipeline in block A,HVAC,Cafeteria,25,False,True,False,CRITICAL,synthetic_curated
+Second HDMI adapter needed as backup at podium,IT Support,Classroom,1,False,False,False,LOW,synthetic_curated
+"Since morning, inquiry about adding extra bicycle rack near block D on the second floor",Other,Corridor,3,False,False,False,LOW,synthetic_curated
+Please check — large deep pothole at main driveway damaging vehicles affecting daily work,Civil,Utility Room,5,False,True,False,HIGH,synthetic_curated
+Exhaust fan in pantry rotates slowly and hums,Electrical,Cafeteria,3,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: multiple toilets out of order with zero flush pressure since yesterday,Plumbing,Washroom,50,True,True,False,HIGH,synthetic_curated
+Observed today: vPN disconnects periodically during remote sessions affecting daily work,IT Support,Office,15,False,False,False,MEDIUM,synthetic_curated
+"Since morning, muddy footprints tracked across main lobby tiles in block A",Cleaning,Corridor,5,False,False,True,MEDIUM,synthetic_curated
+Reported by staff: musty odor noticed for first minute when AC turns on near wing B,HVAC,Laboratory,5,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: fire exit metal door rusted shut at lower corner on the second floor,Civil,Office,35,False,True,True,HIGH,synthetic_curated
+Observed today: torn welcome banner at main gate needs replacement on the second floor,Other,Outdoor / Parking,5,False,False,False,MEDIUM,synthetic_curated
+Smoke alarm triggered above main core network rack,IT Support,Server Room,150,True,True,False,CRITICAL,synthetic_curated
+Please check — strong gas leak smell coming from kitchen pipeline on the second floor,HVAC,Cafeteria,25,True,True,False,CRITICAL,synthetic_curated
+"Since morning, charging outlet near front bench is loose and unreliable near wing B",Electrical,Classroom,5,False,False,True,MEDIUM,synthetic_curated
+Hairline crack in decorative plaster near the back wall on the second floor,Civil,Corridor,1,False,False,False,LOW,synthetic_curated
+"Since morning, shattered window glass shards scattered across front seats",Civil,Classroom,60,True,True,True,CRITICAL,synthetic_curated
+Reported by staff: fingerprint smudges visible on the glass cabin door affecting daily work,Cleaning,Office,2,True,False,False,LOW,synthetic_curated
+Reported by staff: one garden pathway bollard light is dimmer than others affecting daily work,Electrical,Server Room,2,False,False,False,LOW,synthetic_curated
+Raw sewage overflowing rapidly across cafeteria entry,Plumbing,Outdoor / Parking,100,True,True,False,CRITICAL,synthetic_curated
+Noticed recently: main water inlet valve jammed preventing supply shutoff near wing B,Plumbing,Laboratory,80,False,True,True,HIGH,synthetic_curated
+Reported by staff: one garden pathway bollard light is dimmer than others,Electrical,Outdoor / Parking,1,False,False,False,LOW,synthetic_curated
+Follow up needed: garbage bin overflowing on second floor landing affecting daily work,Cleaning,Outdoor / Parking,1,False,False,True,MEDIUM,synthetic_curated
+Follow up needed: general feedback requesting healthier snack options on the second floor,Other,Washroom,2,False,False,False,LOW,synthetic_curated
+Follow up needed: toxic chemical fumes backing up inside closed chemistry lab since yesterday,HVAC,Laboratory,25,True,True,True,CRITICAL,synthetic_curated
+"Since morning, shower head sprays water sideways due to worn nozzle affecting daily work",Plumbing,Hostel,5,False,False,False,MEDIUM,synthetic_curated
+Drainage line completely blocked and backing up onto floor,Plumbing,Washroom,35,False,True,True,HIGH,synthetic_curated
+Follow up needed: water pouring heavily onto live server rack cables on the second floor,Plumbing,Server Room,40,True,True,True,CRITICAL,synthetic_curated
+Reported by staff: single decorative lobby spotlight bulb is dim in block A,Electrical,Office,2,False,False,False,LOW,synthetic_curated
+Power outage cut supply to kitchen refrigerators in block A,Electrical,Cafeteria,50,False,True,True,HIGH,synthetic_curated
+Observed today: conference room spotlight switch feels unresponsive in block A,Electrical,Office,5,False,False,False,MEDIUM,synthetic_curated
+"Since morning, auditorium projector and audio failed before keynote in block A",IT Support,Classroom,50,False,True,True,HIGH,synthetic_curated
+"Since morning, severe voltage fluctuation rebooting staff computers affecting daily work",Electrical,Office,20,False,False,True,HIGH,synthetic_curated
+Please check — sliding window track is stiff and hard to open fully affecting daily work,Civil,Office,3,False,False,False,MEDIUM,synthetic_curated
+"Since morning, biometric attendance and access reader totally dead in block A",IT Support,Office,20,True,True,True,HIGH,synthetic_curated
+Please check — split AC blowing warm air leaving full room uncomfortably hot,HVAC,Cafeteria,35,False,True,True,HIGH,synthetic_curated
+Main office door lock jammed preventing room from closing,Civil,Office,5,False,True,True,HIGH,synthetic_curated
+Follow up needed: student bench leg wobbles and needs tightening near wing B,Civil,Classroom,1,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: light dust noticed along the top edge of notice board,Cleaning,Corridor,3,False,False,False,LOW,synthetic_curated
+"Since morning, one tube light near the rear row stopped turning on in block A",Electrical,Washroom,1,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: slow leak from faucet gasket into bucket below affecting daily work,Plumbing,Utility Room,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: single decorative lobby spotlight bulb is dim near wing B,Electrical,Washroom,1,False,False,False,LOW,synthetic_curated
+Heavy ceiling concrete chunk fell onto busy hallway,Civil,Corridor,100,True,True,True,CRITICAL,synthetic_curated
+Requesting updated nameplate sticker outside cabin 207 affecting daily work,Other,Office,2,False,False,True,LOW,synthetic_curated
+Lab exhaust fume hood suction dropped sharply,HVAC,Laboratory,10,False,True,False,HIGH,synthetic_curated
+Raw sewage overflowing rapidly across cafeteria entry near wing B,Plumbing,Outdoor / Parking,60,True,True,False,CRITICAL,synthetic_curated
+Two parking pole lights did not turn on last evening,Electrical,Outdoor / Parking,10,False,False,False,MEDIUM,synthetic_curated
+"Since morning, office swivel chair caster wheel cracked and rolls unevenly in block A",Civil,Outdoor / Parking,5,False,False,True,MEDIUM,synthetic_curated
+Please check — thick smoke and burning smell coming from UPS rack near wing B,Electrical,Server Room,25,True,True,False,CRITICAL,synthetic_curated
+Observed today: biometric attendance and access reader totally dead in block A,IT Support,Office,5,True,True,False,HIGH,synthetic_curated
+Noticed recently: strong electric shock felt from metal water cooler body on the second floor,Electrical,Outdoor / Parking,40,True,True,False,CRITICAL,synthetic_curated
+Coffee spill stain on reception hallway carpet,Cleaning,Office,5,False,False,False,MEDIUM,synthetic_curated
+Main water inlet valve jammed preventing supply shutoff,Plumbing,Utility Room,10,True,False,True,HIGH,synthetic_curated
+Minor scratch on reception wooden counter top,Civil,Office,3,False,False,False,LOW,synthetic_curated
+Reported by staff: cupboard door hinge loose and does not shut flush since yesterday,Civil,Hostel,25,False,False,False,MEDIUM,synthetic_curated
+Please check — office printer shows low toner warning on floor 3 since yesterday,IT Support,Laboratory,3,False,False,False,MEDIUM,synthetic_curated
+Please check — fire exit metal door rusted shut at lower corner since yesterday,Civil,Outdoor / Parking,10,False,True,True,HIGH,synthetic_curated
+Chalk dust residue left along whiteboard tray,Cleaning,Classroom,3,False,False,False,LOW,synthetic_curated
+Thermostat buttons require firm press to change temperature affecting daily work,HVAC,Office,10,False,False,False,MEDIUM,synthetic_curated
+Observed today: oil spill across steep parking ramp creating slip risk since yesterday,Cleaning,Outdoor / Parking,35,False,True,False,HIGH,synthetic_curated
+Noticed recently: ceiling fan stopped working completely during afternoon class since yesterday,Electrical,Classroom,35,False,True,True,HIGH,synthetic_curated
+Light dust noticed along the top edge of notice board,Cleaning,Corridor,2,False,False,False,LOW,synthetic_curated
+Reported by staff: electric geyser stopped heating water for wing A rooms in block A,Electrical,Hostel,35,False,False,False,HIGH,synthetic_curated
+Power strip melted with smoke pouring out beside desks on the second floor,Electrical,Hostel,60,True,True,True,CRITICAL,synthetic_curated
+Observed today: water leaking from ceiling directly onto electrical panel affecting daily work,Plumbing,Classroom,40,True,True,False,CRITICAL,synthetic_curated
+Observed today: door stopper rubber cap worn slightly in wing C on the second floor,Civil,Corridor,1,False,False,False,LOW,synthetic_curated
+Minor scuff marks visible along the cabin wall paint,Civil,Office,2,False,False,False,LOW,synthetic_curated
+A few dry leaves gathered near the garden bench,Cleaning,Outdoor / Parking,3,False,False,False,LOW,synthetic_curated
+Follow up needed: food crumbs and sticky stains left on corner tables on the second floor,Cleaning,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Observed today: thick smoke and burning smell coming from UPS rack near wing B,Electrical,Server Room,100,True,True,True,CRITICAL,synthetic_curated
+Observed today: shared scanner occasionally feeds crooked pages near wing B,IT Support,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: oil spill across steep parking ramp creating slip risk on the second floor,Cleaning,Corridor,20,False,True,True,HIGH,synthetic_curated
+UPS backup battery failed self test and alarms loudly,Electrical,Server Room,10,False,True,False,HIGH,synthetic_curated
+Observed today: hand shower holder cracked and detached from wall on the second floor,Plumbing,Washroom,5,False,False,True,MEDIUM,synthetic_curated
+Noticed recently: multiple toilets out of order with zero flush pressure affecting daily work,Plumbing,Cafeteria,20,False,True,False,HIGH,synthetic_curated
+Noticed recently: mouse scroll wheel feels slightly stiff on cubicle 4 on the second floor,IT Support,Office,2,False,False,False,LOW,synthetic_curated
+Observed today: one loose ceramic floor tile shifts slightly when stepped on in block A,Civil,Corridor,5,False,False,False,MEDIUM,synthetic_curated
+Observed today: main water inlet valve jammed preventing supply shutoff since yesterday,Plumbing,Utility Room,35,False,True,False,HIGH,synthetic_curated
+Please check — classroom needs sweeping and mopping after workshop near wing B,Cleaning,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: muddy footprints tracked across main lobby tiles since yesterday,Cleaning,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+"Since morning, large deep pothole at main driveway damaging vehicles near wing B",Civil,Hostel,80,True,False,True,HIGH,synthetic_curated
+Follow up needed: smoke alarm triggered above main core network rack affecting daily work,IT Support,Server Room,25,True,True,True,CRITICAL,synthetic_curated
+Please check — overhead water tank overflowing continuously onto terrace in block A,Plumbing,Hostel,50,False,False,True,HIGH,synthetic_curated
+"Since morning, biometric attendance and access reader totally dead affecting daily work",IT Support,Office,5,False,True,False,HIGH,synthetic_curated
+Student bench leg wobbles and needs tightening,Civil,Classroom,5,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: light dust noticed along the top edge of notice board,Cleaning,Classroom,1,False,False,False,LOW,synthetic_curated
+"Since morning, junction box sparking and popping loudly above ceiling affecting daily work",Electrical,Server Room,25,True,True,False,CRITICAL,synthetic_curated
+Please check — wiFi speed slows down noticeably in wing B evenings in block A,IT Support,Hostel,15,False,False,True,MEDIUM,synthetic_curated
+Strong electric shock felt from metal water cooler body,Electrical,Hostel,100,True,False,False,CRITICAL,synthetic_curated
+Please check — multiple toilets out of order with zero flush pressure on the second floor,Plumbing,Server Room,50,False,False,False,HIGH,synthetic_curated
+Noticed recently: water dripping heavily from indoor AC unit over desks since yesterday,HVAC,Classroom,20,False,True,True,HIGH,synthetic_curated
+Musty odor noticed for first minute when AC turns on since yesterday,HVAC,Laboratory,25,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: kitchen sink drains slowly leaving shallow standing water near wing B,Plumbing,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Lost water bottle inquiry from yesterday afternoon meeting,Other,Office,2,False,False,False,LOW,synthetic_curated
+Last month event poster still pinned to hallway board,Other,Corridor,1,False,False,False,LOW,synthetic_curated
+Pantry water filter outlet pipe has slow drip,Plumbing,Office,1,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: auditorium projector and audio failed before keynote on the second floor,IT Support,Classroom,80,False,True,False,HIGH,synthetic_curated
+"Since morning, faded paint on balcony door outer frame on the second floor",Civil,Corridor,2,False,False,False,LOW,synthetic_curated
+Observed today: requesting shortcut cleanup and minor app update on spare PC since yesterday,IT Support,Office,3,False,False,True,LOW,synthetic_curated
+"Since morning, main gate CCTV cameras offline with black feed affecting daily work",IT Support,Outdoor / Parking,35,False,False,True,HIGH,synthetic_curated
+Please check — pantry water filter outlet pipe has slow drip in block A,Plumbing,Office,5,False,False,False,MEDIUM,synthetic_curated
+Observed today: torn welcome banner at main gate needs replacement near wing B,Other,Outdoor / Parking,15,False,False,False,MEDIUM,synthetic_curated
+Observed today: need trolley assistance moving three archived boxes on the second floor,Other,Office,10,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: wiFi speed slows down noticeably in wing B evenings since yesterday,IT Support,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+Oil spill across steep parking ramp creating slip risk,Cleaning,Outdoor / Parking,50,True,True,False,HIGH,synthetic_curated
+Follow up needed: faded paint on balcony door outer frame since yesterday,Civil,Hostel,1,False,False,False,LOW,synthetic_curated
+Please check — aC remote holder bracket came loose from wall tape since yesterday,HVAC,Laboratory,1,False,False,False,LOW,synthetic_curated
+Noticed recently: pantry water filter outlet pipe has slow drip,Plumbing,Office,3,False,False,False,MEDIUM,synthetic_curated
+"Since morning, requesting shortcut cleanup and minor app update on spare PC near wing B",IT Support,Office,2,False,False,True,LOW,synthetic_curated
+Follow up needed: small bedside reading lamp switch feels slightly stiff,Electrical,Hostel,3,False,False,False,LOW,synthetic_curated
+Follow up needed: exam portal network unreachable on all lab desktops in block A,IT Support,Laboratory,10,False,True,False,HIGH,synthetic_curated
+Reported by staff: exposed live wires hanging low across student stairwell on the second floor,Electrical,Corridor,150,True,True,True,CRITICAL,synthetic_curated
+Desktop wallpaper policy sync requested for new workstation,IT Support,Office,1,False,False,False,LOW,synthetic_curated
+Reported by staff: small bedside reading lamp switch feels slightly stiff near wing B,Electrical,Hostel,5,False,False,False,LOW,synthetic_curated
+Toxic chemical fumes backing up inside closed chemistry lab,HVAC,Laboratory,10,True,True,False,CRITICAL,synthetic_curated
+Please check — staircase handrail snapped loose creating fall hazard on the second floor,Civil,Corridor,35,False,True,True,HIGH,synthetic_curated
+"Since morning, drinking fountain knob feels slightly tight to turn affecting daily work",Plumbing,Laboratory,2,False,False,False,LOW,synthetic_curated
+Noticed recently: single decorative lobby spotlight bulb is dim near wing B,Electrical,Office,2,False,False,False,LOW,synthetic_curated
+Please check — door stopper rubber cap worn slightly in wing C,Civil,Corridor,2,False,False,False,LOW,synthetic_curated
+Main gate CCTV cameras offline with black feed,IT Support,Outdoor / Parking,20,False,True,False,HIGH,synthetic_curated
+Kitchen sink drains slowly leaving shallow standing water,Plumbing,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: requesting seating rearrangement for Friday seminar near wing B,Other,Classroom,3,False,False,False,MEDIUM,synthetic_curated
+Observed today: major burst pipe flooding electrical switchgear room affecting daily work,Plumbing,Utility Room,40,True,True,False,CRITICAL,synthetic_curated
+Follow up needed: kitchen sink drains slowly leaving shallow standing water on the second floor,Plumbing,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+Projector focus looks slightly blurry on lecture screen on the second floor,IT Support,Server Room,3,False,False,False,MEDIUM,synthetic_curated
+Observed today: small bedside reading lamp switch feels slightly stiff affecting daily work,Electrical,Hostel,2,False,False,False,LOW,synthetic_curated
+AC remote holder bracket came loose from wall tape,HVAC,Classroom,3,False,False,False,LOW,synthetic_curated
+Food crumbs and sticky stains left on corner tables,Cleaning,Cafeteria,10,False,False,False,MEDIUM,synthetic_curated
+Noticed recently: critical malware alert actively encrypting shared servers affecting daily work,IT Support,Server Room,150,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: main gate CCTV cameras offline with black feed on the second floor,IT Support,Outdoor / Parking,10,False,False,False,HIGH,synthetic_curated
+Please check — main office door lock jammed preventing room from closing in block A,Civil,Office,35,False,True,False,HIGH,synthetic_curated
+Please check — main water inlet valve jammed preventing supply shutoff,Plumbing,Cafeteria,10,False,True,True,HIGH,synthetic_curated
+Entire lab bench row lost power mid experiment,Electrical,Laboratory,35,False,True,False,HIGH,synthetic_curated
+Follow up needed: complete outage of lighting circuit along floor two since yesterday,Electrical,Corridor,35,False,True,True,HIGH,synthetic_curated
+Please check — hand soap dispenser empty and mirror needs wiping in block A,Cleaning,Corridor,15,False,False,False,MEDIUM,synthetic_curated
+Biometric attendance and access reader totally dead,IT Support,Office,35,False,True,True,HIGH,synthetic_curated
+Observed today: directional arrow sign peeled off near staircase affecting daily work,Other,Corridor,25,False,False,False,MEDIUM,synthetic_curated
+Observed today: whiteboard bottom marker tray bracket came loose near wing B,Civil,Classroom,15,False,True,False,MEDIUM,synthetic_curated
+Observed today: coffee spill stain on reception hallway carpet on the second floor,Cleaning,Office,5,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: corridor LED panel keeps flickering intermittently since yesterday,Electrical,Corridor,10,False,False,True,MEDIUM,synthetic_curated
+Restroom stall latch bolt does not line up smoothly near wing B,Civil,Washroom,15,False,False,True,MEDIUM,synthetic_curated
+"Since morning, sliding window track is stiff and hard to open fully since yesterday",Civil,Office,5,False,True,True,MEDIUM,synthetic_curated
+Charging outlet near front bench is loose and unreliable,Electrical,Classroom,5,False,False,True,MEDIUM,synthetic_curated
+"Since morning, requesting shortcut cleanup and minor app update on spare PC",IT Support,Corridor,3,False,False,False,LOW,synthetic_curated
+"Since morning, faded paint on balcony door outer frame near wing B",Civil,Utility Room,1,False,False,False,LOW,synthetic_curated
+Noticed recently: no running water supply on entire third floor restrooms,Plumbing,Washroom,80,False,False,False,HIGH,synthetic_curated
+Follow up needed: electric switch board is sparking violently near wet bench affecting daily work,Electrical,Laboratory,100,True,True,True,CRITICAL,synthetic_curated
+Follow up needed: staircase handrail snapped loose creating fall hazard in block A,Civil,Corridor,20,False,True,False,HIGH,synthetic_curated
+Projector focus looks slightly blurry on lecture screen since yesterday,IT Support,Classroom,10,False,False,False,MEDIUM,synthetic_curated
+Shower head sprays water sideways due to worn nozzle,Plumbing,Hostel,1,False,False,False,MEDIUM,synthetic_curated
+Air vent grille louver is slightly tilted toward one side near wing B,HVAC,Office,8,False,False,True,LOW,synthetic_curated
+Power outage cut supply to kitchen refrigerators affecting daily work,Electrical,Corridor,50,False,False,True,HIGH,synthetic_curated
+Please check — garbage bin overflowing on second floor landing affecting daily work,Cleaning,Hostel,3,False,False,False,MEDIUM,synthetic_curated
+Kitchen exhaust ventilation stopped leaving room smoky,HVAC,Cafeteria,35,True,True,False,HIGH,synthetic_curated
+Follow up needed: cobweb observed near upper staircase ceiling corner near wing B,Cleaning,Hostel,3,False,True,False,LOW,synthetic_curated
+"Since morning, fire exit metal door rusted shut at lower corner near wing B",Civil,Office,20,False,False,False,HIGH,synthetic_curated
+Please check — oil spill across steep parking ramp creating slip risk on the second floor,Cleaning,Office,50,False,True,True,HIGH,synthetic_curated
+Follow up needed: database backup server offline since early morning since yesterday,IT Support,Server Room,35,False,True,True,HIGH,synthetic_curated
+Corridor LED panel keeps flickering intermittently near wing B,Electrical,Corridor,1,False,False,False,MEDIUM,synthetic_curated
+Reported by staff: one loose ceramic floor tile shifts slightly when stepped on affecting daily work,Civil,Corridor,5,False,False,False,MEDIUM,synthetic_curated
+Follow up needed: hand soap dispenser empty and mirror needs wiping affecting daily work,Cleaning,Washroom,10,False,False,False,MEDIUM,synthetic_curated
+Window AC makes mild vibrating hum on high fan mode,HVAC,Hostel,1,False,False,False,MEDIUM,synthetic_curated
+Exposed live wires hanging low across student stairwell,Electrical,Corridor,60,True,True,False,CRITICAL,synthetic_curated
+"Since morning, short circuit flames inside main distribution panel in block A",Electrical,Utility Room,150,True,False,False,CRITICAL,synthetic_curated
+Observed today: shattered window glass shards scattered across front seats,Civil,Classroom,60,True,True,True,CRITICAL,synthetic_curated
+Requesting seating rearrangement for Friday seminar,Other,Classroom,1,False,False,False,MEDIUM,synthetic_curated
+Thick smoke and burning smell coming from UPS rack affecting daily work,Electrical,Server Room,100,False,True,False,CRITICAL,synthetic_curated
+Noticed recently: requesting seating rearrangement for Friday seminar on the second floor,Other,Utility Room,1,False,True,False,MEDIUM,synthetic_curated
+"Since morning, requesting schedule details for next month fire drill on the second floor",Other,Hostel,3,False,False,False,LOW,synthetic_curated
+Reported by staff: severe voltage fluctuation rebooting staff computers since yesterday,Electrical,Office,10,False,True,True,HIGH,synthetic_curated
+Drinking fountain knob feels slightly tight to turn,Plumbing,Outdoor / Parking,2,False,False,False,LOW,synthetic_curated
+Observed today: toilet flush button sticks occasionally and needs second press on the second floor,Plumbing,Washroom,10,False,False,True,MEDIUM,synthetic_curated
+Follow up needed: cupboard door hinge loose and does not shut flush in block A,Civil,Hostel,5,False,True,True,MEDIUM,synthetic_curated

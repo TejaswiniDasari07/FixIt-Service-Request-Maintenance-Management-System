@@ -1,0 +1,80 @@
+{
+  "model_name": "Gradient Boosting",
+  "priority_labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "feature_columns": [
+    "description",
+    "category",
+    "location_type",
+    "people_affected",
+    "safety_concern",
+    "essential_service_interrupted",
+    "recurring_issue"
+  ],
+  "confidence_threshold": 0.4,
+  "trained_at_utc": "2026-12-20T16:45:51.033502+00:00",
+  "dataset_stats": {
+    "dataset_path": "maintenance_priority.csv",
+    "raw_rows": 640,
+    "clean_unique_rows": 640,
+    "duplicates_removed": 0,
+    "data_origins": [
+      "synthetic_curated"
+    ],
+    "class_distribution": {
+      "LOW": 160,
+      "MEDIUM": 210,
+      "HIGH": 180,
+      "CRITICAL": 90
+    },
+    "categories": [
+      "Civil",
+      "Cleaning",
+      "Electrical",
+      "HVAC",
+      "IT Support",
+      "Other",
+      "Plumbing"
+    ],
+    "location_types": [
+      "Cafeteria",
+      "Classroom",
+      "Corridor",
+      "Hostel",
+      "Laboratory",
+      "Office",
+      "Outdoor / Parking",
+      "Server Room",
+      "Utility Room",
+      "Washroom"
+    ]
+  },
+  "selected_validation_metrics": {
+    "accuracy": 0.9062,
+    "precision_macro": 0.9213,
+    "recall_macro": 0.9168,
+    "f1_macro": 0.9158,
+    "f1_weighted": 0.9067,
+    "critical_total": 18,
+    "critical_recalled": 17,
+    "critical_missed": 1,
+    "critical_recall": 0.9444
+  },
+  "selected_test_metrics": {
+    "accuracy": 0.8984,
+    "precision_macro": 0.8982,
+    "recall_macro": 0.9141,
+    "f1_macro": 0.9051,
+    "f1_weighted": 0.8977,
+    "critical_total": 18,
+    "critical_recalled": 18,
+    "critical_missed": 0,
+    "critical_recall": 1.0
+  },
+  "python_version": "3.13.2",
+  "sklearn_version": "1.10.0"
+}

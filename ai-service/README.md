@@ -18,23 +18,33 @@ No paid APIs, external LLMs, or cloud AI services are used.
 ## Project Structure
 ```text
 ai-service/
-├── app.py                   # Flask API (/health, /metrics, /predict-category)
-├── build_dataset.py         # Reproducible curated dataset generator
+├── app.py                   # Flask API (/health, /metrics, /priority-metrics, /predict-category, /predict-priority)
+├── build_dataset.py         # Reproducible curated category dataset generator
+├── build_priority_dataset.py# Reproducible curated synthetic priority dataset generator
 ├── preprocessing.py         # Text normalization preserving technical terms
 ├── fallback.py              # Transparent keyword rule-based fallback
-├── train_model.py           # Zero-leakage training, CV comparison, calibration, evaluation
-├── predict.py               # Joblib model loader + prediction & fallback wrapper
-├── test_service.py          # Pytest test suite
+├── safety_rules.py          # Independent safety escalation rules (fire/smoke/spark/flood/structural)
+├── train_model.py           # Zero-leakage category training, CV comparison, calibration, evaluation
+├── train_priority_model.py  # Zero-leakage priority training (60/20/20 split, ColumnTransformer)
+├── predict.py               # Joblib category model loader + prediction & fallback wrapper
+├── predict_priority.py      # Joblib priority loader + safety override + explainability wrapper
+├── test_service.py          # Pytest test suite (category + priority + safety rules)
 ├── requirements.txt
 ├── dataset/
-│   └── maintenance_complaints.csv
+│   ├── maintenance_complaints.csv
+│   └── maintenance_priority.csv
 ├── models/
 │   ├── complaint_classifier.joblib
-│   └── model_metadata.json
+│   ├── model_metadata.json
+│   ├── priority_classifier.joblib
+│   └── priority_metadata.json
 └── evaluation/
     ├── evaluation_report.json
     ├── confusion_matrix.csv
-    └── evaluation_summary.md
+    ├── evaluation_summary.md
+    ├── priority_evaluation_report.json
+    ├── priority_confusion_matrix.csv
+    └── priority_evaluation_summary.md
 ```
 
 ## Setup (Windows PowerShell)
@@ -58,9 +68,18 @@ python -m venv .venv
 Default address: `http://127.0.0.1:5001` (configurable via `FLASK_HOST`, `FLASK_PORT`, `FLASK_DEBUG`, and `CONFIDENCE_THRESHOLD`).
 
 ## Endpoints
-- `GET /health` — Service status, model availability, active model name, categories, and threshold.
-- `GET /metrics` — Real saved `evaluation/evaluation_report.json`.
+- `GET /health` — Service status, category & priority model availability, safety rules status, and thresholds.
+- `GET /metrics` — Real saved category `evaluation/evaluation_report.json`.
+- `GET /priority-metrics` — Real saved priority `evaluation/priority_evaluation_report.json`.
 - `POST /predict-category` — Body: `{"description": "The classroom fan is not working"}`
+- `POST /predict-priority` — Body: `{"description": "...", "category": "Plumbing", "location_type": "Laboratory", "people_affected": 20, "safety_concern": false, "essential_service_interrupted": false, "recurring_issue": false}`
+
+## Generate Priority Dataset & Train Priority Model
+```powershell
+.\.venv\Scripts\python.exe build_priority_dataset.py
+.\.venv\Scripts\python.exe train_priority_model.py
+```
+Uses a stratified **`60% / 20% / 20%`** train/validation/test split inside a `ColumnTransformer` + `Pipeline`. Independent safety escalation rules in `safety_rules.py` always execute first and take precedence over ML predictions.
 
 ## Fallback Logic
 The service triggers `fallback.py` whenever:
