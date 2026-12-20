@@ -1,0 +1,473 @@
+
+import { useState, useEffect } from 'react';
+import './Technicians.css';
+
+const API_URL = 'http://localhost:8080/api/technicians';
+
+function Technicians() {
+  const [technicians, setTechnicians] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    specialization: '',
+    availability: 'AVAILABLE'
+  });
+
+  // Fetch technicians
+  const fetchTechnicians = async () => {
+    try {
+      setLoading(true);
+
+      const response = await fetch(API_URL);
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch technicians');
+      }
+
+      const data = await response.json();
+      setTechnicians(data);
+      setError('');
+
+    } catch (err) {
+      setError('Unable to load technicians. Check your backend.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTechnicians();
+  }, []);
+
+  // Handle input changes
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  // Open add form
+  const openAddForm = () => {
+    setEditingId(null);
+
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      specialization: '',
+      availability: 'AVAILABLE'
+    });
+
+    setShowForm(true);
+    setMessage('');
+    setError('');
+  };
+
+  // Close form
+  const closeForm = () => {
+    setShowForm(false);
+    setEditingId(null);
+  };
+
+  // Open edit form
+  const handleEdit = (technician) => {
+    setEditingId(technician.id);
+
+    setFormData({
+      name: technician.name || '',
+      email: technician.email || '',
+      phone: technician.phone || '',
+      specialization: technician.specialization || '',
+      availability: technician.availability || 'AVAILABLE'
+    });
+
+    setShowForm(true);
+    setMessage('');
+    setError('');
+  };
+
+  // Add or update technician
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setSubmitting(true);
+    setMessage('');
+    setError('');
+
+    try {
+      const response = await fetch(
+        editingId ? `${API_URL}/${editingId}` : API_URL,
+        {
+          method: editingId ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      if (!response.ok) {
+        const errorMessage = await response.text();
+        throw new Error(errorMessage || 'Unable to save technician');
+      }
+
+      setMessage(
+        editingId
+          ? 'Technician updated successfully!'
+          : 'Technician added successfully!'
+      );
+
+      closeForm();
+      await fetchTechnicians();
+
+    } catch (err) {
+      setError(err.message || 'Something went wrong.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // Delete technician
+  const handleDelete = async (id) => {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this technician?'
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+      });
+
+      if (!response.ok) {
+        throw new Error('Unable to delete technician');
+      }
+
+      setTechnicians((previous) =>
+        previous.filter((technician) => technician.id !== id)
+      );
+
+      setMessage('Technician deleted successfully!');
+      setError('');
+
+    } catch (err) {
+      setError('Unable to delete technician.');
+    }
+  };
+
+  // Search technicians
+  const filteredTechnicians = technicians.filter((technician) => {
+    const search = searchTerm.toLowerCase();
+
+    return (
+      (technician.name || '').toLowerCase().includes(search) ||
+      (technician.email || '').toLowerCase().includes(search) ||
+      (technician.specialization || '').toLowerCase().includes(search)
+    );
+  });
+
+  const availableCount = technicians.filter(
+    (t) => t.availability === 'AVAILABLE'
+  ).length;
+
+  const busyCount = technicians.filter(
+    (t) => t.availability === 'BUSY'
+  ).length;
+
+  return (
+    <div className="technicians-page">
+
+      {/* Page Header */}
+      <div className="technicians-header">
+        <div>
+          <h1>Technician Management</h1>
+          <p>Manage your maintenance team and technician details.</p>
+        </div>
+
+        <button className="tech-primary-btn" onClick={openAddForm}>
+          + Add Technician
+        </button>
+      </div>
+
+      {/* Messages */}
+      {message && (
+        <div className="tech-success-message">{message}</div>
+      )}
+
+      {error && (
+        <div className="tech-error-message">{error}</div>
+      )}
+
+      {/* Statistics */}
+      <div className="tech-stats-grid">
+
+        <div className="tech-stat-card">
+          <p>Total Technicians</p>
+          <h2>{technicians.length}</h2>
+        </div>
+
+        <div className="tech-stat-card">
+          <p>Available</p>
+          <h2>{availableCount}</h2>
+        </div>
+
+        <div className="tech-stat-card">
+          <p>Busy</p>
+          <h2>{busyCount}</h2>
+        </div>
+
+      </div>
+
+      {/* Technician List */}
+      <section className="tech-table-section">
+
+        <div className="tech-section-header">
+          <div>
+            <h2>Our Technicians</h2>
+            <p>View and manage registered technicians.</p>
+          </div>
+        </div>
+
+        {/* Search */}
+        <input
+          type="text"
+          className="tech-search"
+          placeholder="Search by name, email or specialization..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+
+        <div className="tech-table-container">
+
+          {loading ? (
+            <p className="tech-empty">Loading technicians...</p>
+          ) : (
+
+            <table className="tech-table">
+
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Technician</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Specialization</th>
+                  <th>Availability</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {filteredTechnicians.length > 0 ? (
+
+                  filteredTechnicians.map((technician) => (
+
+                    <tr key={technician.id}>
+
+                      <td>#{technician.id}</td>
+
+                      <td>
+                        <strong>{technician.name}</strong>
+                      </td>
+
+                      <td>{technician.email}</td>
+
+                      <td>{technician.phone}</td>
+
+                      <td>{technician.specialization}</td>
+
+                      <td>
+                        <span
+                          className={`tech-availability ${
+                            technician.availability?.toLowerCase()
+                          }`}
+                        >
+                          {technician.availability}
+                        </span>
+                      </td>
+
+                      <td className="tech-actions">
+
+                        <button
+                          className="tech-edit-btn"
+                          onClick={() => handleEdit(technician)}
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          className="tech-delete-btn"
+                          onClick={() => handleDelete(technician.id)}
+                        >
+                          Delete
+                        </button>
+
+                      </td>
+
+                    </tr>
+
+                  ))
+
+                ) : (
+
+                  <tr>
+                    <td colSpan="7" className="tech-empty">
+                      {technicians.length === 0
+                        ? 'No technicians registered yet.'
+                        : 'No matching technicians found.'}
+                    </td>
+                  </tr>
+
+                )}
+
+              </tbody>
+
+            </table>
+
+          )}
+
+        </div>
+
+      </section>
+
+      {/* Add / Edit Technician Modal */}
+      {showForm && (
+
+        <div
+          className="tech-modal-overlay"
+          onClick={closeForm}
+        >
+
+          <div
+            className="tech-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+
+            <div className="tech-modal-header">
+
+              <h2>
+                {editingId ? 'Edit Technician' : 'Add Technician'}
+              </h2>
+
+              <button
+                className="tech-close-btn"
+                onClick={closeForm}
+              >
+                ×
+              </button>
+
+            </div>
+
+            <form onSubmit={handleSubmit}>
+
+              <label>Technician Name</label>
+
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Enter technician name"
+                required
+              />
+
+              <label>Email Address</label>
+
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Enter email address"
+                required
+              />
+
+              <label>Phone Number</label>
+
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="Enter phone number"
+                required
+              />
+
+              <label>Specialization</label>
+
+              <select
+                name="specialization"
+                value={formData.specialization}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Select specialization</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Air Conditioning">Air Conditioning</option>
+                <option value="Carpentry">Carpentry</option>
+                <option value="General Maintenance">General Maintenance</option>
+              </select>
+
+              <label>Availability</label>
+
+              <select
+                name="availability"
+                value={formData.availability}
+                onChange={handleChange}
+              >
+                <option value="AVAILABLE">Available</option>
+                <option value="BUSY">Busy</option>
+              </select>
+
+              <div className="tech-form-actions">
+
+                <button
+                  type="button"
+                  className="tech-cancel-btn"
+                  onClick={closeForm}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="tech-primary-btn"
+                  disabled={submitting}
+                >
+                  {submitting
+                    ? 'Saving...'
+                    : editingId
+                    ? 'Update Technician'
+                    : 'Add Technician'}
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      )}
+
+    </div>
+  );
+}
+
+export default Technicians;

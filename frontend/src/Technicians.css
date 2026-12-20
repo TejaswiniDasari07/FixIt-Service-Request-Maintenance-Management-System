@@ -1,0 +1,369 @@
+
+.technicians-page {
+  width: 100%;
+  color: #263247;
+}
+
+.technicians-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.technicians-header h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+  color: #17243a;
+}
+
+.technicians-header p,
+.tech-section-header p {
+  color: #7b8798;
+  font-size: 14px;
+}
+
+.tech-primary-btn {
+  border: none;
+  background: #2454a6;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 7px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.tech-primary-btn:hover {
+  background: #173e82;
+}
+
+.tech-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+.tech-success-message,
+.tech-error-message {
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+
+.tech-success-message {
+  background: #e2f7e9;
+  color: #18713a;
+}
+
+.tech-error-message {
+  background: #ffe6e6;
+  color: #b42318;
+}
+
+/* Statistics */
+.tech-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.tech-stat-card {
+  background: white;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+  padding: 22px;
+  transition: 0.2s;
+}
+
+.tech-stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.tech-stat-card p {
+  color: #596579;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tech-stat-card h2 {
+  font-size: 32px;
+  color: #17243a;
+  margin-top: 12px;
+  font-weight: 800;
+}
+
+/* Table Section */
+.tech-table-section {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+}
+
+.tech-section-header {
+  margin-bottom: 20px;
+}
+
+.tech-section-header h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+/* Search */
+.tech-search {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  outline: none;
+  color: #263247;
+  background: white;
+}
+
+.tech-search:focus {
+  border-color: #477ee0;
+}
+
+/* Table */
+.tech-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tech-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tech-table th {
+  background: #f5f7fb;
+  color: #647187;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 15px 12px;
+}
+
+.tech-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.tech-table td strong {
+  color: #263247;
+}
+
+/* Availability */
+.tech-availability {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.tech-availability.available {
+  background: #e2f4e8;
+  color: #247342;
+}
+
+.tech-availability.busy {
+  background: #ffe4e4;
+  color: #c62828;
+}
+
+/* Actions */
+.tech-actions {
+  white-space: nowrap;
+}
+
+.tech-edit-btn,
+.tech-delete-btn {
+  border: none;
+  border-radius: 5px;
+  padding: 8px 11px;
+  margin-right: 5px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.tech-edit-btn {
+  background: #fff0d5;
+  color: #a96500;
+}
+
+.tech-edit-btn:hover {
+  background: #ffe3ad;
+}
+
+.tech-delete-btn {
+  background: #ffe4e4;
+  color: #c62828;
+}
+
+.tech-delete-btn:hover {
+  background: #ffcaca;
+}
+
+.tech-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: #8490a0;
+}
+
+/* Modal */
+.tech-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 22, 38, 0.58);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1100;
+  overflow-y: auto;
+}
+
+.tech-modal {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 13px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+.tech-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tech-modal-header h2 {
+  font-size: 21px;
+  color: #17243a;
+}
+
+.tech-close-btn {
+  border: none;
+  background: #f0f2f6;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 23px;
+  color: #596579;
+}
+
+.tech-close-btn:hover {
+  background: #e1e5ed;
+}
+
+.tech-modal form {
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-modal label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #42516a;
+  margin-bottom: 7px;
+}
+
+.tech-modal input,
+.tech-modal select {
+  width: 100%;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  padding: 11px;
+  margin-bottom: 17px;
+  outline: none;
+  color: #263247;
+  background: white;
+}
+
+.tech-modal input:focus,
+.tech-modal select:focus {
+  border-color: #477ee0;
+}
+
+.tech-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tech-cancel-btn {
+  border: 1px solid #dce2eb;
+  background: white;
+  color: #596579;
+  border-radius: 7px;
+  padding: 11px 17px;
+}
+
+.tech-cancel-btn:hover {
+  background: #f5f7fb;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .technicians-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tech-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tech-table-section {
+    padding: 15px;
+  }
+
+  .tech-modal {
+    padding: 18px;
+  }
+}
+
+
+/* Improve technician table appearance */
+.tech-section-header h2 {
+  color: #17243a;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.tech-table-container {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f5f7fb;
+}
+
+.tech-table-container::-webkit-scrollbar {
+  height: 7px;
+}
+
+.tech-table-container::-webkit-scrollbar-track {
+  background: #f5f7fb;
+  border-radius: 10px;
+}
+
+.tech-table-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.tech-table-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

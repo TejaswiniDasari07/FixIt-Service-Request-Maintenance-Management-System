@@ -1,0 +1,36 @@
+# Backups and local database dumps
+backups/
+/*.sql
+*.zip
+*.bak
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+
+# Java / Maven
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+**/dist-ssr/
+*.local
+
+# Python / ML (upcoming phases)
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/venv/
+
+# IDEs and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
