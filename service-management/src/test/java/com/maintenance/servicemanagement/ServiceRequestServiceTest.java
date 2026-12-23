@@ -4,13 +4,17 @@ import com.maintenance.servicemanagement.dto.AiAnalysisResponseDto;
 import com.maintenance.servicemanagement.dto.AiReviewRequestDto;
 import com.maintenance.servicemanagement.dto.AssignTechnicianRequestDto;
 import com.maintenance.servicemanagement.dto.ServiceRequestInputDto;
+import com.maintenance.servicemanagement.dto.TechnicianRecommendationItemDto;
+import com.maintenance.servicemanagement.dto.TechnicianRecommendationResponseDto;
 import com.maintenance.servicemanagement.entity.*;
 import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ForbiddenException;
 import com.maintenance.servicemanagement.repository.AiClassificationLogRepository;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
+import com.maintenance.servicemanagement.repository.TechnicianRepository;
 import com.maintenance.servicemanagement.service.AiIntegrationService;
 import com.maintenance.servicemanagement.service.ServiceRequestService;
+import com.maintenance.servicemanagement.service.TechnicianRecommendationService;
 import com.maintenance.servicemanagement.service.TechnicianService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,13 +40,22 @@ class ServiceRequestServiceTest {
     private AiIntegrationService aiIntegrationService;
     @Mock
     private AiClassificationLogRepository aiLogRepository;
+    @Mock
+    private TechnicianRecommendationService recommendationService;
+    @Mock
+    private TechnicianRepository technicianRepository;
 
     private ServiceRequestService service;
 
     @BeforeEach
     void setUp() {
         service = new ServiceRequestService(
-                requestRepository, technicianService, aiIntegrationService, aiLogRepository
+                requestRepository,
+                technicianService,
+                aiIntegrationService,
+                aiLogRepository,
+                recommendationService,
+                technicianRepository
         );
     }
 
@@ -76,7 +89,53 @@ class ServiceRequestServiceTest {
         ServiceRequest saved = service.createRequest(dto, regularUser);
         assertEquals("CRITICAL", saved.getPriority());
         assertTrue(saved.isAiSafetyEscalated());
+        assertTrue(saved.isEmergencyAttentionRequired());
+        assertTrue(saved.isAiRequiresAdminReview());
+        assertTrue(saved.isNeedsManualAssignment());
+        assertNull(saved.getTechnician());
         verify(aiLogRepository, times(1)).save(any(AiClassificationLog.class));
+    }
+
+    @Test
+    void autoAssignsHighestScoringEligibleTechnicianOnCreate() {
+        User regularUser = user(1L, Role.USER);
+        ServiceRequestInputDto dto = new ServiceRequestInputDto();
+        dto.setTitle("AC not cooling");
+        dto.setDescription("Air conditioner blowing warm air");
+        dto.setLocation("Room 202");
+
+        Technician acTech = new Technician();
+        acTech.setId(8L);
+        acTech.setName("Deepak Patel");
+        acTech.setRoleTitle("AC Technician");
+        acTech.setSpecialization("HVAC");
+        acTech.setAvailability("AVAILABLE");
+
+        when(aiIntegrationService.normalizeLocationType(any())).thenReturn("Classroom");
+        when(aiIntegrationService.analyzeComplaint(any())).thenReturn(new AiAnalysisResponseDto(
+                true, "HVAC", 0.92, "Calibrated Linear SVM", "ML", false, null,
+                "MEDIUM", 0.85, "Gradient Boosting", "ML",
+                "Normal cooling issue", null, false, List.of(), List.of(), false, "OK"
+        ));
+        when(recommendationService.recommendExactForAutoAssignment(any(ServiceRequest.class)))
+                .thenReturn(new TechnicianRecommendationResponseDto(
+                        null, "HVAC", "RULE_BASED_WEIGHTED_SCORING", java.util.Map.of(),
+                        "Found 1", List.of(new TechnicianRecommendationItemDto(
+                                8L, "Deepak Patel", "HVAC", "AVAILABLE",
+                                0, 0, 0, 50, 25, 25, 100.0,
+                                "Exact specialization match (AC Technician); currently AVAILABLE."
+                        )), 0, 0
+                ));
+        when(technicianRepository.findByIdForUpdate(8L)).thenReturn(Optional.of(acTech));
+        when(requestRepository.saveAndFlush(any(ServiceRequest.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ServiceRequest saved = service.createRequest(dto, regularUser);
+        assertEquals(8L, saved.getTechnician().getId());
+        assertTrue(saved.isAutoAssigned());
+        assertFalse(saved.isNeedsManualAssignment());
+        assertNotNull(saved.getAssignedAt());
+        assertEquals(100.0, saved.getAssignmentScore());
+        verify(technicianService, times(1)).updateTechnicianAvailability(acTech);
     }
 
     @Test

@@ -28,14 +28,19 @@ public class TechnicianRecommendationService {
     private static final String STATUS_COMPLETED = "COMPLETED";
     private static final String AVAILABILITY_AVAILABLE = "AVAILABLE";
 
-    private static final Map<String, Set<String>> CATEGORY_ALIASES = Map.of(
-            "electrical", Set.of("electrical", "electrician"),
-            "plumbing", Set.of("plumbing", "plumber"),
-            "hvac", Set.of("hvac", "air conditioning", "ac", "air conditioner"),
-            "civil", Set.of("civil", "carpentry", "masonry", "structural"),
-            "cleaning", Set.of("cleaning", "housekeeping", "sanitation"),
-            "it support", Set.of("it support", "it", "network", "networking", "hardware"),
-            "other", Set.of("general maintenance", "other", "general")
+    private static final Map<String, Set<String>> CATEGORY_ALIASES = Map.ofEntries(
+            Map.entry("electrical", Set.of("electrical", "electrician", "electrical maintenance", "generator")),
+            Map.entry("plumbing", Set.of("plumbing", "plumber", "sanitary", "water supply")),
+            Map.entry("hvac", Set.of("hvac", "air conditioning", "ac", "air conditioner", "refrigeration")),
+            Map.entry("hvac / air conditioning", Set.of("hvac", "air conditioning", "ac", "air conditioner", "refrigeration")),
+            Map.entry("civil", Set.of("civil", "civil / building maintenance", "building maintenance", "carpentry", "carpenter", "painter", "painting", "masonry", "mason", "structural")),
+            Map.entry("civil / building maintenance", Set.of("civil", "civil / building maintenance", "building maintenance", "carpentry", "carpenter", "painter", "painting", "masonry", "mason", "structural")),
+            Map.entry("cleaning", Set.of("cleaning", "cleaning and sanitation", "housekeeping", "sanitation", "deep cleaning", "waste management")),
+            Map.entry("cleaning and sanitation", Set.of("cleaning", "cleaning and sanitation", "housekeeping", "sanitation", "deep cleaning", "waste management")),
+            Map.entry("it support", Set.of("it support", "it", "computer", "network", "networking", "hardware", "software support")),
+            Map.entry("security and safety", Set.of("security and safety", "security", "safety", "cctv", "fire safety", "access control")),
+            Map.entry("general maintenance", Set.of("general maintenance", "equipment maintenance", "facility maintenance", "general")),
+            Map.entry("other", Set.of("general maintenance", "equipment maintenance", "facility maintenance", "other", "general"))
     );
 
     private final ServiceRequestRepository serviceRequestRepository;
@@ -65,11 +70,28 @@ public class TechnicianRecommendationService {
     public TechnicianRecommendationResponseDto recommendForRequest(Long requestId) {
         ServiceRequest request = serviceRequestRepository.findById(requestId)
                 .orElseThrow(() -> new ResourceNotFoundException("Service request not found: " + requestId));
+        return computeRecommendations(request, false);
+    }
+
+    /**
+     * Exact-category recommendation pass used during automatic assignment so an
+     * unrelated or general-maintenance technician is never auto-assigned to a
+     * specialized complaint when all matching specialists are unavailable.
+     */
+    @Transactional(readOnly = true)
+    public TechnicianRecommendationResponseDto recommendExactForAutoAssignment(ServiceRequest request) {
+        return computeRecommendations(request, true);
+    }
+
+    private TechnicianRecommendationResponseDto computeRecommendations(
+            ServiceRequest request, boolean exactCategoryOnly) {
 
         String requestCategory = resolveRequestCategory(request);
+        String complaintText = buildComplaintText(request);
         List<Technician> allTechnicians = technicianRepository.findAll();
 
         List<TechnicianRecommendationItemDto> candidates = new ArrayList<>();
+        Map<Long, Integer> keywordRelevance = new HashMap<>();
         int unavailableMatchingCount = 0;
         int nonMatchingCount = 0;
 
@@ -78,16 +100,17 @@ public class TechnicianRecommendationService {
 
         for (Technician tech : allTechnicians) {
             double specMatchRatio = computeSpecializationMatch(tech.getSpecialization(), requestCategory);
-            if (specMatchRatio <= 0.0) {
+            if (specMatchRatio <= 0.0 || (exactCategoryOnly && specMatchRatio < 1.0)) {
                 nonMatchingCount++;
                 continue;
             }
 
-            boolean isAvailable = AVAILABILITY_AVAILABLE.equalsIgnoreCase(tech.getAvailability());
+            boolean accountActive = tech.getUser() == null || tech.getUser().isEnabled();
+            boolean isAvailable = AVAILABILITY_AVAILABLE.equalsIgnoreCase(tech.getAvailability()) && accountActive;
             long activeWorkload = serviceRequestRepository
                     .countByTechnicianIdAndStatusNotIn(tech.getId(), INACTIVE_STATUSES);
 
-            // Do not recommend unavailable or already-assigned technicians as normal candidates.
+            // Do not recommend disabled, unavailable, or busy technicians as normal candidates.
             if (!isAvailable) {
                 unavailableMatchingCount++;
                 continue;
@@ -98,23 +121,34 @@ public class TechnicianRecommendationService {
             long completedCount = serviceRequestRepository
                     .countByTechnicianIdAndStatusIgnoreCase(tech.getId(), STATUS_COMPLETED);
 
+            int relevanceHits = computeSubRoleRelevance(tech, complaintText);
+            keywordRelevance.put(tech.getId(), relevanceHits);
+
             double specScore = round1(weightSpecialization * specMatchRatio * normFactor);
             double availScore = round1(weightAvailability * 1.0 * normFactor);
             double workloadRatio = Math.max(0.0, 1.0 - ((double) activeWorkload / maxActiveWorkload));
             double workScore = round1(weightWorkload * workloadRatio * normFactor);
             double totalScore = round1(specScore + availScore + workScore);
 
+            String roleLabel = (tech.getRoleTitle() != null && !tech.getRoleTitle().isBlank())
+                    ? tech.getRoleTitle().trim()
+                    : tech.getSpecialization();
+
             String matchLabel = specMatchRatio >= 1.0
-                    ? "Exact specialization match (" + tech.getSpecialization() + ")"
-                    : "General maintenance fallback match (" + tech.getSpecialization() + ")";
+                    ? "Exact specialization match (" + roleLabel + ")"
+                    : "General maintenance fallback match (" + roleLabel + ")";
+
+            String relevanceNote = relevanceHits > 0
+                    ? String.format("; %d skill keyword match(es)", relevanceHits)
+                    : "";
 
             String historyNote = completedCount >= 3
                     ? String.format("; %d completed historical request(s) on record", completedCount)
                     : "; insufficient completion history for performance weighting";
 
             String reason = String.format(
-                    "%s; currently AVAILABLE; active workload: %d (pending: %d)%s.",
-                    matchLabel, activeWorkload, pendingCount, historyNote
+                    "%s; currently AVAILABLE; active workload: %d (pending: %d)%s%s.",
+                    matchLabel, activeWorkload, pendingCount, relevanceNote, historyNote
             );
 
             candidates.add(new TechnicianRecommendationItemDto(
@@ -133,9 +167,13 @@ public class TechnicianRecommendationService {
             ));
         }
 
-        // Rank by score desc, then lower active workload, then lower pending count, then completed count desc.
+        // Rank by weighted score desc, then sub-role keyword relevance desc, then lower workload,
+        // then lower pending count, then higher completed count, then name.
         candidates.sort(Comparator
                 .comparingDouble(TechnicianRecommendationItemDto::score).reversed()
+                .thenComparing(Comparator.comparingInt(
+                        (TechnicianRecommendationItemDto c) -> keywordRelevance.getOrDefault(c.technicianId(), 0)
+                ).reversed())
                 .thenComparingLong(TechnicianRecommendationItemDto::activeWorkload)
                 .thenComparingLong(TechnicianRecommendationItemDto::pendingCount)
                 .thenComparing(Comparator.comparingLong(TechnicianRecommendationItemDto::completedCount).reversed())
@@ -179,6 +217,60 @@ public class TechnicianRecommendationService {
         );
     }
 
+    private String buildComplaintText(ServiceRequest request) {
+        String title = request.getTitle() != null ? request.getTitle() : "";
+        String desc = request.getDescription() != null ? request.getDescription() : "";
+        return (title + " " + desc).toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9\\s-]", " ");
+    }
+
+    private int computeSubRoleRelevance(Technician tech, String complaintText) {
+        if (complaintText.isBlank()) {
+            return 0;
+        }
+        Set<String> complaintTokens = new HashSet<>();
+        for (String tok : complaintText.split("[\\s-]+")) {
+            if (tok.length() >= 3 && !STOP_WORDS.contains(tok)) {
+                complaintTokens.add(tok);
+            }
+        }
+        if (complaintTokens.isEmpty()) {
+            return 0;
+        }
+
+        String roleText = (tech.getRoleTitle() != null ? tech.getRoleTitle() : "").toLowerCase(Locale.ROOT);
+        String skillsText = (tech.getSkills() != null ? tech.getSkills() : "").toLowerCase(Locale.ROOT);
+
+        int score = 0;
+        // Strongly reward role title matches (e.g., "wifi"->"network", "computer"->"computer", "cctv"->"cctv")
+        for (String tok : complaintTokens) {
+            if (roleText.contains(tok)) {
+                score += 4;
+            }
+            if (skillsText.contains(tok)) {
+                score += 2;
+            }
+        }
+        // Handle hyphenated/alternate terms like "wifi" vs "wi-fi"
+        if (complaintText.contains("wi fi") || complaintText.contains("wifi")) {
+            if (skillsText.contains("wi-fi") || skillsText.contains("wifi") || roleText.contains("network")) {
+                score += 5;
+            }
+        }
+        if (complaintText.contains("ac ") || complaintText.startsWith("ac") || complaintText.contains("air condition")) {
+            if (roleText.startsWith("ac ") || roleText.contains("ac technician")) {
+                score += 5;
+            }
+        }
+        return score;
+    }
+
+    private static final Set<String> STOP_WORDS = Set.of(
+            "the", "and", "for", "not", "with", "that", "this", "from", "have", "has",
+            "are", "was", "were", "working", "broken", "issue", "problem", "need", "needs",
+            "please", "help", "very", "room", "block", "floor", "near", "office", "hall",
+            "technician", "maintenance", "repair", "repairs", "system", "systems"
+    );
+
     private String resolveRequestCategory(ServiceRequest request) {
         if (request.getCategory() != null && !request.getCategory().isBlank()) {
             return request.getCategory().trim();
@@ -205,8 +297,10 @@ public class TechnicianRecommendationService {
             return 1.0;
         }
 
-        // General Maintenance can partially cover non-IT repair categories if no exact match exists.
-        if (spec.equals("general maintenance") && !cat.equals("it support")) {
+        // General Maintenance can partially cover non-IT, non-Security categories if no exact match exists.
+        if (spec.equals("general maintenance")
+                && !cat.equals("it support")
+                && !cat.equals("security and safety")) {
             return 0.5;
         }
 

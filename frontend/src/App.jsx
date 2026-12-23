@@ -23,10 +23,13 @@ const CATEGORIES = [
   'Civil',
   'Cleaning',
   'IT Support',
+  'Security and Safety',
+  'General Maintenance',
   'Other'
 ];
 
 const LOCATION_TYPES = [
+  'Home',
   'Classroom',
   'Laboratory',
   'Office',
@@ -103,6 +106,9 @@ function DashboardContent() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [priorityFilter, setPriorityFilter] = useState('ALL');
+  const [locationTypeFilter, setLocationTypeFilter] = useState('ALL');
+  const [assignmentFilter, setAssignmentFilter] = useState('ALL');
+  const [lastSubmitted, setLastSubmitted] = useState(null);
 
   const fetchRequests = useCallback(async () => {
     try {
@@ -366,16 +372,21 @@ function DashboardContent() {
     };
 
     try {
+      let savedRequest;
       if (editingId) {
-        await requestsApi.update(editingId, requestData);
+        savedRequest = await requestsApi.update(editingId, requestData);
+        setLastSubmitted(null);
       } else {
-        await requestsApi.create(requestData);
+        savedRequest = await requestsApi.create(requestData);
+        setLastSubmitted(savedRequest);
       }
 
       setMessage(
         editingId
           ? 'Request updated successfully!'
-          : 'Request created successfully!'
+          : savedRequest?.technician
+          ? `Request #${savedRequest.id} submitted and automatically assigned to ${savedRequest.technician.name} (${savedRequest.technician.roleTitle || savedRequest.technician.specialization}).`
+          : `Request #${savedRequest?.id || ''} submitted. Waiting to assign an available technician.`
       );
 
       closeForm();
@@ -522,6 +533,7 @@ function DashboardContent() {
       (request.title || '').toLowerCase().includes(search) ||
       (request.description || '').toLowerCase().includes(search) ||
       (request.location || '').toLowerCase().includes(search) ||
+      (request.locationType || '').toLowerCase().includes(search) ||
       (request.category || '').toLowerCase().includes(search) ||
       (request.technician?.name || '').toLowerCase().includes(search);
 
@@ -531,13 +543,38 @@ function DashboardContent() {
     const matchesPriority =
       priorityFilter === 'ALL' || request.priority === priorityFilter;
 
-    return matchesSearch && matchesStatus && matchesPriority;
+    const matchesLocationType =
+      locationTypeFilter === 'ALL' ||
+      (request.locationType || '').toLowerCase() === locationTypeFilter.toLowerCase();
+
+    const isUnassigned = !request.technician && request.status !== 'COMPLETED' && request.status !== 'CANCELLED';
+    const isEmergency = Boolean(request.emergencyAttentionRequired || request.aiSafetyEscalated || request.priority === 'CRITICAL');
+    const matchesAssignment =
+      assignmentFilter === 'ALL' ||
+      (assignmentFilter === 'UNASSIGNED' && (isUnassigned || request.needsManualAssignment)) ||
+      (assignmentFilter === 'EMERGENCY' && isEmergency) ||
+      (assignmentFilter === 'AUTO_ASSIGNED' && Boolean(request.autoAssigned)) ||
+      (assignmentFilter === 'MANUAL_ASSIGNED' && Boolean(request.technician) && !request.autoAssigned);
+
+    return matchesSearch && matchesStatus && matchesPriority && matchesLocationType && matchesAssignment;
   });
 
   const totalRequests = requests.length;
   const pendingRequests = requests.filter((r) => r.status === 'PENDING').length;
   const inProgressRequests = requests.filter((r) => r.status === 'IN_PROGRESS').length;
   const completedRequests = requests.filter((r) => r.status === 'COMPLETED').length;
+  const unassignedActiveCount = requests.filter(
+    (r) =>
+      (!r.technician || r.needsManualAssignment) &&
+      r.status !== 'COMPLETED' &&
+      r.status !== 'CANCELLED'
+  ).length;
+  const emergencyActiveCount = requests.filter(
+    (r) =>
+      (r.emergencyAttentionRequired || r.aiSafetyEscalated || r.priority === 'CRITICAL') &&
+      r.status !== 'COMPLETED' &&
+      r.status !== 'CANCELLED'
+  ).length;
 
   const formatDate = (date) => {
     if (!date) return 'Not available';
@@ -573,11 +610,17 @@ function DashboardContent() {
     ? 'Assigned Requests'
     : 'My Service Requests';
 
+  const dashboardTitle = isAdmin
+    ? 'Admin Dashboard'
+    : isTechnician
+    ? 'Technician Dashboard'
+    : 'User Dashboard';
+
   return (
     <>
       <header className="top-header">
         <div>
-          <h2>Dashboard</h2>
+          <h2>{dashboardTitle}</h2>
           <p>Welcome back, {user?.fullName}!</p>
         </div>
 
@@ -605,8 +648,97 @@ function DashboardContent() {
         )}
       </section>
 
-      {message && <div className="success-message">{message}</div>}
+      {message && !lastSubmitted && <div className="success-message">{message}</div>}
       {error && <div className="error-message">{error}</div>}
+
+      {lastSubmitted && (
+        <div
+          className={`submission-summary-card ${
+            lastSubmitted.emergencyAttentionRequired ? 'emergency' : lastSubmitted.technician ? 'assigned' : 'waiting'
+          }`}
+        >
+          <div className="submission-summary-header">
+            <div>
+              <strong>
+                {lastSubmitted.technician
+                  ? `Your complaint has been successfully submitted and assigned to ${lastSubmitted.technician.name} (${lastSubmitted.technician.roleTitle || lastSubmitted.technician.specialization}).`
+                  : 'Your complaint has been submitted successfully. We are waiting to assign an available technician.'}
+              </strong>
+            </div>
+            <button
+              type="button"
+              className="summary-dismiss-btn"
+              onClick={() => setLastSubmitted(null)}
+            >
+              ×
+            </button>
+          </div>
+          {lastSubmitted.emergencyAttentionRequired && (
+            <div className="ai-safety-banner" style={{ marginTop: 10 }}>
+              <strong>⚠ Immediate Safety Alert:</strong> This complaint is flagged as{' '}
+              <strong>CRITICAL / Emergency</strong>. Standard technician assignment is not a
+              substitute for emergency response. Administrators have been flagged for immediate
+              action.
+              {lastSubmitted.aiEmergencyGuidance && (
+                <span> {lastSubmitted.aiEmergencyGuidance}</span>
+              )}
+            </div>
+          )}
+          <div className="submission-summary-grid">
+            <div>
+              <span>Complaint ID</span>
+              <strong>#{lastSubmitted.id}</strong>
+            </div>
+            <div>
+              <span>Category</span>
+              <strong>{lastSubmitted.category || lastSubmitted.predictedCategory || 'Other'}</strong>
+            </div>
+            <div>
+              <span>Predicted Priority</span>
+              <strong>{lastSubmitted.priority || lastSubmitted.suggestedPriority || 'MEDIUM'}</strong>
+            </div>
+            <div>
+              <span>Assignment Status</span>
+              <strong>{lastSubmitted.technician ? (lastSubmitted.autoAssigned ? 'Auto-Assigned' : 'Assigned') : 'Pending Assignment'}</strong>
+            </div>
+            <div>
+              <span>Assigned Technician</span>
+              <strong>{lastSubmitted.technician?.name || 'Awaiting available specialist'}</strong>
+            </div>
+            <div>
+              <span>Specialization</span>
+              <strong>{lastSubmitted.technician ? (lastSubmitted.technician.roleTitle || lastSubmitted.technician.specialization) : '—'}</strong>
+            </div>
+            <div>
+              <span>Complaint Status</span>
+              <strong>{lastSubmitted.status?.replace('_', ' ')}</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isAdmin && (emergencyActiveCount > 0 || unassignedActiveCount > 0) && (
+        <div className="admin-alert-row">
+          {emergencyActiveCount > 0 && (
+            <button
+              type="button"
+              className="admin-alert-pill emergency"
+              onClick={() => setAssignmentFilter('EMERGENCY')}
+            >
+              ⚠ {emergencyActiveCount} Critical / Emergency request{emergencyActiveCount > 1 ? 's' : ''} require immediate attention
+            </button>
+          )}
+          {unassignedActiveCount > 0 && (
+            <button
+              type="button"
+              className="admin-alert-pill warning"
+              onClick={() => setAssignmentFilter('UNASSIGNED')}
+            >
+              ⏳ {unassignedActiveCount} Unassigned request{unassignedActiveCount > 1 ? 's' : ''} need manual assignment
+            </button>
+          )}
+        </div>
+      )}
 
       <section className="stats-grid">
         <div className="stat-card">
@@ -674,6 +806,33 @@ function DashboardContent() {
             <option value="MEDIUM">Medium</option>
             <option value="LOW">Low</option>
           </select>
+
+          <select
+            className="filter-select"
+            value={locationTypeFilter}
+            onChange={(e) => setLocationTypeFilter(e.target.value)}
+          >
+            <option value="ALL">All Location Types</option>
+            {LOCATION_TYPES.map((loc) => (
+              <option key={loc} value={loc}>
+                {loc}
+              </option>
+            ))}
+          </select>
+
+          {isAdmin && (
+            <select
+              className="filter-select"
+              value={assignmentFilter}
+              onChange={(e) => setAssignmentFilter(e.target.value)}
+            >
+              <option value="ALL">All Assignments</option>
+              <option value="UNASSIGNED">Needs Manual Assignment</option>
+              <option value="EMERGENCY">Emergency / Critical</option>
+              <option value="AUTO_ASSIGNED">Auto-Assigned</option>
+              <option value="MANUAL_ASSIGNED">Manually Assigned</option>
+            </select>
+          )}
         </div>
 
         <div className="table-container">
@@ -701,13 +860,25 @@ function DashboardContent() {
                       <td>#{request.id}</td>
                       <td>
                         <strong>{request.title}</strong>
+                        {(request.emergencyAttentionRequired || request.aiSafetyEscalated) && (
+                          <div>
+                            <span className="emergency-chip">⚠ Emergency</span>
+                          </div>
+                        )}
                       </td>
                       <td>
                         <span className="ai-category-pill">
                           {request.category || request.predictedCategory || 'Uncategorized'}
                         </span>
                       </td>
-                      <td>{request.location}</td>
+                      <td>
+                        <div>{request.location}</div>
+                        {request.locationType && (
+                          <small style={{ color: '#647187', fontSize: 11 }}>
+                            {request.locationType}
+                          </small>
+                        )}
+                      </td>
                       <td>
                         <PriorityBadge priority={request.priority} />
                       </td>
@@ -716,7 +887,23 @@ function DashboardContent() {
                           {request.status?.replace('_', ' ')}
                         </span>
                       </td>
-                      <td>{request.technician?.name || 'Unassigned'}</td>
+                      <td>
+                        {request.technician ? (
+                          <div>
+                            <strong>{request.technician.name}</strong>
+                            <div className="assign-meta-line">
+                              <span className={`assign-mode-chip ${request.autoAssigned ? 'auto' : 'manual'}`}>
+                                {request.autoAssigned ? 'Auto' : 'Manual'}
+                              </span>
+                              <span>{request.technician.roleTitle || request.technician.specialization}</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="assign-mode-chip unassigned">
+                            {request.needsManualAssignment ? 'Needs Assignment' : 'Unassigned'}
+                          </span>
+                        )}
+                      </td>
                       <td className="action-buttons">
                         <button
                           className="view-btn"
@@ -1039,7 +1226,14 @@ function DashboardContent() {
 
               <div className="detail-item">
                 <label>Location</label>
-                <p>📍 {selectedRequest.location}</p>
+                <p>
+                  📍 {selectedRequest.location}
+                  {selectedRequest.locationType && (
+                    <span className="ai-category-pill" style={{ marginLeft: 8 }}>
+                      {selectedRequest.locationType}
+                    </span>
+                  )}
+                </p>
               </div>
 
               <div className="detail-grid">
@@ -1180,13 +1374,42 @@ function DashboardContent() {
 
               <div className="detail-item">
                 <label>Assigned Technician</label>
+                {(selectedRequest.emergencyAttentionRequired || selectedRequest.aiSafetyEscalated) && (
+                  <div className="ai-safety-banner" style={{ marginBottom: 10 }}>
+                    <strong>⚠ Emergency Attention Required:</strong> Follow immediate safety and
+                    emergency response procedures. Standard technician assignment is not a
+                    substitute for emergency services.
+                  </div>
+                )}
                 {selectedRequest.technician ? (
                   <>
-                    <h3>{selectedRequest.technician.name}</h3>
+                    <h3>
+                      {selectedRequest.technician.name}{' '}
+                      <span className={`assign-mode-chip ${selectedRequest.autoAssigned ? 'auto' : 'manual'}`}>
+                        {selectedRequest.autoAssigned ? 'Auto-Assigned' : 'Manual Assignment'}
+                      </span>
+                    </h3>
+                    <p>Role: {selectedRequest.technician.roleTitle || selectedRequest.technician.specialization}</p>
                     <p>Email: {selectedRequest.technician.email}</p>
                     <p>Phone: {selectedRequest.technician.phone}</p>
                     <p>Specialization: {selectedRequest.technician.specialization}</p>
                     <p>Availability: {selectedRequest.technician.availability}</p>
+                    {selectedRequest.assignedAt && (
+                      <p className="ai-meta-text">
+                        <strong>Assigned At:</strong> {formatDate(selectedRequest.assignedAt)}
+                      </p>
+                    )}
+                    {selectedRequest.assignmentScore !== null &&
+                      selectedRequest.assignmentScore !== undefined && (
+                        <p className="ai-meta-text">
+                          <strong>Match Score:</strong> {selectedRequest.assignmentScore}/100
+                        </p>
+                      )}
+                    {selectedRequest.assignmentReason && (
+                      <p className="ai-meta-text">
+                        <strong>Selection Reason:</strong> {selectedRequest.assignmentReason}
+                      </p>
+                    )}
                     {selectedRequest.assignmentOverrideReason && (
                       <p className="ai-meta-text">
                         <strong>Override Reason:</strong>{' '}
@@ -1195,7 +1418,19 @@ function DashboardContent() {
                     )}
                   </>
                 ) : (
-                  <p>No technician assigned.</p>
+                  <>
+                    <p>
+                      No technician assigned yet.
+                      {selectedRequest.needsManualAssignment && (
+                        <span className="assign-mode-chip unassigned" style={{ marginLeft: 8 }}>
+                          Manual Assignment Required
+                        </span>
+                      )}
+                    </p>
+                    {selectedRequest.assignmentReason && (
+                      <p className="ai-meta-text">{selectedRequest.assignmentReason}</p>
+                    )}
+                  </>
                 )}
 
                 {isAdmin &&

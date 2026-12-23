@@ -4,6 +4,7 @@ import com.maintenance.servicemanagement.dto.TechnicianInputDto;
 import com.maintenance.servicemanagement.entity.Role;
 import com.maintenance.servicemanagement.entity.Technician;
 import com.maintenance.servicemanagement.entity.User;
+import com.maintenance.servicemanagement.exception.BadRequestException;
 import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
@@ -21,6 +22,7 @@ public class TechnicianService {
 
     private static final String AVAILABILITY_AVAILABLE = "AVAILABLE";
     private static final String AVAILABILITY_BUSY = "BUSY";
+    private static final String AVAILABILITY_UNAVAILABLE = "UNAVAILABLE";
     private static final List<String> INACTIVE_STATUSES = List.of("COMPLETED", "CANCELLED");
 
     private final TechnicianRepository technicianRepository;
@@ -63,8 +65,16 @@ public class TechnicianService {
         technician.setEmail(normalizedEmail);
         technician.setPhone(dto.getPhone().trim());
         technician.setSpecialization(dto.getSpecialization().trim());
-        // New technicians have no active assigned requests yet.
-        technician.setAvailability(AVAILABILITY_AVAILABLE);
+        technician.setRoleTitle(trimOrNull(dto.getRoleTitle()));
+        technician.setSkills(trimOrNull(dto.getSkills()));
+        technician.setExperienceYears(dto.getExperienceYears() != null ? dto.getExperienceYears() : 0);
+        // Allow explicit UNAVAILABLE on creation; otherwise new technicians start AVAILABLE.
+        String requestedAvail = dto.getAvailability() != null
+                ? dto.getAvailability().trim().toUpperCase(Locale.ROOT)
+                : AVAILABILITY_AVAILABLE;
+        technician.setAvailability(
+                AVAILABILITY_UNAVAILABLE.equals(requestedAvail) ? AVAILABILITY_UNAVAILABLE : AVAILABILITY_AVAILABLE
+        );
 
         String initialPassword = dto.getInitialPassword();
         if (initialPassword != null && !initialPassword.isBlank()) {
@@ -109,6 +119,20 @@ public class TechnicianService {
         existingTechnician.setEmail(normalizedEmail);
         existingTechnician.setPhone(dto.getPhone().trim());
         existingTechnician.setSpecialization(dto.getSpecialization().trim());
+        existingTechnician.setRoleTitle(trimOrNull(dto.getRoleTitle()));
+        existingTechnician.setSkills(trimOrNull(dto.getSkills()));
+        if (dto.getExperienceYears() != null) {
+            existingTechnician.setExperienceYears(dto.getExperienceYears());
+        }
+        if (dto.getAvailability() != null && !dto.getAvailability().isBlank()) {
+            String normalizedAvail = dto.getAvailability().trim().toUpperCase(Locale.ROOT);
+            if (AVAILABILITY_UNAVAILABLE.equals(normalizedAvail)) {
+                existingTechnician.setAvailability(AVAILABILITY_UNAVAILABLE);
+            } else if (AVAILABILITY_AVAILABLE.equals(normalizedAvail)
+                    || AVAILABILITY_BUSY.equals(normalizedAvail)) {
+                existingTechnician.setAvailability(normalizedAvail);
+            }
+        }
         linkUserIfMatching(existingTechnician);
 
         Technician savedTechnician = technicianRepository.save(existingTechnician);
@@ -119,9 +143,13 @@ public class TechnicianService {
     /**
      * Single source of truth for technician availability, computed via an indexed
      * EXISTS query instead of loading all service requests into memory.
+     * Preserves explicit admin-set UNAVAILABLE status (e.g., on leave / inactive).
      */
     @Transactional
     public void updateTechnicianAvailability(Technician technician) {
+        if (AVAILABILITY_UNAVAILABLE.equalsIgnoreCase(technician.getAvailability())) {
+            return;
+        }
         boolean hasActiveRequests = serviceRequestRepository
                 .existsByTechnicianIdAndStatusNotIn(technician.getId(), INACTIVE_STATUSES);
 
@@ -130,6 +158,50 @@ public class TechnicianService {
             technician.setAvailability(targetAvailability);
             technicianRepository.save(technician);
         }
+    }
+
+    @Transactional
+    public Technician updateAvailability(Long id, String availability) {
+        Technician technician = getTechnicianById(id);
+        if (availability == null || availability.isBlank()) {
+            throw new BadRequestException("Availability is required.");
+        }
+        String normalized = availability.trim().toUpperCase(Locale.ROOT);
+        if (!AVAILABILITY_AVAILABLE.equals(normalized)
+                && !AVAILABILITY_BUSY.equals(normalized)
+                && !AVAILABILITY_UNAVAILABLE.equals(normalized)) {
+            throw new BadRequestException("Availability must be AVAILABLE, BUSY, or UNAVAILABLE.");
+        }
+        technician.setAvailability(normalized);
+        return technicianRepository.save(technician);
+    }
+
+    @Transactional
+    public Technician setAccountEnabled(Long id, boolean enabled) {
+        Technician technician = getTechnicianById(id);
+        User linkedUser = technician.getUser();
+        if (linkedUser == null) {
+            throw new ConflictException(
+                    "This technician does not have a login account yet. Create a login first."
+            );
+        }
+        linkedUser.setEnabled(enabled);
+        userRepository.save(linkedUser);
+        if (!enabled) {
+            technician.setAvailability(AVAILABILITY_UNAVAILABLE);
+        } else if (AVAILABILITY_UNAVAILABLE.equalsIgnoreCase(technician.getAvailability())) {
+            boolean hasActiveRequests = serviceRequestRepository
+                    .existsByTechnicianIdAndStatusNotIn(technician.getId(), INACTIVE_STATUSES);
+            technician.setAvailability(hasActiveRequests ? AVAILABILITY_BUSY : AVAILABILITY_AVAILABLE);
+        }
+        return technicianRepository.save(technician);
+    }
+
+    private String trimOrNull(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value.trim();
     }
 
     @Transactional

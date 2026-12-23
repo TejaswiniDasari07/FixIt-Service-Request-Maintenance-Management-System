@@ -10,14 +10,20 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import java.util.Optional;
 
 /**
- * Ensures disabled or deleted user accounts lose API access immediately,
- * even before their issued JWT expires.
+ * Ensures disabled, deleted, or role-changed user accounts lose stale API access
+ * immediately, even before their issued JWT expires.
  */
 public class EnabledUserJwtValidator implements OAuth2TokenValidator<Jwt> {
 
     private static final OAuth2Error DISABLED_ERROR = new OAuth2Error(
             "invalid_token",
             "User account is disabled or no longer exists.",
+            null
+    );
+
+    private static final OAuth2Error ROLE_CHANGED_ERROR = new OAuth2Error(
+            "invalid_token",
+            "User role has changed. Please sign in again.",
             null
     );
 
@@ -37,6 +43,12 @@ public class EnabledUserJwtValidator implements OAuth2TokenValidator<Jwt> {
         Optional<User> userOpt = userRepository.findByEmail(email);
         if (userOpt.isEmpty() || !userOpt.get().isEnabled()) {
             return OAuth2TokenValidatorResult.failure(DISABLED_ERROR);
+        }
+
+        String tokenRole = jwt.getClaimAsString("role");
+        String currentRole = userOpt.get().getRole().name();
+        if (tokenRole == null || !currentRole.equalsIgnoreCase(tokenRole)) {
+            return OAuth2TokenValidatorResult.failure(ROLE_CHANGED_ERROR);
         }
 
         return OAuth2TokenValidatorResult.success();

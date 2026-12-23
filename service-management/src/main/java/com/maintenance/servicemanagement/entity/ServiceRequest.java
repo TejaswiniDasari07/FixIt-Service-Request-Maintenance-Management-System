@@ -113,6 +113,24 @@ public class ServiceRequest {
     @Column(name = "assignment_override_reason", length = 500)
     private String assignmentOverrideReason;
 
+    @Column(name = "assigned_at")
+    private LocalDateTime assignedAt;
+
+    @Column(name = "auto_assigned", nullable = false)
+    private boolean autoAssigned = false;
+
+    @Column(name = "assignment_reason", length = 1000)
+    private String assignmentReason;
+
+    @Column(name = "assignment_score")
+    private Double assignmentScore;
+
+    @Column(name = "needs_manual_assignment", nullable = false)
+    private boolean needsManualAssignment = false;
+
+    @Column(name = "emergency_attention_required", nullable = false)
+    private boolean emergencyAttentionRequired = false;
+
     @Column(name = "resolved_at")
     private LocalDateTime resolvedAt;
 
@@ -434,6 +452,54 @@ public class ServiceRequest {
 
     public void setAssignmentOverrideReason(String assignmentOverrideReason) {
         this.assignmentOverrideReason = assignmentOverrideReason;
+    }
+
+    public LocalDateTime getAssignedAt() {
+        return assignedAt;
+    }
+
+    public void setAssignedAt(LocalDateTime assignedAt) {
+        this.assignedAt = assignedAt;
+    }
+
+    public boolean isAutoAssigned() {
+        return autoAssigned;
+    }
+
+    public void setAutoAssigned(boolean autoAssigned) {
+        this.autoAssigned = autoAssigned;
+    }
+
+    public String getAssignmentReason() {
+        return assignmentReason;
+    }
+
+    public void setAssignmentReason(String assignmentReason) {
+        this.assignmentReason = assignmentReason;
+    }
+
+    public Double getAssignmentScore() {
+        return assignmentScore;
+    }
+
+    public void setAssignmentScore(Double assignmentScore) {
+        this.assignmentScore = assignmentScore;
+    }
+
+    public boolean isNeedsManualAssignment() {
+        return needsManualAssignment;
+    }
+
+    public void setNeedsManualAssignment(boolean needsManualAssignment) {
+        this.needsManualAssignment = needsManualAssignment;
+    }
+
+    public boolean isEmergencyAttentionRequired() {
+        return emergencyAttentionRequired;
+    }
+
+    public void setEmergencyAttentionRequired(boolean emergencyAttentionRequired) {
+        this.emergencyAttentionRequired = emergencyAttentionRequired;
     }
 
     public LocalDateTime getResolvedAt() {

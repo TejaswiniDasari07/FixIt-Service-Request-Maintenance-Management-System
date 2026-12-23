@@ -61,6 +61,7 @@ export default function AnalyticsPage() {
   const [byStatus, setByStatus] = useState([]);
   const [byCategory, setByCategory] = useState([]);
   const [byPriority, setByPriority] = useState([]);
+  const [byLocationType, setByLocationType] = useState([]);
   const [monthlyTrends, setMonthlyTrends] = useState([]);
   const [weeklyTrends, setWeeklyTrends] = useState([]);
   const [techPerformance, setTechPerformance] = useState([]);
@@ -84,11 +85,12 @@ export default function AnalyticsPage() {
 
     const loadAnalytics = async () => {
       try {
-        const [ov, st, cat, pri, mo, wk, tech, ai] = await Promise.all([
+        const [ov, st, cat, pri, loc, mo, wk, tech, ai] = await Promise.all([
           analyticsApi.getOverview(startDate, endDate),
           analyticsApi.getByStatus(startDate, endDate),
           analyticsApi.getByCategory(startDate, endDate),
           analyticsApi.getByPriority(startDate, endDate),
+          analyticsApi.getByLocationType(startDate, endDate),
           analyticsApi.getMonthlyTrends(startDate, endDate),
           analyticsApi.getWeeklyTrends(startDate, endDate),
           analyticsApi.getTechnicianPerformance(startDate, endDate),
@@ -99,6 +101,7 @@ export default function AnalyticsPage() {
         setByStatus(st);
         setByCategory(cat);
         setByPriority(pri);
+        setByLocationType(loc);
         setMonthlyTrends(mo);
         setWeeklyTrends(wk);
         setTechPerformance(tech);
@@ -334,6 +337,32 @@ export default function AnalyticsPage() {
                 </ResponsiveContainer>
               ) : (
                 <div className="chart-empty">No category records in selected date range.</div>
+              )}
+            </div>
+
+            <div className="chart-card">
+              <h3>Requests by Location Type</h3>
+              <p className="chart-sub">Breakdown across Home, Classroom, Laboratory, Office, and more</p>
+              {byLocationType.length > 0 ? (
+                <ResponsiveContainer width="100%" height={260}>
+                  <BarChart data={byLocationType}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="label" tick={{ fontSize: 11 }} />
+                    <YAxis allowDecimals={false} />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey="count" name="Requests">
+                      {byLocationType.map((entry, idx) => (
+                        <Cell
+                          key={entry.label}
+                          fill={CATEGORY_COLORS[idx % CATEGORY_COLORS.length]}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="chart-empty">No location type records in selected date range.</div>
               )}
             </div>
 

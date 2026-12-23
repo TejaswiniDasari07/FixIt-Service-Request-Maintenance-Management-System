@@ -21,6 +21,9 @@ export const analyticsApi = {
   getByPriority: (startDate, endDate) =>
     apiRequest(`/api/analytics/requests-by-priority${buildQuery(startDate, endDate)}`),
 
+  getByLocationType: (startDate, endDate) =>
+    apiRequest(`/api/analytics/requests-by-location-type${buildQuery(startDate, endDate)}`),
+
   getMonthlyTrends: (startDate, endDate) =>
     apiRequest(`/api/analytics/monthly-trends${buildQuery(startDate, endDate)}`),
 

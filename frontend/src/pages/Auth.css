@@ -90,6 +90,18 @@
   cursor: not-allowed;
 }
 
+.auth-role-note {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f5f7fb;
+  border: 1px solid #e2e8f0;
+  color: #42516a;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .auth-footer {
   margin-top: 20px;
   text-align: center;

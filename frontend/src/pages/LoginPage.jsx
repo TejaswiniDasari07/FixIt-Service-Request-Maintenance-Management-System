@@ -69,8 +69,16 @@ export default function LoginPage() {
           </button>
         </form>
 
+        <div className="auth-role-note">
+          <strong>Admins, Technicians, and Users</strong> all sign in here and
+          are redirected automatically to their role&apos;s dashboard.
+          <br />
+          Public registration creates <strong>USER</strong> accounts only.
+          Technician accounts are created by an administrator.
+        </div>
+
         <div className="auth-footer">
-          Don&apos;t have an account? <Link to="/register">Create an account</Link>
+          Don&apos;t have a user account? <Link to="/register">Register as a User</Link>
         </div>
       </div>
     </div>

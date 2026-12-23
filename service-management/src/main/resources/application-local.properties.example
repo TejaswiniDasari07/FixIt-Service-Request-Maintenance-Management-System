@@ -11,3 +11,6 @@ app.jwt.secret=REPLACE_WITH_AT_LEAST_32_RANDOM_CHARACTERS_SECRET_KEY
 app.bootstrap.admin.name=System Admin
 app.bootstrap.admin.email=admin@fixit.local
 app.bootstrap.admin.password=CHANGE_ME_STRONG_PASSWORD
+
+# Optional initial password for seeded technician login accounts (ignored if blank)
+app.seed.technician-password=CHANGE_ME_TECH_SEED_PASSWORD

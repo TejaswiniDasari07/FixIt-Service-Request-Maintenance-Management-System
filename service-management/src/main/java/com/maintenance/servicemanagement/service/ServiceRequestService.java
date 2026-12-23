@@ -13,8 +13,11 @@ import com.maintenance.servicemanagement.entity.User;
 import com.maintenance.servicemanagement.exception.ConflictException;
 import com.maintenance.servicemanagement.exception.ForbiddenException;
 import com.maintenance.servicemanagement.exception.ResourceNotFoundException;
+import com.maintenance.servicemanagement.dto.TechnicianRecommendationItemDto;
+import com.maintenance.servicemanagement.dto.TechnicianRecommendationResponseDto;
 import com.maintenance.servicemanagement.repository.AiClassificationLogRepository;
 import com.maintenance.servicemanagement.repository.ServiceRequestRepository;
+import com.maintenance.servicemanagement.repository.TechnicianRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,16 +43,22 @@ public class ServiceRequestService {
     private final TechnicianService technicianService;
     private final AiIntegrationService aiIntegrationService;
     private final AiClassificationLogRepository aiLogRepository;
+    private final TechnicianRecommendationService recommendationService;
+    private final TechnicianRepository technicianRepository;
 
     public ServiceRequestService(
             ServiceRequestRepository repository,
             TechnicianService technicianService,
             AiIntegrationService aiIntegrationService,
-            AiClassificationLogRepository aiLogRepository) {
+            AiClassificationLogRepository aiLogRepository,
+            TechnicianRecommendationService recommendationService,
+            TechnicianRepository technicianRepository) {
         this.repository = repository;
         this.technicianService = technicianService;
         this.aiIntegrationService = aiIntegrationService;
         this.aiLogRepository = aiLogRepository;
+        this.recommendationService = recommendationService;
+        this.technicianRepository = technicianRepository;
     }
 
     @Transactional
@@ -125,10 +134,27 @@ public class ServiceRequestService {
         }
         request.setPriority(requestedPriority);
 
+        boolean emergencyFlag = "CRITICAL".equalsIgnoreCase(requestedPriority) || aiResult.safetyEscalated();
+        request.setEmergencyAttentionRequired(emergencyFlag);
+        if (emergencyFlag) {
+            request.setAiRequiresAdminReview(true);
+        }
+
         Technician assignedTechnician = null;
         if (currentUser.getRole() == Role.ADMIN && dto.getTechnicianId() != null) {
             assignedTechnician = technicianService.getTechnicianById(dto.getTechnicianId());
             request.setTechnician(assignedTechnician);
+            request.setAssignedAt(LocalDateTime.now());
+            request.setAutoAssigned(false);
+            request.setNeedsManualAssignment(false);
+            request.setAssignmentReason(truncate(
+                    emergencyFlag
+                            ? "Manually assigned by administrator. EMERGENCY: Immediate admin & safety response required."
+                            : "Manually assigned by administrator during request creation.",
+                    1000
+            ));
+        } else {
+            assignedTechnician = attemptAutoAssignment(request, emergencyFlag);
         }
 
         ServiceRequest savedRequest = repository.saveAndFlush(request);
@@ -258,11 +284,25 @@ public class ServiceRequestService {
                 );
             }
             request.setAssignmentOverrideReason(overrideReason);
+            request.setAssignmentReason(truncate(
+                    "Manually assigned by administrator (override: " + overrideReason + ").",
+                    1000
+            ));
         } else {
             request.setAssignmentOverrideReason(null);
+            request.setAssignmentReason(truncate(
+                    oldTechnician != null
+                            ? "Manually reassigned by administrator."
+                            : "Manually assigned by administrator.",
+                    1000
+            ));
         }
 
         request.setTechnician(newTechnician);
+        request.setAssignedAt(LocalDateTime.now());
+        request.setAutoAssigned(false);
+        request.setAssignmentScore(null);
+        request.setNeedsManualAssignment(false);
         ServiceRequest savedRequest = repository.saveAndFlush(request);
 
         if (oldTechnician != null && !oldTechnician.getId().equals(newTechnician.getId())) {
@@ -277,9 +317,18 @@ public class ServiceRequestService {
     public ServiceRequest unassignTechnician(Long requestId) {
         ServiceRequest request = findByIdOrThrow(requestId);
         Technician oldTechnician = request.getTechnician();
+        String currentStatus = normalizeOrDefault(request.getStatus(), DEFAULT_STATUS);
+        boolean activeRequest = !"COMPLETED".equals(currentStatus) && !STATUS_CANCELLED.equals(currentStatus);
 
         request.setTechnician(null);
         request.setAssignmentOverrideReason(null);
+        request.setAssignedAt(null);
+        request.setAutoAssigned(false);
+        request.setAssignmentScore(null);
+        request.setNeedsManualAssignment(activeRequest);
+        request.setAssignmentReason(activeRequest
+                ? "Unassigned by administrator. Manual assignment required."
+                : null);
         ServiceRequest savedRequest = repository.saveAndFlush(request);
 
         if (oldTechnician != null) {
@@ -287,6 +336,63 @@ public class ServiceRequestService {
         }
 
         return savedRequest;
+    }
+
+    /**
+     * Automatically selects and assigns the highest-scoring eligible exact-match
+     * technician using pessimistic row locking to prevent race conditions.
+     */
+    private Technician attemptAutoAssignment(ServiceRequest request, boolean emergencyFlag) {
+        if (request.getTechnician() != null) {
+            return request.getTechnician();
+        }
+
+        TechnicianRecommendationResponseDto rec =
+                recommendationService.recommendExactForAutoAssignment(request);
+
+        if (rec != null && rec.recommendations() != null) {
+            for (TechnicianRecommendationItemDto candidate : rec.recommendations()) {
+                Technician locked = technicianRepository
+                        .findByIdForUpdate(candidate.technicianId())
+                        .orElse(null);
+                if (locked == null) {
+                    continue;
+                }
+                boolean accountActive = locked.getUser() == null || locked.getUser().isEnabled();
+                boolean stillAvailable = "AVAILABLE".equalsIgnoreCase(locked.getAvailability());
+                if (!accountActive || !stillAvailable) {
+                    continue;
+                }
+
+                String reason = candidate.reason();
+                if (emergencyFlag) {
+                    reason = "EMERGENCY FLAGGED: Immediate admin & safety response required (technician assignment is not a substitute for emergency procedures). "
+                            + reason;
+                }
+
+                request.setTechnician(locked);
+                request.setAssignedAt(LocalDateTime.now());
+                request.setAutoAssigned(true);
+                request.setAssignmentScore(candidate.score());
+                request.setAssignmentReason(truncate(reason, 1000));
+                request.setNeedsManualAssignment(false);
+                return locked;
+            }
+        }
+
+        String category = request.getCategory() != null ? request.getCategory() : "this category";
+        String unassignedReason = emergencyFlag
+                ? "EMERGENCY FLAGGED: Immediate admin & safety response required. No available "
+                        + category + " technician was found — manual assignment required."
+                : "No eligible available " + category
+                        + " technician found at submission time. Manual assignment required.";
+        request.setTechnician(null);
+        request.setAssignedAt(null);
+        request.setAutoAssigned(false);
+        request.setAssignmentScore(null);
+        request.setNeedsManualAssignment(true);
+        request.setAssignmentReason(truncate(unassignedReason, 1000));
+        return null;
     }
 
     @Transactional
@@ -320,6 +426,9 @@ public class ServiceRequestService {
         existingRequest.setTitle(dto.getTitle().trim());
         existingRequest.setDescription(dto.getDescription().trim());
         existingRequest.setLocation(dto.getLocation().trim());
+        if (dto.getLocationType() != null && !dto.getLocationType().isBlank()) {
+            existingRequest.setLocationType(aiIntegrationService.normalizeLocationType(dto.getLocationType()));
+        }
         existingRequest.setPriority(normalizeOrDefault(
                 dto.getPriority(),
                 existingRequest.getPriority() != null ? existingRequest.getPriority() : DEFAULT_PRIORITY
@@ -337,9 +446,23 @@ public class ServiceRequestService {
 
         if (Boolean.TRUE.equals(dto.getUnassignTechnician())) {
             existingRequest.setTechnician(null);
+            existingRequest.setAssignedAt(null);
+            existingRequest.setAutoAssigned(false);
+            existingRequest.setAssignmentScore(null);
+            existingRequest.setNeedsManualAssignment(
+                    !"COMPLETED".equals(nextStatus) && !STATUS_CANCELLED.equals(nextStatus)
+            );
+            existingRequest.setAssignmentReason("Unassigned by administrator.");
         } else if (dto.getTechnicianId() != null) {
             Technician newTechnician = technicianService.getTechnicianById(dto.getTechnicianId());
-            existingRequest.setTechnician(newTechnician);
+            if (oldTechnician == null || !oldTechnician.getId().equals(newTechnician.getId())) {
+                existingRequest.setTechnician(newTechnician);
+                existingRequest.setAssignedAt(LocalDateTime.now());
+                existingRequest.setAutoAssigned(false);
+                existingRequest.setAssignmentScore(null);
+                existingRequest.setNeedsManualAssignment(false);
+                existingRequest.setAssignmentReason("Manually assigned by administrator.");
+            }
         }
 
         ServiceRequest savedRequest = repository.saveAndFlush(existingRequest);
@@ -364,6 +487,9 @@ public class ServiceRequestService {
         existingRequest.setTitle(dto.getTitle().trim());
         existingRequest.setDescription(dto.getDescription().trim());
         existingRequest.setLocation(dto.getLocation().trim());
+        if (dto.getLocationType() != null && !dto.getLocationType().isBlank()) {
+            existingRequest.setLocationType(aiIntegrationService.normalizeLocationType(dto.getLocationType()));
+        }
         existingRequest.setPriority(normalizeOrDefault(
                 dto.getPriority(),
                 existingRequest.getPriority() != null ? existingRequest.getPriority() : DEFAULT_PRIORITY

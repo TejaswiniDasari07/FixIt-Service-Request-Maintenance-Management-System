@@ -52,6 +52,13 @@ public class AnalyticsController {
         return ResponseEntity.ok(analyticsService.getRequestsByPriority(startDate, endDate));
     }
 
+    @GetMapping("/requests-by-location-type")
+    public ResponseEntity<List<Map<String, Object>>> requestsByLocationType(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+        return ResponseEntity.ok(analyticsService.getRequestsByLocationType(startDate, endDate));
+    }
+
     @GetMapping("/monthly-trends")
     public ResponseEntity<List<Map<String, Object>>> monthlyTrends(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,

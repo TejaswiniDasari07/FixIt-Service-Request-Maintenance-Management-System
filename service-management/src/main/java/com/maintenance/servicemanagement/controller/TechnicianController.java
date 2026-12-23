@@ -14,6 +14,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/technicians")
@@ -70,6 +71,25 @@ public class TechnicianController {
             @Valid @RequestBody TechnicianLoginDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(technicianService.createLoginForTechnician(id, dto.getPassword()));
+    }
+
+    @PutMapping("/{id}/availability")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Technician> updateAvailability(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(
+                technicianService.updateAvailability(id, body.get("availability"))
+        );
+    }
+
+    @PutMapping("/{id}/account-status")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Technician> updateAccountStatus(
+            @PathVariable Long id,
+            @RequestBody Map<String, Boolean> body) {
+        boolean enabled = Boolean.TRUE.equals(body.get("enabled"));
+        return ResponseEntity.ok(technicianService.setAccountEnabled(id, enabled));
     }
 
     @DeleteMapping("/{id}")

@@ -20,6 +20,7 @@ public class AiIntegrationService {
     private static final Set<String> VALID_PRIORITIES = Set.of("LOW", "MEDIUM", "HIGH", "CRITICAL");
 
     private static final Map<String, String> LOCATION_TYPE_MAP = Map.ofEntries(
+            Map.entry("HOME", "Home"),
             Map.entry("CLASSROOM", "Classroom"),
             Map.entry("LABORATORY", "Laboratory"),
             Map.entry("LAB", "Laboratory"),

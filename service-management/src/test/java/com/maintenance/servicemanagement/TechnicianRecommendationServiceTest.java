@@ -98,4 +98,29 @@ class TechnicianRecommendationServiceTest {
         assertEquals(1, resp.unavailableMatchingCount());
         assertTrue(resp.message().contains("No available Electrical technicians"));
     }
+
+    @Test
+    void recommendsSecurityAndExcludesUnavailableAndGeneralMaintenance() {
+        ServiceRequest req = new ServiceRequest();
+        req.setId(30L);
+        req.setCategory("Security and Safety");
+
+        Technician cctv = tech(1L, "Arjun CCTV", "Security and Safety", "AVAILABLE");
+        Technician accessUnavail = tech(2L, "Neha Access", "Security and Safety", "UNAVAILABLE");
+        Technician gen = tech(3L, "Mahesh Gen", "General Maintenance", "AVAILABLE");
+
+        when(requestRepository.findById(30L)).thenReturn(Optional.of(req));
+        when(technicianRepository.findAll()).thenReturn(List.of(cctv, accessUnavail, gen));
+        when(requestRepository.countByTechnicianIdAndStatusNotIn(eq(1L), anyCollection())).thenReturn(0L);
+        when(requestRepository.countByTechnicianIdAndStatusNotIn(eq(2L), anyCollection())).thenReturn(0L);
+        when(requestRepository.countByTechnicianIdAndStatusIgnoreCase(eq(1L), eq("PENDING"))).thenReturn(0L);
+        when(requestRepository.countByTechnicianIdAndStatusIgnoreCase(eq(1L), eq("COMPLETED"))).thenReturn(0L);
+
+        TechnicianRecommendationResponseDto resp = service.recommendForRequest(30L);
+
+        assertEquals(1, resp.recommendations().size());
+        assertEquals("Arjun CCTV", resp.recommendations().get(0).technicianName());
+        assertEquals(1, resp.unavailableMatchingCount());
+        assertEquals(1, resp.nonMatchingCount());
+    }
 }

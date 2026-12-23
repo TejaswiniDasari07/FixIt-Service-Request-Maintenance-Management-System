@@ -866,3 +866,143 @@ td strong {
     padding: 10px 12px;
   }
 }
+
+
+/* Automatic Assignment Confirmation & Admin Alerts */
+.submission-summary-card {
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #d5e5dc;
+  background: #f0fbf4;
+  color: #173a25;
+}
+
+.submission-summary-card.waiting {
+  border-color: #f3dfb5;
+  background: #fffaf0;
+  color: #6b4500;
+}
+
+.submission-summary-card.emergency {
+  border-color: #f5b7b1;
+  background: #fff4f3;
+  color: #7b1e16;
+}
+
+.submission-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.summary-dismiss-btn {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.summary-dismiss-btn:hover {
+  opacity: 1;
+}
+
+.submission-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.submission-summary-grid span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-bottom: 3px;
+}
+
+.submission-summary-grid strong {
+  font-size: 13px;
+}
+
+.admin-alert-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-alert-pill {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-alert-pill.emergency {
+  background: #ffe4e4;
+  color: #b42318;
+  border: 1px solid #f5b7b1;
+}
+
+.admin-alert-pill.warning {
+  background: #fff4db;
+  color: #9a5b00;
+  border: 1px solid #f3d082;
+}
+
+.assign-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #647187;
+  margin-top: 3px;
+}
+
+.assign-mode-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.assign-mode-chip.auto {
+  background: #e2edff;
+  color: #1e40af;
+}
+
+.assign-mode-chip.manual {
+  background: #eceff4;
+  color: #42516a;
+}
+
+.assign-mode-chip.unassigned {
+  background: #fff0d5;
+  color: #a96500;
+}
+
+.emergency-chip {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: #ffe4e4;
+  color: #b42318;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}

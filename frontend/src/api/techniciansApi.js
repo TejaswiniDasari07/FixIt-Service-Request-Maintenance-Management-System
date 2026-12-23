@@ -34,5 +34,17 @@ export const techniciansApi = {
     apiRequest(`${BASE_PATH}/${id}/login`, {
       method: 'POST',
       body: JSON.stringify({ password })
+    }),
+
+  updateAvailability: (id, availability) =>
+    apiRequest(`${BASE_PATH}/${id}/availability`, {
+      method: 'PUT',
+      body: JSON.stringify({ availability })
+    }),
+
+  updateAccountStatus: (id, enabled) =>
+    apiRequest(`${BASE_PATH}/${id}/account-status`, {
+      method: 'PUT',
+      body: JSON.stringify({ enabled })
     })
 };

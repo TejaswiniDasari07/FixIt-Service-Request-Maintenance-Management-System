@@ -1,6 +1,8 @@
 package com.maintenance.servicemanagement.dto;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -24,9 +26,19 @@ public class TechnicianInputDto {
     @Size(max = 255, message = "Specialization must be at most 255 characters.")
     private String specialization;
 
+    @Size(max = 120, message = "Role title must be at most 120 characters.")
+    private String roleTitle;
+
+    @Size(max = 500, message = "Skills description must be at most 500 characters.")
+    private String skills;
+
+    @Min(value = 0, message = "Experience years must be 0 or greater.")
+    @Max(value = 60, message = "Experience years must be at most 60.")
+    private Integer experienceYears;
+
     @Pattern(
-            regexp = "(?i)^(AVAILABLE|BUSY)$",
-            message = "Availability must be AVAILABLE or BUSY."
+            regexp = "(?i)^(AVAILABLE|BUSY|UNAVAILABLE)$",
+            message = "Availability must be AVAILABLE, BUSY, or UNAVAILABLE."
     )
     private String availability;
 
@@ -83,5 +95,29 @@ public class TechnicianInputDto {
 
     public void setInitialPassword(String initialPassword) {
         this.initialPassword = initialPassword;
+    }
+
+    public String getRoleTitle() {
+        return roleTitle;
+    }
+
+    public void setRoleTitle(String roleTitle) {
+        this.roleTitle = roleTitle;
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
+
+    public Integer getExperienceYears() {
+        return experienceYears;
+    }
+
+    public void setExperienceYears(Integer experienceYears) {
+        this.experienceYears = experienceYears;
     }
 }

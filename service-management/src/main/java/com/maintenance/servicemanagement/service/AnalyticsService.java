@@ -143,6 +143,19 @@ public class AnalyticsService {
     }
 
     @Transactional(readOnly = true)
+    public List<Map<String, Object>> getRequestsByLocationType(LocalDate startDate, LocalDate endDate) {
+        List<ServiceRequest> requests = loadFilteredRequests(resolveDateRange(startDate, endDate));
+        Map<String, Long> counts = new TreeMap<>();
+        for (ServiceRequest r : requests) {
+            String key = r.getLocationType() != null && !r.getLocationType().isBlank()
+                    ? r.getLocationType().trim()
+                    : "Unspecified";
+            counts.merge(key, 1L, Long::sum);
+        }
+        return toLabelCountList(counts);
+    }
+
+    @Transactional(readOnly = true)
     public List<Map<String, Object>> getMonthlyTrends(LocalDate startDate, LocalDate endDate) {
         List<ServiceRequest> requests = loadFilteredRequests(resolveDateRange(startDate, endDate));
         return aggregateTrends(requests, dt -> dt.format(MONTH_FMT));

@@ -22,6 +22,15 @@ public class Technician {
 
     private String specialization;
 
+    @Column(name = "role_title", length = 120)
+    private String roleTitle;
+
+    @Column(length = 500)
+    private String skills;
+
+    @Column(name = "experience_years", nullable = false)
+    private Integer experienceYears = 0;
+
     private String availability = "AVAILABLE";
 
     private LocalDateTime createdAt;
@@ -108,5 +117,33 @@ public class Technician {
 
     public Long getUserId() {
         return user != null ? user.getId() : null;
+    }
+
+    public Boolean getAccountEnabled() {
+        return user != null ? user.isEnabled() : null;
+    }
+
+    public String getRoleTitle() {
+        return roleTitle;
+    }
+
+    public void setRoleTitle(String roleTitle) {
+        this.roleTitle = roleTitle;
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
+
+    public Integer getExperienceYears() {
+        return experienceYears;
+    }
+
+    public void setExperienceYears(Integer experienceYears) {
+        this.experienceYears = experienceYears != null ? experienceYears : 0;
     }
 }
