@@ -127,6 +127,7 @@ public class SecurityConfig {
                     .accessDeniedHandler(SecurityJsonErrorWriter.accessDeniedHandler()))
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                     .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
                     .requestMatchers("/api/auth/me").authenticated()
                     .requestMatchers("/api/ai/health").authenticated()

@@ -21,18 +21,21 @@ public class JwtService {
     private final long expirationSeconds;
     private final String cookieName;
     private final boolean cookieSecure;
+    private final String cookieSameSite;
 
     public JwtService(
             JwtEncoder jwtEncoder,
             @Value("${app.jwt.issuer:service-management}") String issuer,
             @Value("${app.jwt.expiration-seconds:3600}") long expirationSeconds,
             @Value("${app.jwt.cookie-name:ACCESS_TOKEN}") String cookieName,
-            @Value("${app.jwt.cookie-secure:false}") boolean cookieSecure) {
+            @Value("${app.jwt.cookie-secure:false}") boolean cookieSecure,
+            @Value("${app.jwt.cookie-same-site:Lax}") String cookieSameSite) {
         this.jwtEncoder = jwtEncoder;
         this.issuer = issuer;
         this.expirationSeconds = expirationSeconds;
         this.cookieName = cookieName;
         this.cookieSecure = cookieSecure;
+        this.cookieSameSite = (cookieSameSite == null || cookieSameSite.isBlank()) ? "Lax" : cookieSameSite.trim();
     }
 
     public String generateToken(User user) {
@@ -57,7 +60,7 @@ public class JwtService {
         return ResponseCookie.from(cookieName, token)
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .sameSite("Lax")
+                .sameSite(cookieSameSite)
                 .path("/")
                 .maxAge(Duration.ofSeconds(expirationSeconds))
                 .build();
@@ -67,7 +70,7 @@ public class JwtService {
         return ResponseCookie.from(cookieName, "")
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .sameSite("Lax")
+                .sameSite(cookieSameSite)
                 .path("/")
                 .maxAge(Duration.ZERO)
                 .build();
